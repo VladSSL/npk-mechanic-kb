@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#172e3c"><title>База знаний НПК «Механик» · Оборудование</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="theme-color" content="#172e3c"><title>База знаний НПК «Механик» · Оборудование</title>
 <style>
 *{box-sizing:border-box} :root{--ink:#172e3c;--hint:#4b6170;--stroke:#dbe4e6;--sea:#00695e;--light:#eff4f4;--hot:#b84418}
 body{margin:0;color:var(--ink);background:#eff3f5;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -98,11 +98,12 @@ nav{flex-wrap:wrap}.askbox{background:#f5f8fa;border-radius:8px;color:#192f3b;ma
 <body><div id="screen"><header class="top"><div class="topin"><div class="branding">
 <svg class="logo" width="49" height="49" viewBox="0 0 52 52" fill="none" stroke="#7ee1cf"><circle cx="26" cy="26" r="20" stroke-width="2"/><circle cx="26" cy="26" r="12" stroke-width="5"/><path stroke-width="1.5" d="M26 0V12M26 40V52M0 26H12M40 26H52M26 26L39 13"/><circle cx="26" cy="26" r="2" fill="#7ee1cf"/></svg>
 <div><div class="kicker">НПК «Механик» &nbsp; / &nbsp; 22.12.2026</div><h1>База знаний оборудования</h1></div></div>
-<nav><button id="review">Сверка 20 карточек</button><a class="act" href="questions.pdf" target="_blank">Вопросы · 18</a><a class="act" href="catalog.pdf" target="_blank">PDF · 45 стр.</a><button id="print">Печать</button></nav>
+<nav><button id="review">Сверка 20 карточек</button><button id="print">Печать</button></nav>
 </div></header>
-<main><details class="hint"><summary>Цены и состав приведены по документам. Как проверять данные и читать статусы</summary><p>Приоритет у КП на точное исполнение. В сводном каталоге и XLSX комплектация может отличаться. Отметка «По КП» означает, что сведения взяты из предложения. Заводские паспорта в проверенной подборке не найдены.</p><p>Даты рядом с источниками означают время изменения файлов. Страницы считаются от обложки PDF. Срок в 21 день, где он указан, отсчитывается с отправки предложения. Наличие, налоги, гарантию и цену подтвердить перед расчётом.</p><p>Цены даны за указанную позицию или комплект. НДС показан по документу отдельно для базовой цены. Для опций проверять налог по их строке. Отдельно указанный аксессуар может уже входить в базу. Иллюстрация может включать опции.</p><p>В комплектации перечислены основные узлы. Для заказа сверить полную ведомость, количество, тип крепления, диаметр штанги, управление и ревизию. Взаимозаменяемость по одному диаметру не подтверждена.</p>
+<main><details class="hint"><summary>Цены и состав приведены по документам. Как проверять данные и читать статусы</summary><p>Приоритет у КП на точное исполнение. В сводном каталоге и XLSX комплектация может отличаться. Отметка «По КП» означает, что сведения взяты из предложения. Заводские паспорта в проверенной подборке не найдены.</p><p>Даты рядом с источниками означают время изменения файлов. Срок в 21 день, где он указан, отсчитывается с отправки предложения. Наличие, налоги, гарантию и цену подтвердить перед расчётом.</p><p>Цены даны за указанную позицию или комплект. НДС показан по документу отдельно для базовой цены. Для опций проверять налог по их строке. Отдельно указанный аксессуар может уже входить в базу. Иллюстрация может включать опции.</p><p>В комплектации перечислены основные узлы. Для заказа сверить полную ведомость, количество, тип крепления, диаметр штанги, управление и ревизию. Взаимозаменяемость по одному диаметру не подтверждена.</p>
 <p>Из 20 проверенных карточек 3 переведены в «По КП», 17 требуют ответа. «Спорно» означает открытое расхождение, «Уточнить» — неполные данные для подбора, «Каталог» — есть только общий каталог. Архивные цены исключены из рабочих расчётов. Для поиска первоисточника используйте название, версию и страницу. В 27 карточках доступна ведомость комплектации.</p></details>
 <div class="workspace"><aside><div class="tools"><input type="search" aria-label="Поиск по оборудованию" id="search" placeholder="Модель, операция, оснастка…">
+<button id="global-search" type="button" class="link">Найти во всём каталоге ↗</button>
 <div class="duo"><select id="group" aria-label="Серия"></select><select id="state" aria-label="Статус"></select></div>
 <div class="meta"><span class="mini" id="count" aria-live="polite"></span><button class="link" id="reset">Сбросить</button></div></div>
 <div id="results"></div></aside><div id="area"><div class="toolbar" id="tools"></div><div id="display"></div>
@@ -114,16 +115,15 @@ nav{flex-wrap:wrap}.askbox{background:#f5f8fa;border-radius:8px;color:#192f3b;ma
 const el=id=>document.getElementById(id),one=id=>data.find(x=>x.id===id),all=arr=>arr.join('');
 const h=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const option=(id,t,selected=false)=>'<option value="'+h(id)+'"'+(selected?' selected':'')+'>'+h(t)+'</option>';
-const link=(url,txt)=>'<a href="'+h(url)+'" target="_blank" rel="noopener">'+h(txt)+'</a>';
 const badge=x=>'<span class="pill '+x.color+'">'+x.state+'</span>';
 const bullets=arr=>'<ul>'+all(arr.map(s=>'<li>'+h(s)+'</li>'))+'</ul>';
 function sourceKit(x){
  if(!x.kitpages.length)return '';
- return '<details class="kitpages"><summary>'+x.kitlabel+' · открыть фрагмент</summary><p>Порядок и количество по исходному документу. Нажмите на фрагмент для увеличения.</p>'+all(x.kpics.map((u,j)=>'<a href="'+u+'" target="_blank" rel="noopener"><img loading="lazy" src="'+u+'" alt="Ведомость комплектации, страница '+x.kitpages[j]+'"></a>'))+'</details>'
+ return '<details class="kitpages"><summary>'+x.kitlabel+' · открыть фрагмент</summary><p>Порядок и количество по исходному документу. Нажмите на фрагмент для увеличения.</p>'+all(x.kpics.map((u,j)=>'<a href="'+u+'" target="_blank" rel="noopener nofollow"><img loading="lazy" src="'+u+'" alt="Ведомость комплектации, страница '+x.kitpages[j]+'"></a>'))+'</details>'
 }
 function requests(x){
  if(!x.ask?.length)return '';
- return '<details class="askbox"><summary>Вопросы для согласования · '+x.codes.join(', ')+'</summary>'+all(x.ask.map(q=>'<p><b>'+q.code+' · '+(q.code[0]==='И'?'Инженеры':'Продажи')+'</b> &nbsp; '+h(q.body)+'</p>'))+link('questions.pdf#page='+(x.codes[0][0]==='И'?1:2),'Листы для согласования')+'</details>'
+ return '<details class="askbox"><summary>Вопросы для согласования · '+x.codes.join(', ')+'</summary>'+all(x.ask.map(q=>'<p><b>'+q.code+' · '+(q.code[0]==='И'?'Инженеры':'Продажи')+'</b> &nbsp; '+h(q.body)+'</p>'))+'</details>'
 }
 function panel(x,other=null,printed=false){
  const pairs=other?[...new Set([...x.stats,...other.stats].map(k=>k[0]))].map(k=>[k,Object.fromEntries(x.stats)[k]||'—']):x.stats;
@@ -133,7 +133,7 @@ function panel(x,other=null,printed=false){
  '<div class="note '+x.color+'"><strong>'+x.tag+'</strong><p>'+h(x.remark)+'</p></div>'+(printed?'':requests(x))+
  '<h3>Характеристики</h3><dl>'+all(pairs.map(([l,v])=>'<div><dt>'+h(l)+'</dt><dd>'+h(v)+'</dd></div>'))+'</dl>'+
  '<div class="details"><div><h3>'+(printed&&x.kitpages.length?'Комплектация · с. '+x.kitpages.join('–'):'Комплектация')+'</h3>'+bullets(x.kit)+'</div><div><h3>Совместимость и опции</h3>'+bullets(x.extras)+'</div></div>'+
- (printed?'':sourceKit(x))+'<div class="refs"><h3>Источники</h3>'+all(x.refs.map((v,i)=>'<span class="source">'+h((i+1)+'. '+v.label)+'</span>'))+'<small>Страницы PDF считаются от обложки. Даты относятся к файлам.</small></div>'+
+ (printed?'':sourceKit(x))+'<div class="refs"><h3>Источники</h3>'+all(x.refs.map((v,i)=>'<span class="source">'+h((i+1)+'. '+v.label)+'</span>'))+'<small>Даты относятся к файлам.</small></div>'+
  '<div class="more"><div class="mini">Связанные карточки</div>'+all(x.related.map(i=>'<a href="#'+i+'" data-jump="'+i+'">'+h(one(i).name)+'</a>'))+'</div></article>'
 }
 const gr=el('group'),st=el('state'),q=el('search'),res=el('results'),disp=el('display'),toolbar=el('tools');
@@ -169,7 +169,7 @@ function draw(reveal=false){
  let x=one(active),j=list.indexOf(x),y=one(right);
  toolbar.innerHTML='';disp.className='';
  if(review){
- history.replaceState(null,'','#review');document.title='Сверка · База знаний НПК «Механик»';disp.innerHTML='<section class="issuecard"><h2>Сверка 20 карточек</h2><p>Проверено 22.12.2026 по документам НПК «Механик». Приоритет у КП конкретного исполнения. Для 17 карточек нужны ответы.</p>'+link('questions.pdf','10 вопросов инженерам и 8 отделу продаж')+all([false,true].map(open=>'<h3>'+(open?'Открыто · 17':'Снято по модельным КП · 3')+'</h3>'+all(data.filter(v=>v.audit&&Boolean(v.codes.length)===open).map(v=>badge(v)+'<a href="#'+v.id+'" data-jump="'+v.id+'">'+v.id+' · '+h(v.name)+'</a><p>'+h(v.remark)+'</p>'+requests(v)))))+'</section>';
+ history.replaceState(null,'','#review');document.title='Сверка · База знаний НПК «Механик»';disp.innerHTML='<section class="issuecard"><h2>Сверка 20 карточек</h2><p>Проверено 22.12.2026 по документам НПК «Механик». Приоритет у КП конкретного исполнения. Для 17 карточек нужны ответы.</p>'+all([false,true].map(open=>'<h3>'+(open?'Открыто · 17':'Снято по модельным КП · 3')+'</h3>'+all(data.filter(v=>v.audit&&Boolean(v.codes.length)===open).map(v=>badge(v)+'<a href="#'+v.id+'" data-jump="'+v.id+'">'+v.id+' · '+h(v.name)+'</a><p>'+h(v.remark)+'</p>'+requests(v)))))+'</section>';
  toolbar.innerHTML='<button data-go="back">← К карточке</button>';return}
  if(!x){disp.innerHTML='<div class="panel empty">Совпадений нет. Измените запрос или сбросьте фильтры.</div>';return}
  history.replaceState(null,'','#'+x.id);document.title=x.name+' · База знаний НПК «Механик»';
@@ -184,6 +184,12 @@ function align(){
  }
 }
 window.addEventListener('resize',align);
+function globalSearch(){
+ const text=q.value.trim();
+ location.assign('index.html'+(text?'#find='+encodeURIComponent(text):''));
+}
+el('global-search').onclick=globalSearch;
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();globalSearch()}});
 q.oninput=update;gr.onchange=update;st.onchange=update;el('reset').onclick=()=>{q.value=gr.value=st.value='';active='01';update()};
 res.onclick=ev=>{const b=ev.target.closest('[data-id]');if(b)pick(b.dataset.id,true)};
 disp.onclick=ev=>{const b=ev.target.closest('[data-jump]');if(b){ev.preventDefault();pick(b.dataset.jump,true);if(innerWidth>=746)window.scrollTo(0,0)}};
@@ -219,7 +225,7 @@ function toc(t){
  '<h1>'+(t?'Закалка, оснастка и другие серии':'Станки и комплексы')+'</h1><p class="lead">'+(t?'Установки УДГЗ, сварка, торцевание, контроль твёрдости и линейка ELSA. Две последние карточки относятся к предложениям с истёкшим сроком.':'43 карточки оборудования и исполнений. Нажмите на модель, чтобы открыть карточку. Вторая часть оглавления находится на следующей странице.')+'</p>'+
  '<div class="indexrow hl"><span>№</span><span>Модель или исполнение</span><span>Цена из документа</span><span>Статус</span><span>Стр.</span></div>'+
  all(block.map(x=>'<a class="indexrow" href="#model'+x.id+'"><span class="number">'+x.id+'</span><b>'+h(x.name)+'</b><span class="price">'+h(x.price)+(x.tax.includes('22%')?' *':'')+'</span>'+badge(x)+'<span class="pagen">'+x.folio+'</span></a>'))+
- '<div class="indexnote">'+(t?'<p><b>По КП</b> — сведения из предложения. <b>Спорно</b> — остались вопросы к документам. <b>Уточнить</b> — для подбора нужны дополнительные сведения. <b>Каталог</b> — отдельного свежего КП нет. <b>Архив</b> — срок цены истёк.</p><p>К каждой модели приведены основные узлы и выбранные опции. Наличие позиции в общем прайсе не гарантирует совместимость. Перед заказом сверить спецификацию, паспорт, артикул и количество. Иллюстрация может содержать дополнительные принадлежности.</p><p>Для поиска документа используйте название, версию и страницу. Нумерация начинается с обложки. Даты относятся к файлам.</p>':'<p>* В КП ZQ 40 и ZQ 50 включён НДС 22%. К остальным числовым ценам в оглавлении по документам прибавляется НДС 7%. Налог на опции сверять по конкретной строке.</p><p>Это срез документов для подбора. Перед расчётом подтвердить цену, наличие и срок. Сверены 20 карточек, 17 требуют ответа. Коды И и П отсылают к отдельному файлу «questions.pdf».</p>')+'</div>'+
+ '<div class="indexnote">'+(t?'<p><b>По КП</b> — сведения из предложения. <b>Спорно</b> — остались вопросы к документам. <b>Уточнить</b> — для подбора нужны дополнительные сведения. <b>Каталог</b> — отдельного свежего КП нет. <b>Архив</b> — срок цены истёк.</p><p>К каждой модели приведены основные узлы и выбранные опции. Наличие позиции в общем прайсе не гарантирует совместимость. Перед заказом сверить спецификацию, паспорт, артикул и количество. Иллюстрация может содержать дополнительные принадлежности.</p><p>Для поиска документа используйте название, версию и страницу. Нумерация начинается с обложки. Даты относятся к файлам.</p>':'<p>* В КП ZQ 40 и ZQ 50 включён НДС 22%. К остальным числовым ценам в оглавлении по документам прибавляется НДС 7%. Налог на опции сверять по конкретной строке.</p><p>Это срез документов для подбора. Перед расчётом подтвердить цену, наличие и срок. Сверены 20 карточек, 17 требуют ответа. Коды И обозначают вопросы инженерам, П — вопросы отделу продаж.</p>')+'</div>'+
  footer(t+1,'index'+(1-t),t?'← Станки и комплексы':'Закалка, оснастка, ELSA и архив →')+'</div>'
 }
 function buildBook(full=true){

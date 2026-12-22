@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="theme-color" content="#142d3e">
 <title>База знаний оборудования · НПК «Механик»</title>
 <style>*{box-sizing:border-box}
@@ -220,6 +220,11 @@ body:has(dialog[open]){overflow:hidden}
 @media print{.variants [aria-pressed=false]{display:none}.variants [aria-pressed=true]{color:var(--ink);background:white}}
 
 .photo{overflow:hidden}
+
+#scope{display:flex;align-items:center;height:42px;padding-left:13px;color:var(--teal);font-size:14px}
+#scope:not([hidden])~svg{display:none}
+#scope:not([hidden])~#count{right:12px}
+.row .destination{display:block;margin-top:5px;color:#436969;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -246,7 +251,7 @@ body:has(dialog[open]){overflow:hidden}
  <aside aria-label="Каталог">
   <div class="controls">
    <div class="query"><svg><use href="#i-search"/></svg>
-    <input id="search" type="search" placeholder="Модель, размер или артикул" aria-label="Найти оборудование" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <input id="search" type="search" placeholder="Поиск по всему каталогу" aria-label="Поиск по всему каталогу" autocomplete="off" spellcheck="false" enterkeyhint="search">
     <button id="clear" aria-label="Очистить поиск" hidden><svg><use href="#i-close"/></svg></button>
    </div>
    <div class="departments" role="group" aria-label="Разделы каталога">
@@ -255,6 +260,7 @@ body:has(dialog[open]){overflow:hidden}
     <button data-section="2">Расходники</button>
    </div>
    <div class="series">
+    <strong id="scope" hidden>Весь каталог</strong>
     <select id="group" aria-label="Серия оборудования"><option value="">Все серии</option></select>
     <span id="count" aria-live="polite"></span>
     <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 7 5 5 5-5"/></svg>
@@ -362,11 +368,12 @@ function typo(a,b){
  return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))
 }
 function search(raw){
- const pool=poolItems(),entries=index.filter(o=>inSeries(o.x));
- if(!raw.trim())return pool;
+ if(!raw.trim())return poolItems();
+ // Фильтры серии и группы действуют только при просмотре без текста.
+ const pool=models,entries=index;
  const fixed=raw.trim().match(/^(?:#|№)\s*(\d{1,3})$/);
- if(fixed){const x=byId.get(pad(fixed[1]));return x&&inSeries(x)?[x]:[]}
- const query=normalize(raw),joined=flat(query);
+ if(fixed){const x=byId.get(pad(fixed[1]));return x?[x]:[]}
+ const query=normalize(raw).replace(/(^| )державк(?:у|и|ой|е|ах|ами)?(?= |$)/g,'$1державка'),joined=flat(query);
  if(!joined)return [];
  const chunks=query.split(' ');
  const size=raw.trim().match(/^(?:[øф⌀]\s*(\d{1,4})(?:\s*(?:мм|mm))?|(\d{1,4})\s*(?:мм|mm))$/i);
@@ -394,19 +401,28 @@ function search(raw){
  return entries.filter(o=>chunks.every(w=>match(o.name,w)||match(o.alt,w)||match(o.extra,w)||(!/^\d+$/.test(w)&&o.extra.includes(letters(w))))).map(o=>o.x)
 }
 function sorted(found){
- if(!order)return department?found.sort((a,b)=>a.pos-b.pos):found;
+ if(!order)return department&&!searching()?found.sort((a,b)=>a.pos-b.pos):found;
  const group=x=>x.archive?2:x.net==null?1:0;
  return found.sort((a,b)=>group(a)-group(b)||(a.net!=null&&b.net!=null?order*(a.net-b.net):0)||Number(a.id)-Number(b.id))
 }
 function setHash(){
  try{history.replaceState(null,'',location.href.split('#')[0]+(active?'#'+active:''))}catch{}
 }
+function searching(){return ui.q.value.trim().length>0}
+function destination(x){
+ return x.dept?x.dept+' · '+x.subgroup:x.series
+}
 function renderList(scroll=false){
- $('count').textContent=ui.q.value.trim()?visible.length+' / '+models.filter(inSeries).length:String(visible.length);
+ const global=searching();
+ group.hidden=global;
+ $('scope').hidden=!global;
+ document.querySelectorAll('[data-section]').forEach(btn=>btn.setAttribute('aria-pressed',String(sections[btn.dataset.section]===(global?'':department))));
+ $('count').textContent=global?visible.length+' из '+models.length:String(visible.length);
  $('clear').hidden=ui.q.value.length===0;
  document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.sort)===order));
  ui.list.innerHTML=visible.map((x,i)=>'<button type="button" class="row" data-id="'+x.id+'" aria-current="'+(active===x.id)+'">'+
- '<span class="num">'+pad(i+1)+'</span><span><strong>'+escapeHtml(x.name)+'</strong><em>'+(x.net==null?escapeHtml(x.price):money(x.net))+(x.archive?'<span class="archive">Архив</span>':x.expiredOffer?' · цену уточнить':'')+'</em></span></button>').join('')||
+ '<span class="num">'+pad(i+1)+'</span><span><strong>'+escapeHtml(x.name)+'</strong><em>'+(x.net==null?escapeHtml(x.price):money(x.net))+(x.archive?'<span class="archive">Архив</span>':x.expiredOffer?' · цену уточнить':'')+'</em>'+
+ (global?'<span class="destination">'+escapeHtml(destination(x))+'</span>':'')+'</span></button>').join('')||
  '<div class="empty">Совпадений нет. Попробуйте название или номер модели.<br><button class="reset">Сбросить поиск</button></div>';
  if(scroll)ui.list.scrollTop=0
 }
@@ -423,8 +439,20 @@ function update(){
  renderList(true);renderCard();
  window.scrollTo(0,0)
 }
+function openResult(id){
+ const x=byId.get(id);
+ if(!x)return;
+ const term=ui.q.value;
+ chooseSection(x.dept||'');
+ group.value=x.subgroup||x.series;
+ ui.q.value='';
+ visible=sorted(poolItems());
+ active=id;tab='call';
+ renderList(true);renderCard(term);closeList();reveal()
+}
 function select(id,open=true,resetTab=true){
  if(!byId.has(id))return;
+ if(open&&resetTab&&searching())return openResult(id);
  if(!visible.some(x=>x.id===id)){ui.q.value='';if(!inSeries(byId.get(id)))chooseSection('');visible=sorted(poolItems());renderList(true)}
  active=id;if(resetTab)tab='call';
  ui.list.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===active)));
@@ -437,7 +465,7 @@ ui.q.addEventListener('input',update);
 ui.q.addEventListener('keydown',e=>{
  if(e.key==='Escape'){e.preventDefault();if(ui.q.value)clearSearch();else if(active)closeList();return}
  if(!visible.length)return;
- if(e.key==='Enter'){e.preventDefault();ui.q.blur();select(active);($('tab-'+tab)||ui.panel.querySelector('h2')).focus({preventScroll:true});return}
+ if(e.key==='Enter'&&!e.isComposing){e.preventDefault();ui.q.blur();select(active);($('tab-'+tab)||ui.panel.querySelector('h2')).focus({preventScroll:true});return}
  if(['ArrowDown','ArrowUp'].includes(e.key)){
   e.preventDefault();
   const i=visible.indexOf(byId.get(active)),next=visible[i+(e.key==='ArrowDown'?1:-1)];
@@ -466,7 +494,7 @@ function setView(x,idx){
  pic.alt=[x.name,x.views?.[idx].label].filter(Boolean).join(' · ');
  ui.panel.querySelectorAll('[data-variant]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.variant===idx)))
 }
-function renderCard(){
+function renderCard(term=ui.q.value){
  const x=byId.get(active),i=visible.indexOf(x);
  setHash();$('print').disabled=!x;
  $('position').textContent=x?pad(i+1)+' / '+visible.length:'';
@@ -483,7 +511,7 @@ function renderCard(){
  '<div class="hero"><div><button class="photo" data-view="photo" title="Увеличить фото"><img alt="">'+icon('zoom')+'</button>'+variants+'</div>'+
  '<div class="cost">'+(x.unit?'<div class="unit">'+escapeHtml(x.unit)+'</div>':'')+priceBox(x)+'</div></div>'+
  (x.photoNote?'<p class="photo-note">'+escapeHtml(x.photoNote)+'</p>':'')+details;
- setView(x,x.views?.length>1&&(/прав/i.test(ui.q.value)&&x.views[1].label==='Правая'||/400/.test(ui.q.value)&&x.views[1].label==='До 400 мм')?1:0);
+ setView(x,x.views?.length>1&&(/прав/i.test(term)&&x.views[1].label==='Правая'||/400/.test(term)&&x.views[1].label==='До 400 мм')?1:0);
  if(!x.simple)showTab(tab);else tab='call'
 }
 function showTab(key){
@@ -597,10 +625,15 @@ ui.panel.addEventListener('keydown',e=>{
 function route(){
  const target=location.hash.slice(1);
  if(target==='review'){location.replace('review.html#review');return}
- if(target==='extras'||target==='supplies'){
+ if(target.startsWith('find=')){
+  ui.q.value=new URLSearchParams(target).get('find')||'';
+  update();
+  if(mobile.matches)document.body.classList.add('browsing');
+  ui.q.focus({preventScroll:true});
+ }else if(target==='extras'||target==='supplies'){
   chooseSection(sections[target==='extras'?1:2]);ui.q.value='';update();
   if(mobile.matches)document.body.classList.add('browsing');
- }else select(byId.has(target)?target:'01')
+ }else if(byId.has(target))openResult(target);else select('01')
 }
 window.addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{
