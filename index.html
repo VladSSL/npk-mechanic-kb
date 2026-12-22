@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#172e3c"><title>База знаний НПК «Механик» · Оборудование</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#172e3c;--hint:#4b6170;--stroke:#dbe4e6;--sea:#00695e;--light:#eff4f4;--hot:#b84418}
+body{margin:0;color:var(--ink);background:#eff3f5;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#ae3a0b}
+h1,h2,h3,p,ul,figure,dl,dd{margin:0}button,select,input{font:inherit;color:inherit;min-width:0}button,select,summary{cursor:pointer}button,input,select,.act{font-size:14px;border:1px solid #cad7db;background:white;border-radius:7px;padding:9px 12px;text-decoration:none}
+button:hover,.act:hover{background:#e2f2ef;color:#075c53}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ff983c;outline-offset:1px}
+.mini,.num,.stripe,.kicker,.label,.folio,.titleline{font-size:11px;letter-spacing:1.35px;font-weight:700;text-transform:uppercase}
+.top{background:#142d3e;color:white;border-bottom:4px solid #009786}
+.topin{max-width:1530px;margin:auto;padding:21px 3vw;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.branding{display:flex;gap:17px;align-items:center}.logo{flex:none}
+.kicker{color:#87ddd2}.top h1{font-size:26px;letter-spacing:-.7px;line-height:1.22;margin-top:3px}
+.top nav{display:flex;align-items:center;gap:11px}.top .act,.top button{background:transparent;color:#fff;border-color:#587181;white-space:nowrap}.top .act:hover,.top button:hover{background:#234454}
+main{max-width:1530px;padding:17px 3vw 40px;margin:auto}
+.hint{color:#425766;font-size:13px;margin:0 0 16px}.hint summary{width:fit-content}.hint p{max-width:950px;margin:9px 0}
+.workspace{display:grid;grid-template-columns:clamp(298px,27vw,367px) minmax(0,1fr);gap:20px;align-items:start}
+aside,.panel,.issuecard{background:white;border:1px solid var(--stroke);border-radius:12px;box-shadow:0 3px 6px #12364406}
+aside{overflow:hidden;position:sticky;top:12px;display:flex;flex-direction:column;max-height:calc(100vh - 26px)}
+.tools{display:grid;gap:9px;padding:16px 15px 11px}.tools>input{background:#f5f8f8;font-size:15px;width:100%;padding:11px}
+.duo{display:grid;grid-template-columns:1.15fr 1fr;gap:7px}.duo select{font-size:13px;padding:8px;width:100%}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.link{background:transparent;border:0;padding:2px;color:var(--sea);font-weight:550;font-size:13px}
+#results{border-top:1px solid var(--stroke);overflow:auto;scrollbar-width:thin;padding-bottom:5px}
+.row{width:100%;display:flex;gap:9px;align-items:flex-start;text-align:left;border:0;border-bottom:1px solid #edf1f2;border-radius:0;padding:13px 10px 12px 15px}
+.row .num{font-weight:500;letter-spacing:0;color:#6b808d;padding-top:2px;font-size:12px;font-variant-numeric:tabular-nums}
+.row strong{display:block;font-size:14px;line-height:1.25}.row .info{flex:1}
+.row em{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:6px;color:var(--hint);font-size:12.5px;font-style:normal}
+.row[aria-current=true]{background:#e5f5f2;box-shadow:inset 4px 0 var(--sea)}
+.pill{display:inline-block;font-size:12px;font-weight:650;line-height:1.4;padding:3px 9px;border-radius:5px;white-space:nowrap}
+.row .pill{font-size:11px;padding:2px 6px}
+.alert{color:#92350e;background:#ffede1}.good{color:#065e50;background:#daf4ec}.cat{color:#22568d;background:#e6f1ff}.ask{color:#795400;background:#fff3cd}.old{color:#505e6b;background:#eaeef1}
+.panel{padding:24px 28px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:12px;flex-wrap:wrap}
+.toolbar>div{display:flex;gap:7px;align-items:center}.toolbar select{max-width:min(100%,310px)}
+.toolbar button,.toolbar .act{padding:7px 12px;font-size:13px}.solid{background:var(--sea);color:white;border-color:transparent}
+.titleline{display:flex;gap:12px;align-items:center;color:var(--sea);flex-wrap:wrap}.titleline .pill{text-transform:none;letter-spacing:0}
+.panel h2,.issuecard h2{font-size:clamp(25px,2.4vw,36px);line-height:1.12;letter-spacing:-.94px;margin:11px 0 5px}
+.sub{color:var(--hint);font-size:15px}.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;margin-top:12px}
+.hero figure{text-align:center}.hero img{max-width:100%;height:174px;object-fit:contain;display:block;margin:auto}
+figcaption{font-size:11px;color:var(--hint);margin:4px 0}.cost{background:#f0f6f6;border-radius:10px;padding:17px 19px}
+.cost b{font-size:clamp(22px,2.2vw,32px);line-height:1.17;letter-spacing:-.8px;display:block;margin:4px 0;font-variant-numeric:tabular-nums}
+.tax{font-weight:600;color:var(--sea);font-size:14px}.cost .term{font-size:13px;color:var(--hint);border-top:1px solid #d6e5e3;margin-top:12px;padding-top:10px}
+.cost a{font-size:12px}.note{font-size:14px;border-left:3px solid currentColor;border-radius:0 6px 6px 0;padding:11px 15px;margin-top:15px}
+.note strong{display:block;font-size:13px;margin-bottom:2px}.note p{color:#293e4a}
+h3{font-size:17px;letter-spacing:-.25px;margin:19px 0 9px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}dl div{display:flex;justify-content:space-between;align-items:baseline;gap:15px;font-size:14px;padding:7px 0;border-bottom:1px solid var(--stroke)}dt{color:var(--hint)}dd{font-weight:550;text-align:right}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:23px}
+ul{padding:0 0 0 17px;font-size:14px}li{margin-bottom:6px}li::marker{color:#11867f}
+.refs{border-top:1px solid var(--stroke);margin-top:14px}.refs h3{margin-top:12px}
+.refs .source{display:block;font-size:13px;margin:5px 0;overflow-wrap:anywhere;width:fit-content}.refs small,.foot,.empty{color:var(--hint);font-size:12px}.refs .num{color:var(--hint);margin-right:7px;letter-spacing:0}
+.more{margin-top:20px;padding-top:15px;border-top:1px solid var(--stroke)}.more a{display:inline-block;margin:7px 9px 0 0;font-size:13px}.foot{margin:14px 0}.empty{padding:24px;font-size:15px}
+.both{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.both .panel{padding:18px}.both .panel h2{font-size:23px}.both .hero,.both .details,.both dl{display:block}.both .hero img{height:135px}.both .cost{margin-top:11px;padding:12px}.both .cost b{font-size:23px}
+.both .note{font-size:13px}.both .hero figcaption{min-height:26px}
+#book{display:none}.issuecard{padding:23px}.issuecard a{font-weight:600}.issuecard p{margin:5px 0 17px}.issuecard h2{margin-bottom:22px}
+@media(max-width:1020px){.hero,.details,dl{grid-template-columns:1fr}.both{grid-template-columns:1fr}.topin{flex-wrap:wrap}.panel{padding:19px}.hero img{height:155px}}
+@media(max-width:745px){.workspace{display:block}.top h1{font-size:21px}.branding{gap:10px}.topin{padding:15px 4vw}.logo{width:39px}.top nav{gap:6px}.top .act,.top button{font-size:12px;padding:8px}.hint{font-size:12px}aside{max-height:338px;position:static;margin-bottom:14px}.row{padding:9px 12px}.toolbar select{max-width:85vw}.toolbar>div{flex-wrap:wrap}.panel{padding:17px}.panel h2{font-size:25px}dd{max-width:60%}.titleline{font-size:10px;letter-spacing:.7px}.hero{gap:8px}.tools{padding:10px}.tools>input,.duo select{font-size:16px}.duo{grid-template-columns:1fr 1fr}.both{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.both>.panel{min-width:93%;scroll-snap-align:start}}
+.kitpages{margin-top:12px;background:#edf6f5;padding:11px 13px;border-radius:6px;color:var(--sea);font-size:13px;font-weight:600}.kitpages summary{cursor:pointer}.kitpages img{display:block;width:100%;margin:12px auto;border:1px solid var(--stroke)}.kitpages p{font-size:12px;color:var(--hint);margin:7px 0;font-weight:normal}.sheet .kitpages{display:none}.both .kitpages{margin-top:8px}.both .panel{min-width:0} @page{size:A4;margin:0}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:white;font:10.4pt/1.32 Arial,sans-serif}
+ #screen{display:none!important}#book{display:block}
+ .sheet{height:296.5mm;width:210mm;padding:13mm 15mm 11mm;display:flex;flex-direction:column;break-after:page;position:relative}
+ .sheet:last-child{break-after:auto}
+ .stripe,.folio{display:flex;justify-content:space-between;align-items:center;font-size:8pt;letter-spacing:1.15px}
+ .stripe{border-top:3px solid var(--sea);padding:3mm 0 5mm}.stripe a,.folio a,.indexrow{text-decoration:none}
+ .folio{margin-top:auto;border-top:1px solid var(--stroke);padding-top:2.5mm;color:var(--hint);font-size:7.6pt;letter-spacing:.5px}
+ .sheet .panel{border:0;box-shadow:none;padding:0}
+ .sheet .panel h2{font-size:22pt;margin:2.2mm 0 1mm}
+ .sheet .sub{font-size:10.5pt}.sheet .titleline{font-size:8pt}.sheet .pill{font-size:8.5pt}
+ .sheet .hero{margin:3mm 0 1mm;display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+ .sheet .hero img{height:38mm;max-width:83mm}.sheet .cost{padding:3.5mm}.sheet figcaption{font-size:7.8pt}
+ .sheet .cost b{font-size:18pt;letter-spacing:-.6px}.sheet .cost .term{font-size:9pt;margin-top:2mm;padding-top:2mm}
+ .sheet .cost a,.sheet .tax{font-size:9pt}
+ .sheet .note{font-size:10pt;padding:2.6mm 3.4mm;margin:3mm 0 0}.note strong{font-size:9.5pt}
+ .sheet h3{font-size:12pt;margin:4.2mm 0 1.8mm}.sheet dl,.sheet .details{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}
+ .sheet dl div{font-size:9.5pt;padding:1.25mm 0;gap:2mm}.sheet dd{max-width:64%}
+ .sheet ul{font-size:9.7pt;padding-left:4mm}.sheet li{margin-bottom:1.4mm}
+ .sheet .refs{margin-top:2mm}.sheet .foot{line-height:1.3}.sheet .details h3 a{color:var(--ink);text-decoration-color:#6b9796}.sheet .refs .source{font-size:9pt;margin:1.3mm 0}.sheet .refs h3{margin-top:3mm}
+ .sheet .refs small{font-size:8pt}.sheet .foot{font-size:8.6pt;margin:3mm 0}
+ .sheet .more{display:none}
+ .sheet h1{font-size:23pt;line-height:1.08;letter-spacing:-.6pt;margin:0 0 2mm}
+ .lead{font-size:10pt;color:var(--hint);margin-bottom:4mm;max-width:176mm}
+ .indexrow{display:grid;grid-template-columns:8mm 1fr 42mm 25mm 7mm;align-items:center;gap:1.4mm;min-height:8.05mm;font-size:9.25pt;border-bottom:1px solid var(--stroke);color:var(--ink)}
+ .indexrow .pill{justify-self:start;font-size:7.8pt;padding:2px 6px}
+ .indexrow .price{font-size:8.9pt;font-variant-numeric:tabular-nums}
+ .indexrow .pagen{color:var(--sea);text-align:right;font-weight:bold}
+ .indexrow .number{font-size:8.5pt;color:var(--hint)}
+ .indexrow.hl{font-size:8pt;color:white;background:var(--ink);padding:0 2mm;min-height:7mm}
+ .indexnote{color:var(--hint);font-size:9.3pt;margin-top:4mm;line-height:1.4}
+ .indexnote p{margin:1.5mm 0}
+}
+nav{flex-wrap:wrap}.askbox{background:#f5f8fa;border-radius:8px;color:#192f3b;margin:10px 0;padding:9px 14px;font-size:14px}.askbox summary{color:#00695e;font-weight:600}.askbox p{margin:9px 0}.askbox b{color:#00695e}.issuecard .pill{margin-right:8px}.topin{flex-wrap:wrap}.issuecard h3{margin:18px 0}.issuecard p{margin-top:6px}
+@media print{.sheet .hero img{height:35mm}.sheet .note{font-size:9.6pt}.sheet .refs .source{margin:.9mm 0}.sheet .panel .foot{margin-top:2mm}.sheet .details li{line-height:1.26}.sheet .refs h3{margin-top:2.4mm}.sheet .refs{margin-top:1.2mm}}
+#area{min-width:0;scroll-margin-top:10px}.toolbar>div{max-width:100%}.toolbar select{min-width:0}.source{color:var(--hint)}
+@media(max-width:745px){.toolbar>div{width:100%}.toolbar .solid{width:100%}#second{width:100%;max-width:100%} .toolbar button{max-width:100%}.panel,.details>div,dl>div,.cost,.hero>*,.issuecard{min-width:0;overflow-wrap:anywhere}.top nav{flex-wrap:wrap}.panel dd{overflow-wrap:anywhere}}
+</style></head>
+<body><div id="screen"><header class="top"><div class="topin"><div class="branding">
+<svg class="logo" width="49" height="49" viewBox="0 0 52 52" fill="none" stroke="#7ee1cf"><circle cx="26" cy="26" r="20" stroke-width="2"/><circle cx="26" cy="26" r="12" stroke-width="5"/><path stroke-width="1.5" d="M26 0V12M26 40V52M0 26H12M40 26H52M26 26L39 13"/><circle cx="26" cy="26" r="2" fill="#7ee1cf"/></svg>
+<div><div class="kicker">НПК «Механик» &nbsp; / &nbsp; 22.12.2026</div><h1>База знаний оборудования</h1></div></div>
+<nav><button id="review">Сверка 20 карточек</button><a class="act" href="questions.pdf" target="_blank">Вопросы · 18</a><a class="act" href="catalog.pdf" target="_blank">PDF · 45 стр.</a><button id="print">Печать</button></nav>
+</div></header>
+<main><details class="hint"><summary>Цены и состав приведены по документам. Как проверять данные и читать статусы</summary><p>Приоритет у КП на точное исполнение. В сводном каталоге и XLSX комплектация может отличаться. Отметка «По КП» означает, что сведения взяты из предложения. Заводские паспорта в проверенной подборке не найдены.</p><p>Даты рядом с источниками означают время изменения файлов. Страницы считаются от обложки PDF. Срок в 21 день, где он указан, отсчитывается с отправки предложения. Наличие, налоги, гарантию и цену подтвердить перед расчётом.</p><p>Цены даны за указанную позицию или комплект. НДС показан по документу отдельно для базовой цены. Для опций проверять налог по их строке. Отдельно указанный аксессуар может уже входить в базу. Иллюстрация может включать опции.</p><p>В комплектации перечислены основные узлы. Для заказа сверить полную ведомость, количество, тип крепления, диаметр штанги, управление и ревизию. Взаимозаменяемость по одному диаметру не подтверждена.</p>
+<p>Из 20 проверенных карточек 3 переведены в «По КП», 17 требуют ответа. «Спорно» означает открытое расхождение, «Уточнить» — неполные данные для подбора, «Каталог» — есть только общий каталог. Архивные цены исключены из рабочих расчётов. Для поиска первоисточника используйте название, версию и страницу. В 27 карточках доступна ведомость комплектации.</p></details>
+<div class="workspace"><aside><div class="tools"><input type="search" aria-label="Поиск по оборудованию" id="search" placeholder="Модель, операция, оснастка…">
+<div class="duo"><select id="group" aria-label="Серия"></select><select id="state" aria-label="Статус"></select></div>
+<div class="meta"><span class="mini" id="count" aria-live="polite"></span><button class="link" id="reset">Сбросить</button></div></div>
+<div id="results"></div></aside><div id="area"><div class="toolbar" id="tools"></div><div id="display"></div>
+<p class="foot">Состав приведён по основным узлам. Фото может включать опции. Наличие, цену, НДС каждой позиции и совместимость сверять перед заказом. Для технической приёмки нужен паспорт конкретного исполнения.</p></div></div>
+</main></div>
+<div id="book"></div><script src="catalog.js"></script><script>
+;
+
+const el=id=>document.getElementById(id),one=id=>data.find(x=>x.id===id),all=arr=>arr.join('');
+const h=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const option=(id,t,selected=false)=>'<option value="'+h(id)+'"'+(selected?' selected':'')+'>'+h(t)+'</option>';
+const link=(url,txt)=>'<a href="'+h(url)+'" target="_blank" rel="noopener">'+h(txt)+'</a>';
+const badge=x=>'<span class="pill '+x.color+'">'+x.state+'</span>';
+const bullets=arr=>'<ul>'+all(arr.map(s=>'<li>'+h(s)+'</li>'))+'</ul>';
+function sourceKit(x){
+ if(!x.kitpages.length)return '';
+ return '<details class="kitpages"><summary>'+x.kitlabel+' · открыть фрагмент</summary><p>Порядок и количество по исходному документу. Нажмите на фрагмент для увеличения.</p>'+all(x.kpics.map((u,j)=>'<a href="'+u+'" target="_blank" rel="noopener"><img loading="lazy" src="'+u+'" alt="Ведомость комплектации, страница '+x.kitpages[j]+'"></a>'))+'</details>'
+}
+function requests(x){
+ if(!x.ask?.length)return '';
+ return '<details class="askbox"><summary>Вопросы для согласования · '+x.codes.join(', ')+'</summary>'+all(x.ask.map(q=>'<p><b>'+q.code+' · '+(q.code[0]==='И'?'Инженеры':'Продажи')+'</b> &nbsp; '+h(q.body)+'</p>'))+link('questions.pdf#page='+(x.codes[0][0]==='И'?1:2),'Листы для согласования')+'</details>'
+}
+function panel(x,other=null,printed=false){
+ const pairs=other?[...new Set([...x.stats,...other.stats].map(k=>k[0]))].map(k=>[k,Object.fromEntries(x.stats)[k]||'—']):x.stats;
+ return '<article class="panel"><div class="titleline"><span>'+x.id+' &nbsp; / &nbsp; '+h(x.cat)+'</span>'+badge(x)+'</div><h2>'+h(x.name)+'</h2><p class="sub">'+h(x.kind)+'</p>'+
+ '<div class="hero"><figure><img alt="'+h(x.name)+'" src="'+x.image+'"><figcaption>'+x.srcpic+'</figcaption></figure>'+
+ '<div class="cost">'+h(x.psrc)+'<b>'+x.price+'</b><span class="tax">'+h(x.tax)+'</span><div class="term">'+h(x.terms)+'</div></div></div>'+
+ '<div class="note '+x.color+'"><strong>'+x.tag+'</strong><p>'+h(x.remark)+'</p></div>'+(printed?'':requests(x))+
+ '<h3>Характеристики</h3><dl>'+all(pairs.map(([l,v])=>'<div><dt>'+h(l)+'</dt><dd>'+h(v)+'</dd></div>'))+'</dl>'+
+ '<div class="details"><div><h3>'+(printed&&x.kitpages.length?'Комплектация · с. '+x.kitpages.join('–'):'Комплектация')+'</h3>'+bullets(x.kit)+'</div><div><h3>Совместимость и опции</h3>'+bullets(x.extras)+'</div></div>'+
+ (printed?'':sourceKit(x))+'<div class="refs"><h3>Источники</h3>'+all(x.refs.map((v,i)=>'<span class="source">'+h((i+1)+'. '+v.label)+'</span>'))+'<small>Страницы PDF считаются от обложки. Даты относятся к файлам.</small></div>'+
+ '<div class="more"><div class="mini">Связанные карточки</div>'+all(x.related.map(i=>'<a href="#'+i+'" data-jump="'+i+'">'+h(one(i).name)+'</a>'))+'</div></article>'
+}
+const gr=el('group'),st=el('state'),q=el('search'),res=el('results'),disp=el('display'),toolbar=el('tools');
+gr.innerHTML=option('','Все серии')+all([...new Set(data.map(x=>x.cat))].map(s=>option(s,s)));
+st.innerHTML=option('','Все статусы')+all(['Спорно','Уточнить','По КП','Каталог','Архив'].map(s=>option(s,s)));
+disp.addEventListener('toggle',()=>{if(disp.className==='both')align()},true);
+let active=one(location.hash.slice(1))?.id||'01',right='',list=data,review=false;
+function normal(s){return s.toLowerCase().replace(/т570/g,'t570').replace(/нео/g,'neo').replaceAll('ё','е').replace(/нт/g,'ht').replace(/ht/g,'nt').replace(/нф/g,'nf').replace(/нео/g,'neo').replace(/миp|мир/g,'mir').replace(/вс|bc|vs/g,'вс').replace(/[xх×]/g,'х').replace(/[^a-zа-я0-9]/g,'')}
+const key=x=>normal([x.name,x.cat,x.kind,x.price,x.kit,x.stats,x.extras,x.remark,x.codes||[],(x.ask||[]).map(t=>t.body),x.refs.map(v=>v.title)].join(' '));
+const keys=data.map(key);
+function update(){
+ const s=normal(q.value),words=q.value.trim().split(/\s+/).map(normal);
+ list=data.filter((x,i)=>(!gr.value||gr.value===x.cat)&&(!st.value||st.value===x.state)&&(!s||x.id===s||words.every(w=>keys[i].includes(w))));
+ if(s){const direct=list.filter(x=>words.every(w=>normal(x.name).includes(w)));if(direct.length&&/[a-zа-я]/.test(s))list=direct;list.sort((a,b)=>score(b)-score(a))}
+ function score(x){let nm=normal(x.name);return (nm===s?50:nm.includes(s)?30:0)+words.filter(w=>nm.includes(w)).length*5+(x.id===s?100:0)}
+ if(!list.some(x=>x.id===active)||s)active=list[0]?.id||'';
+ review=false;right='';draw(true);
+}
+function pick(id,scroll=false){
+ if(!one(id))return;
+ if(!list.some(x=>x.id===id)){q.value=gr.value=st.value='';list=data}
+ active=id;review=false;if(right===id)right='';draw(true);
+ if(scroll&&innerWidth<746)el('area').scrollIntoView({block:'start'})
+}
+function draw(reveal=false){
+ el('count').textContent='Карточки · '+list.length+' из '+data.length;
+ let scroll=res.scrollTop;
+ res.innerHTML=all(list.map(x=>'<button class="row" data-id="'+x.id+'" aria-current="'+(!review&&x.id===active)+'"><span class="num">'+x.id+'</span><span class="info"><strong>'+h(x.name)+'</strong><em>'+h(x.price)+badge(x)+'</em></span></button>'));
+ res.scrollTop=scroll;
+ let here=res.querySelector('[aria-current=true]');if(here&&reveal){
+ let y=here.getBoundingClientRect().top-res.getBoundingClientRect().top;
+ if(y<0||y+here.offsetHeight>res.clientHeight)res.scrollTop+=y-25}
+ let x=one(active),j=list.indexOf(x),y=one(right);
+ toolbar.innerHTML='';disp.className='';
+ if(review){
+ history.replaceState(null,'','#review');document.title='Сверка · База знаний НПК «Механик»';disp.innerHTML='<section class="issuecard"><h2>Сверка 20 карточек</h2><p>Проверено 22.12.2026 по документам НПК «Механик». Приоритет у КП конкретного исполнения. Для 17 карточек нужны ответы.</p>'+link('questions.pdf','10 вопросов инженерам и 8 отделу продаж')+all([false,true].map(open=>'<h3>'+(open?'Открыто · 17':'Снято по модельным КП · 3')+'</h3>'+all(data.filter(v=>v.audit&&Boolean(v.codes.length)===open).map(v=>badge(v)+'<a href="#'+v.id+'" data-jump="'+v.id+'">'+v.id+' · '+h(v.name)+'</a><p>'+h(v.remark)+'</p>'+requests(v)))))+'</section>';
+ toolbar.innerHTML='<button data-go="back">← К карточке</button>';return}
+ if(!x){disp.innerHTML='<div class="panel empty">Совпадений нет. Измените запрос или сбросьте фильтры.</div>';return}
+ history.replaceState(null,'','#'+x.id);document.title=x.name+' · База знаний НПК «Механик»';
+ toolbar.innerHTML='<div><button aria-label="Предыдущая карточка" data-go="prev" '+(j<=0?'disabled':'')+'>←</button><button aria-label="Следующая карточка" data-go="next" '+(j===list.length-1?'disabled':'')+'>→</button><button data-go="share" aria-live="polite">Ссылка на модель</button></div><div>'+(y?'<select id="second" aria-label="Модель для сравнения">'+all(data.filter(z=>z.id!==x.id).map(z=>option(z.id,z.name,z.id===right)))+'</select><button data-go="stop">Закрыть сравнение</button>':'<button class="solid" data-go="compare">Сравнить с другой моделью</button>')+'</div>';
+ if(y){disp.className='both';disp.innerHTML=panel(x,y)+panel(y,x);el('second').onchange=ev=>{right=ev.target.value;draw()};align()}
+ else disp.innerHTML=panel(x)
+}
+function align(){
+ const pair=[...disp.children];if(pair.length!==2)return
+ for(let selector of ['.titleline','h2','.sub','.hero','.note',...Array.from(pair[0].querySelectorAll('dl div'),(_,i)=>'dl div:nth-child('+(i+1)+')'),'.details>div:first-child','.details>div:last-child']){
+ const both=pair.map(p=>p.querySelector(selector));both.forEach(p=>p.style.minHeight='');if(innerWidth>1020){const mx=Math.max(...both.map(p=>p.offsetHeight));both.forEach(p=>p.style.minHeight=mx+'px')}
+ }
+}
+window.addEventListener('resize',align);
+q.oninput=update;gr.onchange=update;st.onchange=update;el('reset').onclick=()=>{q.value=gr.value=st.value='';active='01';update()};
+res.onclick=ev=>{const b=ev.target.closest('[data-id]');if(b)pick(b.dataset.id,true)};
+disp.onclick=ev=>{const b=ev.target.closest('[data-jump]');if(b){ev.preventDefault();pick(b.dataset.jump,true);if(innerWidth>=746)window.scrollTo(0,0)}};
+toolbar.onclick=ev=>{
+ const op=ev.target.dataset.go,x=one(active),i=list.indexOf(x);
+ if(!op)return;
+ if(op==='share'){
+   const button=ev.target,url=location.protocol==='file:'?'https://vladssl.github.io/npk-mechanic-kb/#'+x.id:location.href;
+   const fallback=()=>window.prompt('Скопируйте ссылку на модель',url);
+   if(!navigator.clipboard)return fallback();
+   return navigator.clipboard.writeText(url).then(()=>{
+     button.textContent='Ссылка скопирована';
+     setTimeout(()=>{button.textContent='Ссылка на модель'},2200)
+   },fallback);
+ }
+ if(op==='prev'||op==='next')return pick(list[i+(op==='prev'?-1:1)]?.id);
+ if(op==='compare')right=x.related[0]||data.find(t=>t.id!==active).id;
+ if(op==='stop')right='';
+ if(op==='back')return pick(active||'01');
+ draw()
+};
+el('review').onclick=()=>{q.value=gr.value='';st.value='';update();list=data.filter(v=>v.audit);active=list[0].id;review=true;draw();if(innerWidth<746)el('area').scrollIntoView()};
+function route(){
+ if(location.hash==='#review')return el('review').click();
+ pick(one(location.hash.slice(1))?.id||'01',!!location.hash)
+}
+window.addEventListener('hashchange',route);
+const stripe=(s,target)=>'<div class="stripe"><a href="#'+target+'">НПК «Механик» &nbsp; / &nbsp; '+s+'</a><span>22.12.2026</span></div>';
+const footer=(n,to,txt)=>'<div class="folio"><a href="#'+to+'">'+txt+'</a><span>'+String(n).padStart(2,'0')+' &nbsp; / &nbsp; 45</span></div>';
+function toc(t){
+ let block=t?data.slice(23):data.slice(0,23);
+ return '<div class="sheet" id="index'+t+'">'+stripe('Технический справочник','index'+(1-t))+
+ '<h1>'+(t?'Закалка, оснастка и другие серии':'Станки и комплексы')+'</h1><p class="lead">'+(t?'Установки УДГЗ, сварка, торцевание, контроль твёрдости и линейка ELSA. Две последние карточки относятся к предложениям с истёкшим сроком.':'43 карточки оборудования и исполнений. Нажмите на модель, чтобы открыть карточку. Вторая часть оглавления находится на следующей странице.')+'</p>'+
+ '<div class="indexrow hl"><span>№</span><span>Модель или исполнение</span><span>Цена из документа</span><span>Статус</span><span>Стр.</span></div>'+
+ all(block.map(x=>'<a class="indexrow" href="#model'+x.id+'"><span class="number">'+x.id+'</span><b>'+h(x.name)+'</b><span class="price">'+h(x.price)+(x.tax.includes('22%')?' *':'')+'</span>'+badge(x)+'<span class="pagen">'+x.folio+'</span></a>'))+
+ '<div class="indexnote">'+(t?'<p><b>По КП</b> — сведения из предложения. <b>Спорно</b> — остались вопросы к документам. <b>Уточнить</b> — для подбора нужны дополнительные сведения. <b>Каталог</b> — отдельного свежего КП нет. <b>Архив</b> — срок цены истёк.</p><p>К каждой модели приведены основные узлы и выбранные опции. Наличие позиции в общем прайсе не гарантирует совместимость. Перед заказом сверить спецификацию, паспорт, артикул и количество. Иллюстрация может содержать дополнительные принадлежности.</p><p>Для поиска документа используйте название, версию и страницу. Нумерация начинается с обложки. Даты относятся к файлам.</p>':'<p>* В КП ZQ 40 и ZQ 50 включён НДС 22%. К остальным числовым ценам в оглавлении по документам прибавляется НДС 7%. Налог на опции сверять по конкретной строке.</p><p>Это срез документов для подбора. Перед расчётом подтвердить цену, наличие и срок. Сверены 20 карточек, 17 требуют ответа. Коды И и П отсылают к отдельному файлу «questions.pdf».</p>')+'</div>'+
+ footer(t+1,'index'+(1-t),t?'← Станки и комплексы':'Закалка, оснастка, ELSA и архив →')+'</div>'
+}
+function buildBook(full=true){
+ let pages=full?data:[one(active),one(right)].filter(Boolean);
+ if(review||!pages.length){full=true;pages=data}
+ el('book').innerHTML=(full?toc(0)+toc(1):'')+all(pages.map(v=>{
+ const home=+v.id<24?'index0':'index1';
+ return '<div class="sheet" id="model'+v.id+'">'+stripe('Технический справочник',home)+panel(v,null,true)+'<p class="foot">Сверить состав, цену, НДС по опциям и наличие перед заказом. Иллюстрация может включать опции. Для технической приёмки нужен паспорт конкретного исполнения.</p>'+footer(v.folio,home,'← К оглавлению &nbsp; / &nbsp; '+v.cat)+'</div>'
+ }))
+}
+let full=location.search==='?print';
+if(full)buildBook(true);
+window.onbeforeprint=()=>{if(!full)buildBook(false)};
+el('print').onclick=()=>{buildBook(false);window.print()};
+route();
+</script></body></html>
