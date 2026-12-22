@@ -55,7 +55,6 @@ ul{padding:0 0 0 17px;font-size:14px}li{margin-bottom:6px}li::marker{color:#1186
 #book{display:none}.issuecard{padding:23px}.issuecard a{font-weight:600}.issuecard p{margin:5px 0 17px}.issuecard h2{margin-bottom:22px}
 @media(max-width:1020px){.hero,.details,dl{grid-template-columns:1fr}.both{grid-template-columns:1fr}.topin{flex-wrap:wrap}.panel{padding:19px}.hero img{height:155px}}
 @media(max-width:745px){.workspace{display:block}.top h1{font-size:21px}.branding{gap:10px}.topin{padding:15px 4vw}.logo{width:39px}.top nav{gap:6px}.top .act,.top button{font-size:12px;padding:8px}.hint{font-size:12px}aside{max-height:338px;position:static;margin-bottom:14px}.row{padding:9px 12px}.toolbar select{max-width:85vw}.toolbar>div{flex-wrap:wrap}.panel{padding:17px}.panel h2{font-size:25px}dd{max-width:60%}.titleline{font-size:10px;letter-spacing:.7px}.hero{gap:8px}.tools{padding:10px}.tools>input,.duo select{font-size:16px}.duo{grid-template-columns:1fr 1fr}.both{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.both>.panel{min-width:93%;scroll-snap-align:start}}
-.kitpages{margin-top:12px;background:#edf6f5;padding:11px 13px;border-radius:6px;color:var(--sea);font-size:13px;font-weight:600}.kitpages summary{cursor:pointer}.kitpages img{display:block;width:100%;margin:12px auto;border:1px solid var(--stroke)}.kitpages p{font-size:12px;color:var(--hint);margin:7px 0;font-weight:normal}.sheet .kitpages{display:none}.both .kitpages{margin-top:8px}.both .panel{min-width:0} @page{size:A4;margin:0}
 @media print{
  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
  body{background:white;font:10.4pt/1.32 Arial,sans-serif}
@@ -101,7 +100,7 @@ nav{flex-wrap:wrap}.askbox{background:#f5f8fa;border-radius:8px;color:#192f3b;ma
 <nav><button id="review">Сверка 20 карточек</button><button id="print">Печать</button></nav>
 </div></header>
 <main><details class="hint"><summary>Цены и состав приведены по документам. Как проверять данные и читать статусы</summary><p>Приоритет у КП на точное исполнение. В сводном каталоге и XLSX комплектация может отличаться. Отметка «По КП» означает, что сведения взяты из предложения. Заводские паспорта в проверенной подборке не найдены.</p><p>Даты рядом с источниками означают время изменения файлов. Срок в 21 день, где он указан, отсчитывается с отправки предложения. Наличие, налоги, гарантию и цену подтвердить перед расчётом.</p><p>Цены даны за указанную позицию или комплект. НДС показан по документу отдельно для базовой цены. Для опций проверять налог по их строке. Отдельно указанный аксессуар может уже входить в базу. Иллюстрация может включать опции.</p><p>В комплектации перечислены основные узлы. Для заказа сверить полную ведомость, количество, тип крепления, диаметр штанги, управление и ревизию. Взаимозаменяемость по одному диаметру не подтверждена.</p>
-<p>Из 20 проверенных карточек 3 переведены в «По КП», 17 требуют ответа. «Спорно» означает открытое расхождение, «Уточнить» — неполные данные для подбора, «Каталог» — есть только общий каталог. Архивные цены исключены из рабочих расчётов. Для поиска первоисточника используйте название, версию и страницу. В 27 карточках доступна ведомость комплектации.</p></details>
+<p>Из 20 проверенных карточек 3 переведены в «По КП», 17 требуют ответа. «Спорно» означает открытое расхождение, «Уточнить» — неполные данные для подбора, «Каталог» — есть только общий каталог. Архивные цены исключены из рабочих расчётов. Для поиска первоисточника используйте название, версию и страницу. В 27 карточках есть списки комплектации.</p></details>
 <div class="workspace"><aside><div class="tools"><input type="search" aria-label="Поиск по оборудованию" id="search" placeholder="Модель, операция, оснастка…">
 <button id="global-search" type="button" class="link">Найти во всём каталоге ↗</button>
 <div class="duo"><select id="group" aria-label="Серия"></select><select id="state" aria-label="Статус"></select></div>
@@ -117,9 +116,9 @@ const h=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('
 const option=(id,t,selected=false)=>'<option value="'+h(id)+'"'+(selected?' selected':'')+'>'+h(t)+'</option>';
 const badge=x=>'<span class="pill '+x.color+'">'+x.state+'</span>';
 const bullets=arr=>'<ul>'+all(arr.map(s=>'<li>'+h(s)+'</li>'))+'</ul>';
-function sourceKit(x){
- if(!x.kitpages.length)return '';
- return '<details class="kitpages"><summary>'+x.kitlabel+' · открыть фрагмент</summary><p>Порядок и количество по исходному документу. Нажмите на фрагмент для увеличения.</p>'+all(x.kpics.map((u,j)=>'<a href="'+u+'" target="_blank" rel="noopener nofollow"><img loading="lazy" src="'+u+'" alt="Ведомость комплектации, страница '+x.kitpages[j]+'"></a>'))+'</details>'
+function kitText(x){
+ if(!x.kitList?.length)return bullets(x.kit);
+ return (x.kitNote?'<p>'+h(x.kitNote)+'</p>':'')+bullets(x.kitList.map(row=>row.join(' — ')))
 }
 function requests(x){
  if(!x.ask?.length)return '';
@@ -132,8 +131,8 @@ function panel(x,other=null,printed=false){
  '<div class="cost">'+h(x.psrc)+'<b>'+x.price+'</b><span class="tax">'+h(x.tax)+'</span><div class="term">'+h(x.terms)+'</div></div></div>'+
  '<div class="note '+x.color+'"><strong>'+x.tag+'</strong><p>'+h(x.remark)+'</p></div>'+(printed?'':requests(x))+
  '<h3>Характеристики</h3><dl>'+all(pairs.map(([l,v])=>'<div><dt>'+h(l)+'</dt><dd>'+h(v)+'</dd></div>'))+'</dl>'+
- '<div class="details"><div><h3>'+(printed&&x.kitpages.length?'Комплектация · с. '+x.kitpages.join('–'):'Комплектация')+'</h3>'+bullets(x.kit)+'</div><div><h3>Совместимость и опции</h3>'+bullets(x.extras)+'</div></div>'+
- (printed?'':sourceKit(x))+'<div class="refs"><h3>Источники</h3>'+all(x.refs.map((v,i)=>'<span class="source">'+h((i+1)+'. '+v.label)+'</span>'))+'<small>Даты относятся к файлам.</small></div>'+
+ '<div class="details"><div><h3>'+(printed&&x.kitpages.length?'Комплектация · с. '+x.kitpages.join('–'):'Комплектация')+'</h3>'+(printed?bullets(x.kit):kitText(x))+'</div><div><h3>Совместимость и опции</h3>'+bullets(x.extras)+'</div></div>'+
+ '<div class="refs"><h3>Источники</h3>'+all(x.refs.map((v,i)=>'<span class="source">'+h((i+1)+'. '+v.label)+'</span>'))+'<small>Даты относятся к файлам.</small></div>'+
  '<div class="more"><div class="mini">Связанные карточки</div>'+all(x.related.map(i=>'<a href="#'+i+'" data-jump="'+i+'">'+h(one(i).name)+'</a>'))+'</div></article>'
 }
 const gr=el('group'),st=el('state'),q=el('search'),res=el('results'),disp=el('display'),toolbar=el('tools');
@@ -142,7 +141,7 @@ st.innerHTML=option('','Все статусы')+all(['Спорно','Уточн�
 disp.addEventListener('toggle',()=>{if(disp.className==='both')align()},true);
 let active=one(location.hash.slice(1))?.id||'01',right='',list=data,review=false;
 function normal(s){return s.toLowerCase().replace(/т570/g,'t570').replace(/нео/g,'neo').replaceAll('ё','е').replace(/нт/g,'ht').replace(/ht/g,'nt').replace(/нф/g,'nf').replace(/нео/g,'neo').replace(/миp|мир/g,'mir').replace(/вс|bc|vs/g,'вс').replace(/[xх×]/g,'х').replace(/[^a-zа-я0-9]/g,'')}
-const key=x=>normal([x.name,x.cat,x.kind,x.price,x.kit,x.stats,x.extras,x.remark,x.codes||[],(x.ask||[]).map(t=>t.body),x.refs.map(v=>v.title)].join(' '));
+const key=x=>normal([x.name,x.cat,x.kind,x.price,x.kit,x.kitList,x.stats,x.extras,x.remark,x.codes||[],(x.ask||[]).map(t=>t.body),x.refs.map(v=>v.title)].join(' '));
 const keys=data.map(key);
 function update(){
  const s=normal(q.value),words=q.value.trim().split(/\s+/).map(normal);
