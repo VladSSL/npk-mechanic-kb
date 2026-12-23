@@ -74,7 +74,7 @@ h2{font-size:clamp(25px,2.4vw,36px);line-height:1.13;letter-spacing:-.9px;overfl
 .hero>*{min-width:0}
 .photo{position:relative;width:100%;display:block;cursor:zoom-in;border-radius:8px}
 .photo:hover:not(:disabled){background:#fff}
-.photo img{height:clamp(150px,13.25vw,197px);width:100%;object-fit:contain;display:block}
+.photo-frame{height:clamp(150px,13.25vw,197px);width:100%;display:block}
 .photo svg{position:absolute;bottom:4px;right:4px;color:var(--muted);width:27px;height:27px;border-radius:7px;background:#f1f6f6cc;padding:5px}
 .photo:hover svg{color:var(--teal);background:#d7eeeb}
 .cost{border-radius:12px;padding:16px 19px;background:#f0f6f6}
@@ -157,7 +157,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(min-width:741px) and (max-width:940px){
  main{grid-template-columns:285px minmax(0,1fr)}.controls{padding-inline:10px}.sort{gap:4px}.sort button{font-size:11.5px}
- article{padding:15px}.hero{grid-template-columns:1fr 1.15fr}.photo img{height:132px}
+ article{padding:15px}.hero{grid-template-columns:1fr 1.15fr}.photo-frame{height:132px}
  .pair,dl{grid-template-columns:1fr}.tabs{gap:16px}.tabs button{font-size:14px;gap:6px}
  .row{padding-left:12px;gap:4px}.row strong{font-size:18px}.preview{font-size:12px}
  .cost{padding:12px}.price-line+.price-line{padding-top:6px;margin-top:6px}
@@ -180,7 +180,7 @@ body:has(dialog[open]){overflow:hidden}
  h2{font-size:clamp(21px,5.7vw,27px);letter-spacing:-.5px}.kind{font-size:13px}
  article{padding:16px 14px 18px}
  .hero{margin:11px 0 7px;grid-template-columns:1fr 1.15fr;gap:7px}
- .photo img{height:clamp(116px,30vw,157px)}.photo svg{width:23px;height:23px;padding:4px;bottom:0;right:0}
+ .photo-frame{height:clamp(116px,30vw,157px)}.photo svg{width:23px;height:23px;padding:4px;bottom:0;right:0}
  .cost{padding:10px;min-height:105px}.cost p{font-size:11px;line-height:1.3;margin-top:6px}
  .amount{letter-spacing:-.6px}.gross .amount{letter-spacing:-.3px}.price-line small{font-size:14px}
  .price-line+.price-line{padding-top:6px;margin-top:6px}.hold{font-size:17px}
@@ -202,7 +202,7 @@ body:has(dialog[open]){overflow:hidden}
  @page{margin:13mm}
  body{background:white;color:#132d3b}main{display:block;margin:0;padding:0}
  header,aside,#catalog,.stepper,.photo svg,.tabs,.finder,dialog{display:none!important}
- article{padding:0;border:0;box-shadow:none}article h2{font-size:25px}.photo img{height:110px}
+ article{padding:0;border:0;box-shadow:none}article h2{font-size:25px}.photo-frame{height:110px}
  .hero{grid-template-columns:1fr 1fr;break-inside:avoid}.pair{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr}
  dl div,.pair>div,li{break-inside:avoid}
 
@@ -242,6 +242,13 @@ body:has(dialog[open]){overflow:hidden}
 @media print{.variants [aria-pressed=false]{display:none}.variants [aria-pressed=true]{color:var(--ink);background:white}}
 
 .photo{overflow:hidden}
+.photo-frame{display:block;position:relative;overflow:hidden}
+.photo-frame img{
+ position:absolute;display:block;object-fit:contain;max-width:none;
+ width:var(--size,100%);height:var(--size,100%);top:var(--offset,0%);left:var(--offset,0%)
+}
+@media screen{.photo-frame{filter:url(#photo-detail)}}
+@media screen and (max-resolution:1.49dppx){.photo-frame{filter:url(#photo-detail-1x)}}
 
 #scope{display:flex;align-items:center;height:42px;padding-left:13px;color:var(--teal);font-size:14px}
 #scope:not([hidden])~svg{display:none}
@@ -260,6 +267,16 @@ body:has(dialog[open]){overflow:hidden}
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <filter id="photo-detail" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+   <feGaussianBlur stdDeviation="0.56" edgeMode="duplicate" result="soft"/>
+   <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.4" k3="-0.4"/>
+  </filter>
+  <filter id="photo-detail-1x" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+   <feGaussianBlur stdDeviation="1.02" edgeMode="duplicate" result="soft"/>
+   <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.32" k3="-0.32"/>
+  </filter>
+ </defs>
  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5m0 9h3.5V8h-19v9H6m0-4h12v8H6zm12-2h.5"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
@@ -547,7 +564,9 @@ function priceBox(x){
 const specs=x=>'<dl>'+x.stats.map(([title,value])=>'<div><dt>'+escapeHtml(title)+'</dt><dd>'+escapeHtml(value)+'</dd></div>').join('')+'</dl>';
 function setView(x,idx){
  const pic=ui.panel.querySelector('.photo img');
- pic.style.transform='scale('+(x.views?.[idx].scale||1)+')';
+ const scale=x.views?.[idx].scale||1;
+ pic.style.setProperty('--size',100*scale+'%');
+ pic.style.setProperty('--offset',50*(1-scale)+'%');
  pic.src=x.views?.[idx].src||x.photo;
  pic.alt=[x.name,x.variant,x.views?.[idx].label].filter(Boolean).join(' · ');
  ui.panel.querySelectorAll('[data-variant]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.variant===idx)))
@@ -569,7 +588,7 @@ function renderCard(term=ui.q.value){
  ui.panel.innerHTML=back+'<div class="headline"><div><h2 tabindex="-1">'+escapeHtml(x.name)+'</h2>'+specLine(x)+'<p class="kind">'+escapeHtml(sub)+(x.archive?'<span class="archive">Архив</span>':'')+'</p></div>'+
  '<div class="stepper"><button aria-label="Предыдущая модель" title="Предыдущая модель" data-move="-1" '+(i===0?'disabled':'')+'>'+icon('prev')+'</button>'+
  '<button aria-label="Следующая модель" title="Следующая модель" data-move="1" '+(i===visible.length-1?'disabled':'')+'>'+icon('next')+'</button></div></div>'+
- '<div class="hero"><div><button class="photo" data-view="photo" title="Увеличить фото"><img alt="">'+icon('zoom')+'</button>'+variants+'</div>'+
+ '<div class="hero"><div><button class="photo" data-view="photo" title="Увеличить фото"><span class="photo-frame"><img alt=""></span>'+icon('zoom')+'</button>'+variants+'</div>'+
  '<div class="cost">'+(x.unit?'<div class="unit">'+escapeHtml(x.unit)+'</div>':'')+priceBox(x)+'</div></div>'+
  (x.photoNote?'<p class="photo-note">'+escapeHtml(x.photoNote)+'</p>':'')+details;
  setView(x,x.views?.length>1&&(/прав/i.test(term)&&x.views[1].label==='Правая'||/400/.test(term)&&x.views[1].label==='До 400 мм')?1:0);
