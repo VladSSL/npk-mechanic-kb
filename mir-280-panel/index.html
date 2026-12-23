@@ -186,6 +186,30 @@ body.night[data-look="9"]{--bg:#101329;--hot:#bbb2ff;--active:#161739;--bar:#292
  #leftLook{font-size:12px;padding:3px}
 }
 
+
+#drawing3:has(.weldZoom5){width:min(96vw,1520px)}
+.weldZoom5{background:var(--tile)}
+.chooseWeld5{display:flex;justify-content:center;gap:5px;margin:0 0 10px;padding:4px;background:var(--bar);border-radius:10px}
+.chooseWeld5 button{flex:1;font-size:15px;font-weight:600;justify-content:center;padding:0 6px;min-height:36px}
+.chooseWeld5 button.on{background:var(--hot);color:var(--active)}
+.weldCanvas5{height:min(45vw,calc(96dvh - 156px),690px);border-radius:10px;overflow:hidden}
+#illustration3 .weldCanvas5 svg{width:100%;height:100%;max-height:none}
+@media(max-width:719px) and (orientation:portrait){
+ #drawing3:has(.weldZoom5){padding:8px}
+ .chooseWeld5{display:grid;grid-template-columns:1fr 1fr}
+ .chooseWeld5 button{font-size:14px}
+ .weldCanvas5{height:min(78vw,calc(96dvh - 190px))}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #drawing3:has(.weldZoom5){padding:4px 9px 7px}
+ #drawing3:has(.weldZoom5) .pair{margin-bottom:0}
+ #drawing3:has(.weldZoom5) .pair button{min-height:30px}
+ .chooseWeld5{margin-bottom:4px;padding:2px}
+ .chooseWeld5 button{font-size:13px;min-height:28px}
+ .weldCanvas5{height:calc(96dvh - 88px)}
+}
+
+
 </style></head>
 <body>
 <div class="wrap">
@@ -1000,6 +1024,7 @@ function draw(){
  for(let [key,which] of [['design',V],['mode',N]])$$('[data-'+key+']').forEach(b=>{let set=+b.dataset[key]===which;b.classList.toggle('on',set);b.setAttribute('aria-pressed',String(set))});
  if(before.open)duo();
  if(focused&&area)document.querySelector('#'+area+' [data-act="'+focused+'"][tabindex="0"]')?.focus({preventScroll:true});
+ $('#detail3').title='Показать схему крупно';
  $('#detail3').hidden=!(V>=ALIGNED&&!S.edit&&[7,17,19].includes(S.modal||S.w));
  $('#contextHelp').textContent=V===TITAN?'«Титан» — рельефные клавиши и подсветка выбранных функций.':V===PULSE?'«Импульс» — цветные клавиши с разной формой для каждой команды.':V===ALIGNED?'Apple 1:1 сохраняет расположение кнопок и чисел на исходном пульте.':V===REFRESH?'Оригинал+ сохраняет компоновку и рисунки исходного пульта.':V===OLD?(N?'Ночная адаптация исходного пульта.':'Интерактивная реконструкция исходного пульта Flexem.'):'Выбор дизайна сохраняет открытое окно и введённые значения.';
 }
@@ -1089,12 +1114,15 @@ function attachViews(){
 
 function enterLink(){
  const dest=location.hash.substring(1).toLowerCase();
- const design={original:5,classic:0,scheme:1,large:2,apple:3,borg:4,'borg-night':4,'apple-night':3,pair:3,compare:3,'apple-original':6,'apple-original-night':6,'original-plus':7,'original-plus-night':7,'pair-apple':6,'pair-plus':7,titan:8,'titan-night':8,pulse:9,'pulse-night':9,'pair-titan':8,'pair-pulse':9,buttons:9,'buttons-night':9,'options':9,'options-weld':9};
+ const design={original:5,classic:0,scheme:1,large:2,apple:3,borg:4,'borg-night':4,'apple-night':3,pair:3,compare:3,'apple-original':6,'apple-original-night':6,'original-plus':7,'original-plus-night':7,'pair-apple':6,'pair-plus':7,titan:8,'titan-night':8,pulse:9,'pulse-night':9,'pair-titan':8,'pair-pulse':9,buttons:9,'buttons-night':9,'options':9,'options-weld':9,
+  'titan-weld':8,'titan-weld-night':8,'pulse-weld':9,'pulse-weld-night':9,'pair-titan-weld':8,'weld-modes':9,'weld-modes-night':9};
  if(!Object.prototype.hasOwnProperty.call(design,dest)){draw();return}
  V=design[dest];N=dest.endsWith('-night')?1:0;
  if(before.open)before.close();if(compare.open)compare.close();if($('#drawing3').open)$('#drawing3').close();
+ if(['titan-weld','titan-weld-night','pulse-weld','pulse-weld-night','pair-titan-weld','weld-modes','weld-modes-night'].includes(dest))go(7);
  draw();
  if(dest==='pair'||dest.startsWith('pair-'))compareOriginal();
+ if(dest==='weld-modes'||dest==='weld-modes-night')compareOriginal(TITAN);
  if(['buttons','buttons-night','options','options-weld'].includes(dest)){
   if(dest==='options'||dest==='options-weld')go(dest==='options'?22:23);
   draw();compareOriginal(TITAN)
@@ -1608,13 +1636,14 @@ function alignedKeyboard(){
 }
 
 
-// This viewer is outside the simulated LCD. It uses the original pixel dimensions.
+// Matching detail view outside the simulated LCD.
 const drawing3=$('#drawing3');
 $('#detail3').onclick=()=>{
  const i=S.modal||S.w;
  if(![7,17,19].includes(i))return;
  $('#drawing3 h2').textContent=names[i];
- $('#illustration3').innerHTML=i===7?
+ if(i===7&&V>=TITAN)showWeldZoom5();
+ else $('#illustration3').innerHTML=i===7?
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 270 1871 448" width="1871" height="448" aria-label="Спиральная, круговая и секторная наплавка">${artImg(7,0,0,1871,955)}</svg>`:
   `<img alt="${esc(names[i])}" src="${art3[i]}">`;
  drawing3.showModal()
@@ -2009,6 +2038,178 @@ function command4(p,note,x,y,k,label){
 
 
 
+
+// Screen 7. A single projection for each of the three paths, at any zoom.
+// Coordinates are illustration units only. Nothing here supplies machine values.
+function weldPalette5(metal){
+ return {
+  weld:metal?'#e82521':'#ec345c',bridge:metal?'#0572e6':'#1365ec',
+  weldEdge:metal?'#9d1719':'#ae1b45',bridgeEdge:metal?'#034998':'#1949b8',
+  line:metal?'#465663':N?'#c1bdff':'#45389e'
+ }
+}
+function weldingDefs5(metal){
+ const g=(id,stops,dx=0,dy=1)=>`<linearGradient id="w5${id}" x1="0" y1="0" x2="${dx}" y2="${dy}">`+
+  stops.map(([n,color])=>`<stop offset="${n}%" stop-color="${color}"/>`).join('')+'</linearGradient>';
+ let d=`<radialGradient id="w5Shade"><stop stop-color="${N?'#030618':'#0c1c30'}" stop-opacity=".38"/><stop offset="1" stop-color="#0b1424" stop-opacity="0"/></radialGradient>`;
+ if(metal){
+  d+=g('Jacket',[[0,'#8f9da7'],[4,'#c5cdd3'],[12,'#f9fbfd'],[17,'#edf4f9'],[31,'#b2bec8'],[43,'#84929f'],[53,'#a4b0b9'],[72,'#e0e5e9'],[83,'#b6c1c9'],[94,'#727e87'],[100,'#52616b']]);
+  d+=g('Face',[[0,'#8f9ba5'],[16,'#fcfeff'],[25,'#cdd6de'],[50,'#8b98a3'],[65,'#fff'],[79,'#bbc5cc'],[100,'#707e8a']],.74,.74);
+  d+=g('Inside',[[0,'#3f4d57'],[15,'#778793'],[36,'#a8b5bf'],[56,'#d3dbe1'],[76,'#f7fafb'],[89,'#beccd5'],[100,'#687887']]);
+  d+=g('Edge',[[0,'#fff'],[42,'#e7f0f6'],[74,'#76838d'],[100,'#d7e4ee']],.27,1);
+  d+=g('Seam',[[0,'#ff432b'],[38,'#de191c'],[69,'#f83724'],[100,'#d8221e']])
+ }else{
+  d+=g('Jacket',[[0,'#d6d3ff'],[38,'#aaa2fe'],[100,'#7165cd']]);
+  d+=g('Face',[[0,'#fafaff'],[100,'#c9c5fe']],.8,.6);
+  d+=g('Inside',[[0,'#7f73e2'],[60,'#bbb6ff'],[100,'#d1ceff']]);
+  d+=g('Edge',[[0,'#877dee'],[100,'#5143b7']])
+ }
+ return '<defs>'+d+'</defs>'
+}
+// Axial travel plus rotation. Cubic Hermite segments keep the helix smooth
+// and constant in pitch, including the area where its projections overlap.
+function weldTrails5(i){
+ const q=v=>+v.toFixed(2),rad=Math.PI/180,rx=58,ry=65;
+ const pt=(x,a)=>[q(x+rx*Math.cos(a*rad)),q(ry*Math.sin(a*rad))].join(' ');
+ function arc(x,a,b,dx=0){
+  const n=Math.ceil(Math.abs(b-a)/24),da=(b-a)*rad/n;
+  const p=(j,s)=>{const t=a*rad+j*da;
+   return [q(x+dx*(j+s)/n+rx*(Math.cos(t)-s*da*Math.sin(t))),q(ry*(Math.sin(t)+s*da*Math.cos(t)))].join(' ')
+  };
+  let d='M'+p(0,0);
+  for(let j=0;j<n;j++)d+='C'+p(j,1/3)+' '+p(j+1,-1/3)+' '+p(j+1,0);
+  return d
+ }
+ // Repeat only the near half of the same path on top so crossings
+ // read as separate depths at the two projected edges of the tube.
+ if(i===0){
+  const pitch=82/(1280-156);
+  const near=[270,630,990].map(a=>arc(-43+(a-156)*pitch,a,a+180,pitch*180)).join('');
+  return {weld:arc(-43,156,1280,82),near,bridge:''}
+ }
+ if(i===1)return {weld:'M-109 0a58 65 0 1 0 116 0a58 65 0 1 0 -116 0Z',bridge:''};
+ let weld='',bridge='',near='';
+ for(let j=0;j<5;j++){
+  const x=-40+20*j,edge=j%2?42:200;
+  weld+=arc(x,42,200);near+=arc(x,42,90);
+  if(j!==4)bridge+='M'+pt(x,edge)+'L'+pt(x+20,edge)
+ }
+ return {weld,bridge,near}
+}
+function weldDrawing5(i,metal){
+ const {line,weldEdge,bridgeEdge,weld,bridge}=weldPalette5(metal);
+ const {weld:bead,bridge:link,near}=weldTrails5(i);
+ const front=-51,back=51,scale=metal?1:.985;
+ const skin='M-51 -76H51A68 76 0 0 1 51 76H-51A68 76 0 0 1 -51 -76Z';
+ const ring=(x,rx,ry,c,width)=>ellipse(x,0,rx,ry,'none',c,width);
+ const rim='M-51 -76A68 76 0 1 1 -51 76A68 76 0 1 1 -51 -76ZM-51 -65A58 65 0 1 0 -51 65A58 65 0 1 0 -51 -65Z';
+ let b=path(skin,line,metal?1.6:2.7,'url(#w5Jacket)');
+ b+=ellipse(front,0,59,66,'url(#w5Inside)');
+ if(metal){
+  b+=path('M-51 -74.3H51A66.3 74.3 0 0 1 51 74.3H-51','#f9fdffc2',1.25);
+  b+=path('M45 -75A68 75 0 0 1 45 75','#2d394488',1.1)+path('M43.6 -75A68 75 0 0 1 43.6 75','#ffffffa8',1.5);
+  b+=path('M-48 -76A68 76 0 0 1 -48 76','#293540a1',1.4)+path('M-46 -76A68 76 0 0 1 -46 76','#f7fbffe6',1.1);
+ }else{
+  b+=path('M-51 -74H51A66 74 0 0 1 117 0','#eeeaff',2.4);
+  b+=path('M41 -75A68 75 0 0 1 41 75','#5145ad',2.3);
+  b+=path('M2 -56L64 -56M13 -48H46','#fff9',3.2)
+ }
+ // A translucent far rim preserves the view through the bore.
+ b+=ellipse(back,0,58,65,metal?'#e6f0f63a':'#e4e2ff45',metal?'#536470a6':'#4a3daba8',metal?1.15:1.5);
+ b+=path('M51 -65A58 65 0 0 1 51 65',metal?'#f2faffad':'#ffffff99',metal?1.7:2.1);
+ b+=path('M51 -65A58 65 0 0 0 51 65',metal?'#394b5b66':'#4133a866',metal?2:1.6);
+ for(let y of [-56,-32,0,32,56]){
+  const h=58*Math.sqrt(1-y*y/(65*65));
+  for(let sign of [-1,1]){
+   const a=front+sign*h;
+   b+=ln(a,y,a+102,y,metal?'#39465028':'#37289b29',.9);
+   if(metal)b+=ln(a,y+1.2,a+102,y+1.2,'#ffffff57',.7)
+  }
+ }
+ b+=path(rim,line,metal?1.3:2.6,'url(#w5Face)');
+ if(metal){
+  b+=ring(front,66.8,74.7,'url(#w5Edge)',1.5)+ring(front,64.9,72.8,'#293b492e',.7)+ring(front,60.2,67.4,'#f5fbffaf',1.3)+ring(front,58,65,'#354958',1.25)
+ }else b+=ring(front,64.8,72.7,'#f5f4ff',1.7);
+ // Blue moves stay distinct from the continuous red bead, even on dark keys.
+ const w=i===1?6:metal?4.1:4.6;
+ function stripe(d,color,border,sw){
+  if(!d)return '';
+  const layer=path(d,'#f9fdffcf',sw+2.2)+path(d,border,sw+.8)+path(d,color,sw-.55);
+  return layer+(metal?`<g transform="translate(-.3 -.8)">${path(d,'#fff0dc55',.85)}</g>`:'')
+ }
+ b+=stripe(bead,metal?'url(#w5Seam)':weld,weldEdge,w);
+ if(near)b+=stripe(near,metal?'url(#w5Seam)':weld,weldEdge,w).replaceAll('stroke-linecap="round"','stroke-linecap="butt"');
+ b+=stripe(link,bridge,bridgeEdge,4.1);
+ return `<g data-trajectory="${i}">${ellipse(-22,85,94,11,'url(#w5Shade)')}<g transform="rotate(-20) scale(${scale})">${b}</g></g>`
+}
+function weldLegend5(metal,sub){
+ const c=weldPalette5(metal);
+ return path('M334 0H366',c.weld,5)+tx(378,0,'Наплавка',18,sub,600,'start',119,-.22)+
+  path('M539 0H571',c.bridge,5)+tx(583,0,'Переход',18,sub,600,'start',119,-.22)
+}
+function weldSelector5(t){
+ const {metal,ink,blue,sub,accent,edge,line,card,soft,button,note,value,input}=t;
+ let s=weldingDefs5(metal);
+ s+=note(512,33,'Тип наплавки',28,540,ink,700);
+ s+=button(106,71,350,53,'Главное меню',24)+button(582,71,350,53,'Продолжить',24,'hot');
+ s+=ln(31,161,300,161,edge,1.2)+ln(713,161,998,161,edge,1.2)+at4(16,161,weldLegend5(metal,sub));
+ for(let [i,x] of [31,369,710].entries()){
+  const active=S.mode===i,tint=metal?accent:blue;
+  let face=metal?loft4(x,197,288,273,17,active?'carbon':'light',active):
+   pulseShape(x,197,288,273,31,active?soft:card,false,active?blue:line,active?2.8:1.3);
+  const cx=x+258,cy=227;
+  const color=active?metal?'#fff':blue:ink;
+  face+=note(x+141,229,modes[i],24,219,color,700);
+  if(metal){
+   face+=disc4(cx,cy,14.7,'url(#rim4)',N?'#1a2025':'#89939d',1)+disc4(cx,cy,12.2,active?'url(#lamp4)':N?'#252a2e':'#c0c9d0','#26303a8a',1.1);
+   face+=sq(x+18,225,20,4,active?'#ffad45':N?'#2d363c':'#b8c2c8',2);
+  }else face+=disc4(cx,cy,14,active?tint:card,active?'none':line,1.6);
+  if(active)face+=ic('check',cx,cy,20,metal?'#191c20':N?'#211d4d':'white',3.3);
+  face+=at4(x+144,352,weldDrawing5(i,metal));
+  s+=press4('mode:'+i,face)
+ }
+ if(S.mode===0){
+  s+=press4('toggle:limit',indicator4(t,70,524,S.limit)+note(348,525,'Ограничение подачи первого витка',24,520,ink));
+  if(S.limit)s+=press4('edit:limit',input(805,490,118,60)+value(862,520,val('limit')+' %',25,109))
+ }else if(S.mode===2)s+=press4('toggle:cont',indicator4(t,961,524,S.cont)+note(734,525,'Непрерывная наплавка',24,341,ink));
+ return s
+}
+
+// Read-only image inspection. Looking at another drawing does not select a mode.
+function weldZoom5(focus=-1){
+ const {metal,ink,sub,paper,blue}=look4();
+ const all=focus===-1,w=all?1024:400,h=323;
+ let s=weldingDefs5(metal)+sq(0,0,w,h,paper);
+ for(let i=0;i<3;i++){
+  if(!all&&i!==focus)continue;
+  const x=all?[175,513,854][i]:200;
+  s+=mid(x,27,modes[i],all?22:20,ink,700,216);
+  if(i===S.mode)s+=ic('check',x+105,27,23,blue,3);
+  s+=at4(x,157,weldDrawing5(i,metal),all?1.18:1.23)
+ }
+ s+=at4(w/2,297,at4(-496,0,weldLegend5(metal,sub)),all?1:.87);
+ const label=all?'Спиральная, круговая и секторная наплавка':modes[focus]+' наплавка';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${2*w}" height="${2*h}" aria-label="${label}">${s.replaceAll('id="','id="detail-').replaceAll('url(#','url(#detail-')}</svg>`
+}
+function showWeldZoom5(){
+ const root=$('#illustration3');
+ root.innerHTML='<div class="weldZoom5"><div class="chooseWeld5" role="group" aria-label="Увеличить схему">'+
+  ['Все',...modes].map((label,i)=>`<button type="button" data-enlarge="${i-1}">${label}</button>`).join('')+
+  '</div><div class="weldCanvas5" aria-live="polite"></div></div>';
+ const select=i=>{
+  const panel=root.querySelector('.weldCanvas5');
+  panel.innerHTML=weldZoom5(i);
+  panel.style.background=look4().paper;
+  for(const btn of root.querySelectorAll('[data-enlarge]')){
+   const current=+btn.dataset.enlarge===i;
+   btn.classList.toggle('on',current);btn.setAttribute('aria-pressed',String(current))
+  }
+ };
+ for(const btn of root.querySelectorAll('[data-enlarge]'))btn.onclick=()=>select(+btn.dataset.enlarge);
+ select(innerWidth<720?S.mode:-1)
+}
+
+
 function scene4(id,t){
  const {metal,card,paper,soft,ink,sub,blue,accent,line,edge,red,mute,green,r,small,field,step,note,value,button,input,check3,dot,cap}=t;
  let s='';
@@ -2056,24 +2257,7 @@ function scene4(id,t){
    let y=[325,399,472,542][i];put(cap(57,y-26,918,52,soft,edge,small),ic('reset',99,y,22,mute),note(516,y,'Сброс счётчика «'+a+'»',22,785,sub,500))
   });break
  }
- case 7:{
-  put(button(106,71,350,53,'Главное меню',24),button(582,71,350,53,'Продолжить',24,'hot'));
-  const xs=[31,369,710];
-  put(`<defs><image id="tracks4" x="3" y="78" width="1021" height="521" preserveAspectRatio="none" href="${art3[7]}"/></defs>`);
-  xs.forEach((x,i)=>{
-   const active=S.mode===i,tint=metal?accent:blue;
-   const face=metal?loft4(x,197,288,273,17,active?'carbon':'light',active):pulseShape(x,197,288,273,31,active?soft:card,false,active?blue:line,active?2.8:1);
-   const area=sq(x+9,251,270,202,'white',13);
-   const image=`<defs><clipPath id="trackBox${i}">${area}</clipPath></defs><g clip-path="url(#trackBox${i})">${area}<use href="#tracks4"/></g>`;
-   put(press4('mode:'+i,face+note(x+141,229,modes[i],24,219,active?metal?'#fff':blue:ink)+image+
-    disc4(x+258,227,14,active?tint:card,active?'none':line,1.5)+(active?ic('check',x+258,227,21,metal?'#202328':N?'#211d4d':'white',3):'')))
-  });
-  if(S.mode===0){
-   put(press4('toggle:limit',indicator4(t,70,524,S.limit)+note(348,525,'Ограничение подачи первого витка',24,520,ink)));
-   if(S.limit)put(press4('edit:limit',input(805,490,118,60)+value(862,520,val('limit')+' %',25,109)))
-  }else if(S.mode===2)put(press4('toggle:cont',indicator4(t,961,524,S.cont)+note(734,525,'Непрерывная наплавка',24,341,ink)));
-  break
- }
+ case 7:return weldSelector5(t);
  case 8:case 18:{
   put(menu(),button(730,27,250,53,id===8?'Далее':'Назад',22,'hot'));
   const group=(y,title,rows)=>{
