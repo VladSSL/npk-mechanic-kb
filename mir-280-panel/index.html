@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ru"><head><link rel="icon" href="data:,">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="description" content="Интерактивный пульт Механик 280 MIR. Сравните три варианта интерфейса в дневной и ночной темах. Демонстрация без подключения к станку."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><title>Механик 280 MIR · Интерактивный пульт</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.35 Arial,Helvetica,sans-serif;--bg:#edf1f4;--ink:#172538;--sub:#54657a;--tile:#fff;--line:#cbd4de;--hot:#123f7b;--active:#fff;--bar:#dce4ec;--hover:#d1dee9;background:var(--bg);color:var(--ink)}body.night{--bg:#0e141b;--ink:#f2f6fb;--sub:#a3b2c4;--tile:#1c2633;--line:#384755;--hot:#d9e8fe;--active:#172d47;--bar:#27323e;--hover:#33475b}body,button{transition:background-color .15s,color .15s}button,select{cursor:pointer;touch-action:manipulation;color:inherit;font:inherit;border:0;background:transparent}button:focus-visible,select:focus-visible{outline:3px solid #3885f9;outline-offset:2px}svg{display:block;flex-shrink:0}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 12px;border-radius:8px;white-space:nowrap}button:hover{background:var(--hover)}.wrap{width:min(1140px,96vw);margin:0 auto;padding:16px 0}.top,.controls,.meta,.switcher,.tools,.id,.mode,.panelhint{display:flex;align-items:center;gap:10px}.top,.controls,.meta{justify-content:space-between}.top{margin:0 0 15px}.brand{border-right:1px solid var(--line);padding-right:17px;margin-right:5px}.brand svg{width:43px;height:40px}h1{font-size:clamp(18px,2vw,24px);letter-spacing:-.7px;margin:0;font-weight:700}.id p{margin:1px 0 0;color:var(--sub);font-size:13px}.tools{gap:4px}.tools button{font-size:14px}.controls{margin-bottom:13px}.switcher,.mode{gap:3px;background:var(--bar);padding:4px;border-radius:12px}.switcher button,.mode button{font-weight:bold;font-size:15px;min-height:40px}.switcher button{padding:0 16px}.controls button.on{background:var(--hot);color:var(--active);box-shadow:0 1px 4px #172f501c}.switcher button span.num{font:12px monospace;opacity:.76}.compare{border:1px solid var(--line);background:var(--tile);min-height:46px;font-weight:bold}.right{display:flex;align-items:center;gap:12px}#rig{position:relative;margin:0 auto;width:min(100%,calc((100dvh - 211px)*1.69));min-width:min(100%,630px);border-radius:24px;padding:clamp(12px,1.35vw,22px);background:linear-gradient(148deg,#3b424d,#151b22 26%,#111820 60%,#363e47);border:1px solid #111920;box-shadow:inset 0 1px 1px #fff5,inset 0 -2px 3px #0006,0 3px 0 #090e14,0 14px 28px -14px #0a162c60}
+#lcd{background:#121719;outline:2px solid #060a0f;overflow:hidden;border-radius:6px;aspect-ratio:1024/600;user-select:none;-webkit-tap-highlight-color:transparent}#lcd>svg{width:100%;height:auto}.meta{margin:18px auto 0;gap:8px;font-size:14px;color:var(--sub)}.meta button{font-size:14px;padding:0 10px}.panelhint{gap:4px;flex-shrink:0}.meta select{max-width:min(260px,29vw);color:var(--ink);padding:9px 5px 9px 10px;border:1px solid var(--line);border-radius:7px;background:var(--tile);height:40px}.help{font-size:13px;text-align:center;margin:15px auto 0;color:var(--sub);max-width:880px}.help span{display:inline-block}body.focus .top,body.focus .meta,body.focus .help{display:none}body.focus .wrap{padding:5px 0;width:min(100%,calc((100dvh - 63px)*1.70667))}body.focus #rig{padding:0;border:0;border-radius:0;width:100%;box-shadow:none}body.focus #lcd{border-radius:0;outline:0}body.focus .controls{margin:0 4px 5px}.leave{display:none}body.focus .leave{display:flex}body.focus .compare{display:none}body.focus{background:#080b0f}body.focus:not(.night) .controls{color:#152435}body.focus .leave{color:#eaf1f8}#compare{max-width:min(97vw,1830px);width:97vw;max-height:91dvh;background:var(--bg);color:var(--ink);padding:19px;border:1px solid var(--line);border-radius:16px}#compare::backdrop{background:#080f1cc2}.pair{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}#compare h2{margin:0;font-size:21px}#boards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#boards button{padding:0;display:block;text-align:left;background:var(--tile);overflow:hidden;border:2px solid var(--line)}#boards button:hover{border-color:var(--hot)}#boards button.on{border-color:#4683f4}#boards img{width:100%;display:block}#boards strong{display:block;padding:9px 12px;font-size:15px}#boards svg{pointer-events:none;width:100%;height:auto}button .sicon{display:inline-block}#message{font-size:13px}#message:empty{display:none}#hint{pointer-events:none;position:absolute;bottom:6%;left:50%;transform:translateX(-50%);background:#121f32;color:white;font-size:15px;border:1px solid #8199b3;padding:10px 20px;border-radius:9px;display:none}#hint.show{display:block}
+@media(min-width:1450px) and (min-height:980px){.wrap{padding-top:27px}.top{margin-bottom:23px}.controls{margin-bottom:18px}}
+@media(max-width:940px){.switcher button,.mode button{font-size:14px;padding:0 10px;gap:6px}.num{display:none}.tools span,.compare span{display:none}.right{gap:6px}.tools button{padding:0 8px}#boards{grid-template-columns:1fr 1fr}.meta{flex-wrap:wrap}.meta select{max-width:32vw}.panelhint{font-size:13px}.helper{display:none}.brand{padding-right:10px;margin:0}.id{gap:7px}.meta button span{display:none}#rig{border-radius:18px;padding:12px}}
+@media(max-width:730px){.wrap{padding-top:10px}.controls{flex-wrap:wrap;gap:6px}.switcher{width:100%}.switcher button{flex:1;padding:0 6px}.right{width:100%;justify-content:space-between}.compare span{display:inline}.meta{font-size:13px}.meta select{max-width:48vw}.panelhint{gap:3px}.panelhint label{display:none}#rig{padding:7px;border-radius:12px}.tools{gap:1px}.tools button{padding:0 8px}.brand{display:none}.id p{font-size:12px}.top{margin-bottom:9px}.switcher button,.mode button{min-height:34px}.compare{min-height:38px}.help{font-size:12px}.controls button svg{width:18px}#boards{grid-template-columns:1fr}#compare{padding:12px}.meta button{padding:0 5px}.meta{margin-top:12px}body.focus .controls{flex-wrap:nowrap}body.focus .switcher,body.focus .right{width:auto}body.focus .controls button span,body.focus .switcher svg,body.focus .switcher .num{display:none}body.focus .controls{gap:3px}body.focus .controls button{font-size:12px;padding:0 7px}body.focus .mode button span{display:none}}
+@media(max-width:480px){.mode button{padding:0 9px}.switcher button{font-size:13px}.switcher button svg{display:none}.meta .resolution{display:none}.id h1{font-size:18px}.tools button{padding:0 5px}.tools svg{width:19px}.id p{font-size:11px}.wrap{width:97vw}#hint{font-size:12px;padding:7px 10px}.meta select{max-width:64vw}}
+@media(max-height:560px) and (orientation:landscape){.wrap{padding:4px 0}.top,.helper,.help{display:none}.controls{margin-bottom:5px;flex-wrap:nowrap}.switcher,.right{width:auto}.controls button{min-height:29px;font-size:12px;gap:5px;padding:0 8px}.switcher svg,.num,.compare span,.mode span{display:none}.controls svg{height:17px}.leave{display:flex}.tools{display:none}#rig{padding:4px;border-radius:8px;min-width:0;width:min(100%,calc((100dvh - 58px)*1.70667))}.meta{margin-top:8px}.meta button{min-height:36px}.meta select{height:35px;padding:6px}.compare{min-height:30px}}
+#before{width:min(97vw,2050px);max-width:97vw;max-height:92dvh;background:var(--bg);color:var(--ink);padding:20px;border:1px solid var(--line);border-radius:16px}#before::backdrop{background:#071423c7}#before h2{margin:0;font-size:21px}.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.duo article{border:1px solid var(--line);background:var(--tile);border-radius:8px;overflow:hidden}.duo img{width:100%;display:block}.duo strong{display:block;padding:11px 15px}#original{background:var(--bar);aspect-ratio:1024/600;display:flex;align-items:center;justify-content:center}#beforeTabs{display:flex;align-items:center;gap:8px;margin-top:14px;justify-content:center;flex-wrap:wrap}#beforeTabs button,#fromCompare{background:var(--tile);border:1px solid var(--line)}#beforeTabs .on{background:var(--hot);color:var(--active)}#fromCompare{margin-left:auto;margin-right:10px}#showBefore{font-weight:600;color:var(--ink)}#hint{top:5%;bottom:auto;white-space:nowrap}body.focus .controls .right .compare{display:flex}body.focus .compare span{display:none}body.focus .controls .compare{color:var(--ink)}
+@media(max-width:850px){.duo{grid-template-columns:1fr}#before{padding:10px}#beforeTabs button,#fromCompare{font-size:12px;padding:4px 8px;min-height:34px}.meta .panelhint{flex-shrink:1}.meta select{max-width:38vw}.meta{gap:4px}#compare h2,#before h2{font-size:18px}}
+@media(max-width:520px){.meta{display:grid;grid-template-columns:1fr auto}.meta>.panelhint:first-child{grid-column:span 2}.meta select{width:100%;max-width:100%}.meta>.panelhint:first-child label{display:block;white-space:nowrap}#showBefore{justify-self:start}#hint{font-size:11px}.help{padding:0 6px}body.focus .controls .right .compare{display:none}body.focus .controls .switcher button{padding:0 5px}body.focus .controls .leave{padding:0 3px}#compare h2{font-size:16px}.pair{gap:4px}#fromCompare{margin-right:0}#compare{padding:10px}.top .id p{font-size:11px}}
+@media(max-height:700px) and (min-width:940px){.wrap{padding-top:7px}.top{margin-bottom:5px}.controls{margin-bottom:7px}#rig{width:min(100%,calc((100dvh - 164px)*1.69))}.meta{margin-top:11px}}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="id"><div class="brand"><svg viewBox="0 0 52 46" fill="currentColor"><path d="M1 2h50L26 45 14.5 25l9.4-5.5L26 23l7-12H18l3.6 6.3-9.5 5.4Z"/><path d="m13 24 9.5-5.4.7 1.1-9.6 5.5Z"/></svg></div><div><h1>Механик 280 MIR</h1><p>Демо пульта · Без связи со станком</p></div></div>
+<div class="tools"><button id="restart" title="Сбросить демо" aria-label="Сбросить демо"><i data-icon="reset"></i><span>Сбросить демо</span></button><button id="full" title="На весь экран" aria-label="На весь экран"><i data-icon="full"></i><span>На весь экран</span></button></div></header>
+<div class="controls">
+<div class="switcher" role="group" aria-label="Вариант дизайна"><button data-design="0"><i data-icon="three"></i>Классика</button><button data-design="1"><i data-icon="schema"></i>Схема</button><button data-design="2"><i data-icon="large"></i>Крупный</button></div>
+<div class="right"><button class="compare" id="compareBtn" aria-label="Сравнить все варианты"><i data-icon="compare"></i><span>Сравнить</span></button><div class="mode" role="group" aria-label="Тема"><button data-mode="0" aria-label="Дневная тема"><i data-icon="sun"></i><span>День</span></button><button data-mode="1" aria-label="Ночная тема"><i data-icon="moon"></i><span>Ночь</span></button></div><button class="leave" aria-label="Полный экран" id="leave"><i data-icon="full"></i></button></div></div>
+<div id="rig"><div id="lcd" aria-label="Сенсорный экран"></div><div id="hint" role="status"></div></div>
+<div class="meta"><div class="panelhint"><label for="jump">Открыть окно &nbsp;</label><select id="jump" aria-label="Открыть окно напрямую"></select></div>
+<button id="showBefore" aria-label="Сравнить с исходным окном"><i data-icon="compare"></i>Было / стало</button>
+<div class="panelhint"><button id="png" title="Сохранить PNG" aria-label="Сохранить PNG"><i data-icon="down"></i>PNG</button><button id="svg" title="Сохранить SVG" aria-label="Сохранить SVG"><i data-icon="down"></i>SVG</button></div></div>
+<div class="help">Нажимайте кнопки на пульте. Смена дизайна сохраняет открытое окно и введённые значения. <span>Цифры и движение условные. Макет не передаёт команды и не задаёт рабочие режимы.</span></div>
+</div>
+<dialog id="compare"><div class="pair"><h2>Шесть вариантов</h2><button id="fromCompare">Было / стало</button><button id="dismiss" aria-label="Закрыть сравнение"><i data-icon="close"></i></button></div><div id="boards"></div></dialog>
+<dialog id="before">
+<div class="pair"><h2 id="beforeTitle"></h2><button id="beforeClose" aria-label="Закрыть сравнение"><i data-icon="close"></i></button></div>
+<div class="duo"><article><strong>Было · Эскиз из проекта</strong><div id="original"></div></article><article><strong id="newlabel"></strong><img alt="Предложенный вариант" id="newimg"></article></div>
+<div id="beforeTabs"></div><p class="help">Слева реконструкция из Flexem. Справа выбранный макет. Показания и видимость элементов на исходном эскизе условные.</p>
+</dialog><script>
+
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const I={
+ reset:'M3 11a9 9 0 1 1 2.7 7M3 4v7h7', full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6', three:'M2 4h20v16H2ZM2 9h20M9 9v11m6-11v11',schema:'M2 4h20v16H2Zm13 0v16M15 12h7M5 12h7m-2-2 2 2-2 2',large:'M2 4h20v16H2ZM2 10h20M2 15h20M16 4v16',compare:'M3 4h7v16H3ZM14 4h7v16h-7Z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',down:'M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5',close:'M5 5l14 14m0-14L5 19',back:'M20 12H4m7-7-7 7 7 7',more:'M8 5l7 7-7 7',menu:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',opt:'M3 6h4m4 0h10M3 18h10m4 0h4M7 3h4v6H7zM13 15h4v6h-4z',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v6m0-10v.4',contact:'M3 13v-2a9 9 0 0 1 18 0v6a4 4 0 0 1-4 4h-5M3 11h4v7H5a2 2 0 0 1-2-2zM21 11h-4v7h4',gear:'M9 2h6l.6 3.1 2.4 1.4 3-.8 2 4.2-2.4 2.1v1.4L23 16l-2.4 3.8-3.1-1.3-2.1 1L15 22H9l-.6-2.5-2.1-1-3.1 1.3L1 16l2.4-2.6V12L1 9.9l2-4.2 3 .8 2.4-1.4ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z',
+ spin:'M21 10a9 9 0 1 0-2 8M21 4v6h-6M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',cw:'M21 10a9 9 0 1 0-2 8M21 3v7h-7',ccw:'M3 10a9 9 0 1 1 2 8M3 3v7h7',left:'M21 12H3m8-8-8 8 8 8',right:'M3 12h18m-8-8 8 8-8 8',feed:'M2 12h20m-6-6 6 6-6 6M8 6l-6 6 6 6',length:'M2 6h20v12H2zM6 6v5m4-5v3m4-3v5m4-5v3',minus:'M4 12h16',plus:'M4 12h16M12 4v16',play:'M6 3L21 12 6 21Z',pause:'M5 4h4v16H5zM15 4h4v16h-4z',stop:'M4 4h16v16H4Z',ret:'M3 9h12a6 6 0 0 1 0 12H9M9 3 3 9l6 6',check:'M3 12l6 6L21 5',arrow:'M3 12h17M13 5l7 7-7 7',diam:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM3 21 21 3',wire:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM14 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM11 18h7q4 0 4 4',step:'M2 20h6v-6h6V8h7M2 8V3h6M2 3l7 7',burn:'M19 14a7 7 0 0 1-14 0c0-4 3-5 3-8l3 4c2-3 2-6 1-9 5 4 7 8 7 13ZM9 19q-1-3 3-6 4 3 3 6',angle:'M20 20H3L18 3M12 20q0-4-3-6',sound:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 4q7 8 0 16',warn:'M12 3 1 21h22ZM12 9v5m0 3v.2',tool:'m3 20 8-8C7 6 13 1 17 2l-4 5 4 4 5-4c1 6-5 9-9 7l-7 8Z',drop:'M5 9l7 7 7-7',key:'M2 5h20v14H2zM6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M9 16h6',del:'M9 5H22v14H9l-7-7ZM12 9l6 6m0-6-6 6',hand:'M6 14V6a1.7 1.7 0 0 1 3.4 0v6V3a1.7 1.7 0 0 1 3.4 0v9V5a1.7 1.7 0 0 1 3.4 0v8V8a1.7 1.7 0 0 1 3.4 0v8q0 6-6 6H11q-3 0-5-3l-4-6q1-3 4 1Z',target:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM6 12H1m17 0h5M12 6V1m0 17v5',bulb:'M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9ZM10 22h4'
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]),sq=(x,y,w,h,fill,rx=0,st='none',sw=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${st}" stroke-width="${sw}"/>`,ln=(x,y,a,b,st,sw=1,dash='')=>`<path d="M${x} ${y}L${a} ${b}" stroke="${st}" stroke-width="${sw}" ${dash?'stroke-dasharray="'+dash+'"':''}/>`,path=(d,st,sw=2,f='none')=>`<path d="${d}" fill="${f}" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`,ellipse=(x,y,rx,ry,f,st='none',sw=1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${st}" stroke-width="${sw}"/>`;
+const ic=(k,x,y,s,c,sw=2)=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/24})">${path(I[k]||I.more,c,sw,['play','stop','pause'].includes(k)?c:'none')}</g>`;
+$$('[data-icon]').forEach(n=>n.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24">${ic(n.dataset.icon,12,12,21,'currentColor',1.8)}</svg>`);
+const names=['','Главное меню','Расточка','Наплавка','Информация о станке','Контакты производителя','Сервисное обслуживание','Тип наплавки','Настройки станка · 1','Пропуск наплавки','Подвод инструмента','Аварийные сообщения','Рабочая подача','Активация пропуска','Смена направления','Возврат инструмента','Проход выполнен','Направление подачи','Настройки станка · 2','Направление вращения','Измерение угла сектора','Сервис','Опции расточки','Опции наплавки'];
+const variants=['Классика','Схема','Крупный'],modes=['Спиральная','Круговая','Секторная'];
+const defs={rpm:['Частота вращения','об/мин',100,1],feed:['Подача','мм/мин',20,1],len:['Длина прохода','мм',120,1],dia:['Диаметр отверстия','мм',80,1],wire:['Подача проволоки','м/мин',6,.1],step:['Шаг наплавки','мм',4,.1],angle:['Угол сектора','°',90,1],limit:['Подача первого витка','%',70,5],skip:['Длина пропуска','мм',10,1],retrpm:['Частота возврата','об/мин',80,1],retfeed:['Подача возврата','мм/мин',50,1],jrpm:['Вращение при подводе','об/мин',30,1],slow:['Замедленная подача','мм/мин',10,1],fast:['Ускоренная подача','мм/мин',50,1],bright:['Яркость дисплея','%',80,5],ignite:['Время розжига горелки','× 0,1 с',5,1]};
+const init=()=>({w:1,modal:0,op:2,v:Object.fromEntries(Object.entries(defs).map(([k,d])=>[k,d[2]])),dir:1,side:1,wd:1,ws:1,mode:0,limit:false,cont:false,spin:false,feed:false,weld:false,travel:48,wtravel:0,started:true,wasWeld:false,stopped:false,sound:true,control:true,manual:false,hand:false,showSpeed:true,skip:false,endStop:true,fastJog:false,mark:false,edit:null,hist:[]});
+let S=init(),V=0,N=0,C,rad,out='';
+const pal=(v,n)=>{
+ let t=n?{bg:'#101720',bg2:'#151f2c',card:'#1c2837',field:'#263547',text:'#f4f8fc',sub:'#afc0d3',line:'#38495b',bar:'#405368',red:'#ce343e',warn:'#ffcb69',hint:'#442f19',ok:'#56dbad',okBG:'#183e36'}:{bg:'#eaf0f6',bg2:'#f5f8fc',card:'#ffffff',field:'#f0f4f9',text:'#142940',sub:'#4e657c',line:'#ced9e4',bar:'#dce4ef',red:'#c72b38',warn:'#8e5304',hint:'#ffedc5',ok:'#007457',okBG:'#daf4e9'};
+ return {...t,...[n?{a:'#7fb5ff',main:'#275ec0',light:'#233f63',mc:'#fff',nav:'#192535'}:{a:'#1756b1',main:'#1759c8',light:'#e5efff',mc:'#fff',nav:'#fff'},n?{bg:'#0f1419',card:'#1b232c',field:'#27323d',bg2:'#141c24',line:'#364451',text:'#f5f6f7',sub:'#a8bac9',a:'#ffb34e',main:'#ffb34e',light:'#49331b',mc:'#192128',nav:'#181f27'}:{bg:'#e4e9ed',card:'#fff',field:'#edf1f4',bg2:'#f4f6f8',line:'#c4cfd8',text:'#1c2a38',sub:'#4d6275',a:'#a74208',main:'#ed8e31',light:'#fff0df',mc:'#1c2530',nav:'#202d39'},n?{bg:'#0b1417',card:'#172629',field:'#23373a',bg2:'#0f1d20',line:'#43595c',text:'#fff',sub:'#bad0d1',a:'#52e4cf',main:'#76ebd3',light:'#194b44',mc:'#06251e',nav:'#16292d'}:{bg:'#dee9e9',card:'#fff',field:'#f1f7f6',bg2:'#f6fafa',line:'#b4cacb',text:'#10282d',sub:'#36555a',a:'#006c60',main:'#006b5d',light:'#d7f4ed',mc:'#fff',nav:'#123237'}][v]};
+};
+const ctx=document.createElement('canvas').getContext('2d');
+const width=(s,size,b=600)=>{ctx.font=`${b} ${size}px Arial`;return ctx.measureText(s).width};
+function tx(x,y,s,size=22,c=C.text,b=600,anchor='start',max=999,gap=0){let str=String(s);let q=width(str,size,b)+Math.max(0,str.length-1)*gap;if(q>max)size=Math.floor(size*max/q*10)/10;return `<text x="${x}" y="${+(y+size*.341).toFixed(2)}" fill="${c}" text-anchor="${anchor}" font-family="Arial, Helvetica, sans-serif" font-size="${size}" font-weight="${b}" letter-spacing="${gap}">${esc(s)}</text>`}
+const mid=(x,y,s,size=22,c=C.text,b=600,max=999,gap=0)=>tx(x,y,s,size,c,b,'middle',max,gap);
+const grp=(act,desc,s)=>act?`<g role="button" aria-label="${esc(desc)}" tabindex="0" data-act="${esc(act)}">${s}</g>`:s;
+const hit=(act,label,x,y,w,h,s)=>grp(act,label,s+sq(x,y,w,h,'transparent',rad));
+const card=(x,y,w,h,r=rad,bg=C.card,st=C.line)=>sq(x,y,w,h,bg,r,st,V===2?1.8:1);
+const add=(...s)=>{out+=s.join('')};
+const num=(n,d=0)=>Number(n).toFixed(d).replace('.',','),val=k=>num(S.v[k],defs[k][3]<1?1:0),rate=()=>S.v.rpm?num(S.v.feed/S.v.rpm,3):'—';
+function btn(x,y,w,h,label,action,icon='',kind='normal',fs=21){
+ let [bg,fg,st]=({normal:[C.card,C.text,C.line],fill:[C.main,C.mc,C.main],stop:[C.red,'#fff',C.red],soft:[C.light,C.a,C.light],plain:[C.field,C.text,C.line],ghost:['transparent',C.a,'none'],sel:[C.light,C.a,C.a],mute:[C.field,C.sub,C.line],dark:['#314353','#fff','#536878'],green:[C.okBG,C.ok,C.ok]})[kind];
+ let side=icon?Math.min(h*.49,fs*1.25,34):0;
+ let space=icon&&label?Math.min(11,w*.055):0;
+ let mw=Math.max(2,w-18-space-side),tw=Math.min(mw,width(label,fs,700));let left=x+(w-tw-space-side)/2;
+ let body=sq(x,y,w,h,bg,Math.min(rad,h/3),st,kind==='sel'||V===2?2:1.2)+(icon?ic(icon,left+side/2,y+h/2,side,fg,2.1):'')+(label?tx(left+side+space,y+h/2,label,fs,fg,700,'start',mw):'');
+ return hit(action,label||action,x,y,w,h,body)
+}
+function tag(x,y,w,label,kind='pause',sz=17){let [fg,bg]=({pause:[C.warn,C.hint],ok:[C.ok,C.okBG],off:[C.sub,C.field],run:[C.ok,C.okBG]})[kind];return sq(x,y,w,34,bg,17)+ellipse(x+17,y+17,4.2,4.2,fg)+mid(x+w/2+7,y+17,label,sz,fg,700,w-36)}
+function status(x,y,w){let live=S.op===3?S.weld:S.feed||S.spin,has=S.op===3?S.wasWeld:S.started;let run=S.op===2&&S.spin&&!S.feed?'Вращение':'В работе';return tag(x,y,w,live?run:S.stopped?'Остановлен':has?'Пауза':'Готов',live?'run':S.stopped?'off':has?'pause':'ok')}
+function sw(x,y,w,h,t,k,icon='',fs=21){let on=!!S[k];return hit('toggle:'+k,t,x,y,w,h,card(x,y,w,h)+(icon?ic(icon,x+34,y+h/2,26,C.a):'')+tx(x+(icon?60:18),y+h/2,t,fs,C.text,600,'start',w-(icon?158:112))+sq(x+w-80,y+h/2-16,61,32,on?C.main:C.bar,17)+ellipse(x+w-(on?36:63),y+h/2,12,12,on?C.mc:C.card,on?C.mc:C.sub))}
+function stepper(x,y,w,h,k,fs=54,side=67){let v=val(k),a=defs[k][0];return btn(x,y,side,h,'','dec:'+k,'minus','plain',28)+btn(x+w-side,y,side,h,'','inc:'+k,'plus','plain',28)+hit('edit:'+k,a,x+side+3,y,w-2*side-6,h,mid(x+w/2,y+h/2-2,v,fs,C.text,700,w-2*side-12)+ln(x+side+15,y+h-3,x+w-side-15,y+h-3,C.bar,2))}
+function direction(x,y,w,h,k,long=false){let rot=['dir','wd'].includes(k),q=(w-8)/2;return [0,1].map((i)=>btn(x+i*(q+8),y,q,h,long?(rot?['Против','По час.']:['Влево','Вправо'])[i]:'','dir:'+k+':'+i,(rot?['ccw','cw']:['left','right'])[i],S[k]===i?'sel':'plain',long?18:26)).join('')}
+function bar(x,y,w,h,f){f=Math.max(0,Math.min(1,f||0));return sq(x,y,w,h,C.bar,h/2)+(f?sq(x,y,Math.max(h,w*f),h,C.main,h/2):'')}
+function badge(x,y,k,s=44){return sq(x,y,s,s,C.light,Math.min(rad,12))+ic(k,x+s/2,y+s/2,s*.6,C.a)}
+function styles(){return `<defs><style>[data-act]{cursor:pointer;outline:none}[data-act]:focus-visible>rect:last-child{stroke:#4398ff;stroke-width:4;stroke-dasharray:6 3}[data-act]:hover{filter:brightness(.965)}[data-act]:active{opacity:.73}text{user-select:none;pointer-events:none}</style><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" stroke="${C.line}" fill="none" stroke-width="1" opacity=".8"/></pattern><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#637989"/><stop offset=".18" stop-color="#acbcc6"/><stop offset=".35" stop-color="#e2edf2"/><stop offset=".54" stop-color="#9bafbf"/><stop offset=".85" stop-color="#526676"/><stop offset="1" stop-color="#899fae"/></linearGradient><linearGradient id="sleeve" x2="0" y2="1"><stop stop-color="${N?'#52616d':'#b1c2d0'}"/><stop offset=".25" stop-color="${N?'#364858':'#eaf1f6'}"/><stop offset="1" stop-color="${N?'#253440':'#bacbd6'}"/></linearGradient></defs>`}
+
+
+
+function machine(x,y,w,bore=true,phase=.4,slant=false){
+ const edge=N?'#8597aa':'#506577',a=C.main,glow=N?'#ffcd81':'#ffaf3c',ink='#21394a',steel='url(#steel)',dark='#34495c';
+ let b='',put=(...s)=>b+=s.join(''),e=(x,y,r1,r2,f,s=edge,ss=1.6)=>ellipse(x,y,r1,r2,f,s,ss);
+ let tube=(x,y,w,r,d,fill=steel,st=edge)=>e(x+w,y,d,r,fill,st)+path('M'+x+' '+(y-r)+'h'+w+'a'+d+' '+r+' 0 0 1 0 '+r*2+'H'+x,st,1.3,fill)+e(x,y,d,r,fill===steel?'#9caeba':fill,st);
+ put(ln(9,102,448,102,edge,1.5,'18 6 3 6'));
+ put(tube(302,102,82,69,24,'url(#sleeve)'),tube(178,102,135,81,31,'url(#sleeve)'));
+ put(e(178,102,27,73,'url(#sleeve)'),e(178,102,21,57,dark),e(181,102,17,50,'#182937'));
+ put(path('M213 43H339L362 148H208Z','none',0,N?'#293949':'#92a7b9'));
+ put(path('M216 48H332V153H216Z',edge,1.5,N?'#15222d':'#41586a'),path('M216 48H332l9-7H222Z',edge,1,'#b1c6d3'));
+ for(let i=0;i<5;i++){let t=236+19*i;put(ln(t,51,t,150,'#6a8598',1,'5 5'))}
+ if(!bore){
+  for(let i=0;i<5;i++){let l=222+i*21;put(path('M'+l+' 52q24 48 4 97',a,4.4))}
+ }
+ for(let i=0;i<8;i++){let t=i*Math.PI/4;put(e(178+25*Math.cos(t),102+65*Math.sin(t),2.3,5,'#253844',edge,1))}
+ put(tube(20,102,417,13,5,steel,ink),ln(26,97,440,97,'#f3fcff',1.3),ln(26,106,440,106,'#364c5d',1.3));
+ if(bore){
+  put(tube(64,102,42,38,12,'#586e7b',ink),tube(71,102,24,43,12,a,ink),tube(95,102,14,39,12,'#a1aeb7',ink));
+  put(path('M65 70V42H48V15H128L145 25V55L115 65V83Z',ink,2,'#344757'));
+  put(path('M49 15h79l16 10H64Z',ink,1.5,'#556a7d'),path('M49 15l15 10v30L49 46Z',ink,1.5,'#243545'));
+  for(let j=0;j<7;j++)put(ln(71+j*6,28,71+j*6,50,'#8293a0',2))
+  put(sq(114,24,30,32,a,3,ink,1.5),sq(119,28,20,23,'none',1,ink,1),tube(38,102,28,19,6,steel,ink),tube(113,102,21,19,6,steel,ink),tube(14,102,25,12,5,steel,ink));
+  let t=232+Math.max(0,Math.min(1,phase))*74;
+  put(tube(t-17,102,31,24,7,a,ink),sq(t-5,57,14,33,'#bacbd6',1,ink,1.5),path('M'+(t-6)+' 65v-14h20l-7 14Z',ink,1.6,glow),e(t-2,102,5,6,ink,'#acb8bd',2),tube(383,102,15,27,8,a,ink),tube(394,102,9,24,7,steel,ink));
+  put(path('M208 26h76m-10-7 10 7-10 7',C.a,3.8));
+ }else{
+  put(tube(43,102,44,31,11,'#3b505f',ink),tube(64,102,28,36,12,a,ink),tube(86,102,35,22,6,steel,ink),tube(331,102,28,21,8,a,ink));
+  put(path('M307 88v-12l-12-9 12-10 13 12v18Z',ink,2,'#b7905b'),tube(299,102,27,19,7,steel,ink),path('M15 76C45 56 74 68 156 82',a,4),path('M232 133Q276 98 296 87',a,4));
+  for(let i=0;i<10;i++){let t=2*Math.PI*i/10;put(ln(295+Math.cos(t)*8,56+Math.sin(t)*8,295+Math.cos(t)*(i%2?25:17),56+Math.sin(t)*(i%2?25:17),glow,2.4))}
+  put(e(295,56,9,9,glow,'#fff8e2',2),e(295,56,4,4,'#fffde6','none'));
+ }
+ put(path('M414 61c9 0 15 13 18 23M404 62q-6 4-9 12',C.a,2.8),path('M423 78l10 8 4-13',C.a,2.8));
+ return `<g transform="translate(${x} ${y}) scale(${w/460})${slant?' rotate(-8 230 102)':''}">${b}</g>`
+}
+function tubeArt(x,y,w,mode){
+ let a=C.a,e=N?'#869cad':'#6b859c',s='';
+ s+=path('M60 26h120a36 64 0 0 1 0 128H60Z',e,1.9,'url(#sleeve)')+ellipse(60,90,36,64,C.field,e,2)+ellipse(60,90,28,51,N?'#12212d':'#b0c1cf',e,1.6)+path('M59 40H168M59 140H168',e,1.2);
+ for(let i=0;i<4;i++){let p=84+30*i;s+=path('M'+p+' 28a35 62 0 0 1 0 124',e,1.1)}
+ s+=ln(15,90,230,90,e,1.2,'12 4 3 4');
+ if(mode===0){for(let i=0;i<4;i++){let x=60+i*32;s+=path(`M${x} 34a36 56 0 0 1 0 112q-30-10-14-55t46-57`,a,4)}}
+ else if(mode===1){for(let i=0;i<3;i++)s+=path('M'+(61+50*i)+' 34a28 56 0 1 1-0.1 0',a,4)}
+ else{for(let i=0;i<5;i++)s+=path('M'+(39+27*i)+' 117q23 55 48 1',a,5)}
+ return `<g transform="translate(${x} ${y}) scale(${w/240})">${s}</g>`
+}
+function logo(x,y,h){return `<g transform="translate(${x} ${y}) scale(${h/46})">${path('M1 2H51L26 45 14.5 25l9.4-5.5L26 23l7-12H18l3.6 6.3-9.5 5.4Z','none',0,C.text)}${tx(58,15,'МЕХАНИК',30,C.text,900,'start',192,1.25)}${tx(59,41,'научно-производственная компания',10.6,C.sub,700,'start',185,.3)}</g>`}
+function home(){
+ if(V===0){
+ add(sq(0,0,1024,84,C.nav),ln(0,84,1024,84,C.line),logo(28,18,47),tx(996,42,'Механик 280 MIR',24,C.sub,700,'end'));
+ for(let i=0;i<2;i++){
+  let x=20+i*501,title=i?'Наплавка':'Расточка',col=i?(N?'#4ed5bf':'#067c70'):C.a;
+  add(hit('go:'+(i?7:2),title,x,106,483,335,card(x,106,483,335,19)+sq(x+1,107,481,233,C.bg2,18)+sq(x+1,308,481,33,C.bg2)+sq(x+1,107,481,234,'url(#grid)',18)+machine(x+25,121,434,!i,.4,true)+ln(x+1,341,x+482,341,C.line)+tx(x+25,391,title,36,C.text,700)+ellipse(x+426,391,29,29,col)+ic('arrow',x+426,391,32,N?'#102336':'#fff',2.4)))
+ }
+ }else if(V===1){
+ add(sq(0,0,1024,82,C.nav),tx(24,41,'МЕХАНИК',26,'white',900,'start',196,2.25),ln(218,22,218,59,'#627487',1.5),tx(240,41,'280 MIR',25,'#fad097',700),tx(997,41,'Выбор операции',23,'#e1ebf3',500,'end'));
+ add(card(18,102,554,342),sq(19,103,552,340,'url(#grid)',rad),machine(33,147,520,true,.4,true),tx(40,132,'МЕХАНИК   /   280 MIR',17,C.sub,700,'start',360,1.1));
+ for(let i=0;i<2;i++){let y=102+i*179,title=i?'Наплавка':'Расточка';add(hit('go:'+(i?7:2),title,590,y,416,163,card(590,y,416,163,rad,C.card)+sq(590,y+18,5,127,C.main,2)+badge(615,y+52,i?'burn':'spin',59)+tx(692,y+81,title,33,C.text,700,'start',234)+ic('arrow',965,y+81,31,C.a)))}
+ }else{
+ add(sq(0,0,1024,84,C.nav),tx(24,42,'МЕХАНИК  280 MIR',30,'white',800,'start',510,1),tx(994,42,'Главное меню',28,'#d7e9e9',600,'end'));
+ for(let i=0;i<2;i++){let x=18+502*i,title=i?'Наплавка':'Расточка';add(hit('go:'+(i?7:2),title,x,103,486,341,card(x,103,486,341,rad)+machine(x+34,114,420,!i)+sq(x,326,486,118,C.main,rad)+ic(i?'burn':'spin',x+51,385,46,C.mc,2.2)+tx(x+96,385,title.toUpperCase(),38,C.mc,800,'start',321)+ic('arrow',x+437,385,43,C.mc,2.3)))}
+ }
+ let bottom=[['Контакты',5,'contact'],['О станке',4,'info'],['Настройки',8,'gear']];
+ bottom.forEach(([t,m,k],i)=>{let x=20+331*i;add(btn(x,462,322,118,t,'go:'+m,k,'normal',V===2?29:25))})
+}
+function header(title,go=1,opt=0,extra=''){
+ let dark=V!==0,fg=dark?'#f4f8fc':C.text;
+ add(sq(0,0,1024,72,C.nav),ln(0,72,1024,72,C.line));
+ add(btn(14,9,142,54,go===1?'Меню':'Назад','go:'+go,go===1?'menu':'back',dark?'dark':'plain',20));
+ add(tx(178,36,V===2?title.toUpperCase():title,V===2?29:30,fg,700,'start',opt?(extra?272:403):800));
+ if(opt){
+  if(extra)add(btn(451,10,224,52,extra,'go:7','drop',dark?'dark':'soft',19));
+  add(status(699,19,133),btn(850,9,160,54,'Опции','open:'+opt,'opt',dark?'dark':'plain',20))
+ }
+}
+function selectMode(){
+ header('Тип наплавки');
+ for(let i=0;i<3;i++){
+  let x=16+i*336,sel=S.mode===i;
+  add(hit('mode:'+i,modes[i],x,91,320,314,sq(x,91,320,314,C.card,rad,sel?C.a:C.line,sel?3.5:1.5)+tubeArt(x+28,102,265,i)+tx(x+21,352,modes[i],V===2?28:26,C.text,700,'start',228)+ellipse(x+278,352,18,18,sel?C.main:C.card,sel?C.main:C.line,2)+(sel?ic('check',x+278,352,23,C.mc,3):'')))
+ }
+ if(S.mode===0){add(sw(16,422,S.limit?660:992,73,'Ограничение подачи первого витка','limit','wire',24));if(S.limit)add(btn(692,422,316,73,val('limit')+' %','edit:limit','key','soft',27))}
+ else if(S.mode===2){add(sw(16,422,656,73,'Непрерывная наплавка','cont','spin',24),btn(688,422,320,73,'Угол  '+val('angle')+'°','edit:angle','angle','soft',25))}
+ else add(card(16,422,992,73),ic('info',51,458,28,C.a),tx(83,458,'Режим выбран. Параметры наплавки доступны на следующем экране.',21,C.sub,500));
+ add(btn(16,512,346,72,'Главное меню','go:1','menu','normal',23),btn(378,512,630,72,'Продолжить','go:3','arrow','fill',26))
+}
+
+
+
+function actions(){
+ let w=S.op===3;
+ if(w)return [['Тип наплавки','go:7','schema','normal'],[S.weld?'Пауза':'Пуск наплавки','run:weld',S.weld?'pause':'play','fill'],['СТОП','stop','stop','stop']];
+ return [['Возврат','open:15','ret','normal'],['Вращение','run:spin',S.spin?'pause':'play','fill'],['Подача','run:feed',S.feed?'pause':'play','fill'],['СТОП','stop','stop','stop']]
+}
+function strip(){
+ let w=S.op===3,items=actions();
+ let widths=w?[260,449,251]:[228,250,231,239],x=16;
+ add(sq(0,480,1024,120,C.card),ln(0,480,1024,480,C.line));
+ for(let j=0;j<items.length;j++){
+  add(btn(x,495,widths[j],89,...items[j],j===items.length-1?28:23));x+=widths[j]+(w?16:14)
+ }
+}
+function head(x,y,w,icn,s,size=24){return badge(x,y,icn,43)+tx(x+55,y+21.5,s,size,C.text,700,'start',w-57)}
+function workClassic(){
+ let w=S.op===3,rot=w?'wd':'dir',dir=w?'ws':'side';
+ let cols=w?[['dia','Диаметр','diam',rot,'Вращение'],['wire','Проволока','wire',dir,'Наплавка']]:[['rpm','Вращение','spin',rot,'Вращение'],['feed','Подача','feed',dir,'Подача']];
+ cols.forEach(([k,t,i,r,label],j)=>{
+  let x=16+j*670;
+  add(card(x,88,322,377),head(x+18,108,287,i,t,26),tx(x+19,183,defs[k][0],18,C.sub,500,'start',194),tx(x+302,183,defs[k][1],18,C.sub,600,'end'),stepper(x+16,207,290,79,k,54,66),ln(x+16,309,x+306,309,C.line),tx(x+18,343,w?'Направление '+(j?'наплавки':'вращения'):'Направление',18,C.sub,600,'start',240),btn(x+259,320,49,46,'','open:'+(j?17:19),'info','ghost',20),direction(x+16,375,290,70,r,true))
+ })
+ add(card(351,88,322,377),head(369,108,281,'length','Проход',26));
+ if(!w){
+  add(tx(369,183,'Текущий проход',18,C.sub,500),tx(369,232,num(S.travel,1),50,C.text,700,'start',161),tx(533,236,'мм',19,C.sub,500),btn(595,204,61,55,'','clear','reset','plain',20),bar(369,275,286,10,S.travel/S.v.len),hit('edit:len','Длина прохода',369,298,286,65,tx(369,329,'Длина, мм',20,C.sub,600)+tx(612,329,val('len'),29,C.a,700,'end',91)+ic('key',639,329,24,C.a)),ln(369,363,655,363,C.line),hit('open:12','Рабочая подача',365,375,295,75,tx(369,391,'Рабочая подача',18,C.sub,500)+tx(369,430,rate(),31,C.text,700,'start',145)+tx(520,434,'мм/об',18,C.sub,500)+ic('info',633,425,24,C.a)))
+ }else{
+  add(tx(369,181,'Шаг наплавки, мм',18,C.sub,500),stepper(368,198,288,73,'step',47,62),ln(369,290,655,290,C.line),tx(369,315,'Текущий проход, мм',18,C.sub,500),tx(369,355,num(S.wtravel,1),34,C.text,700,'start',198),btn(601,311,55,55,'','clear','reset','plain',20))
+  if(S.mode===2)add(btn(368,386,288,61,'Сектор  '+val('angle')+'°','go:20','angle','soft',22));
+  else add(tx(369,398,'Скорость горелки',18,C.sub,500),tx(369,432,S.showSpeed?'—  мм/мин':'Скрыта',24,C.text,600))
+ }
+ strip()
+}
+function schematic(){
+ let w=S.op===3,ratio=Math.min(1,S.travel/S.v.len||0);
+ let adjacent=w?['dia','wire','step']:['rpm','feed'];
+ add(card(16,87,539,379),sq(17,88,537,227,'url(#grid)',rad),machine(33,91,498,!w,ratio),ln(33,311,538,311,C.line));
+ if(!w){
+  add(tx(35,341,'ТЕКУЩИЙ ПРОХОД',16,C.sub,700,'start',230,.9),tx(34,387,num(S.travel,1),51,C.text,700,'start',163),tx(202,395,'мм',19,C.sub,500),btn(264,354,56,55,'','clear','reset','plain',20),hit('edit:len','Длина прохода',346,320,192,97,tx(362,339,'ДЛИНА, ММ',16,C.sub,700,'start',160,.7)+tx(361,384,val('len'),39,C.a,700,'start',130)+ic('key',515,381,25,C.a)),bar(35,431,497,13,ratio));
+  adjacent.forEach((k,i)=>{
+   let y=87+145*i;
+   add(card(569,y,439,134),tx(586,y+25,(i?'Подача':'Вращение')+'  ·  '+defs[k][1],19,C.sub,600),stepper(585,y+48,231,69,k,40,52),direction(830,y+48,161,69,i?'side':'dir'),btn(940,y+4,52,43,'','open:'+(i?17:19),'info','ghost',18))
+  })
+  add(hit('open:12','Рабочая подача',569,378,439,88,card(569,378,439,88)+tx(587,407,'Рабочая подача',18,C.sub,600)+tx(587,436,'мм/об',18,C.sub,500)+tx(931,422,rate(),37,C.text,700,'end',156)+ic('info',967,422,25,C.a)))
+ }else{
+  add(tx(33,339,'Текущий проход, мм',18,C.sub,500),tx(33,385,num(S.wtravel,1),38,C.text,700,'start',164),btn(229,348,57,58,'','clear','reset','plain',19));
+  if(S.mode===2)add(btn(303,337,233,66,'Сектор  '+val('angle')+'°','go:20','angle','soft',21))
+  else add(tx(320,339,'Скорость горелки',18,C.sub,500),tx(320,385,S.showSpeed?'—  мм/мин':'Скрыта',25,C.text,700));
+  add(bar(35,434,497,10,0));
+  adjacent.forEach((k,i)=>{let y=87+i*102;add(card(569,y,439,91),tx(585,y+30,['Диаметр','Проволока','Шаг'][i],21,C.text,600),tx(585,y+60,defs[k][1],18,C.sub,500),stepper(731,y+13,260,65,k,38,56))})
+  add(direction(569,397,211,69,'wd'),direction(795,397,213,69,'ws'))
+ }
+ strip()
+}
+function touch(){
+ let w=S.op===3,arr=actions(),a=w?['dia','wire','step']:['rpm','feed','len'];
+ for(let i=0;i<3;i++){
+  let y=88+i*139,k=a[i],rk=i===0?(w?'wd':'dir'):(w?'ws':'side');
+  add(card(16,y,706,125),tx(35,y+42,(w?['Диаметр','Проволока','Шаг']:['Вращение','Подача','Длина'])[i],24,C.text,700,'start',148),tx(35,y+82,defs[k][1],22,C.sub,500),stepper(190,y+16,304,93,k,53,75));
+  if(i<2)add(direction(513,y+16,192,93,rk));
+  else if(w&&S.mode===2)add(btn(513,y+16,192,93,val('angle')+'°','go:20','angle','soft',28))
+  else add(btn(513,y+16,192,93,'Сброс хода','clear','reset','plain',20))
+ }
+ let label=w?'Наплавлено, мм':'Пройдено, мм';
+ add(card(16,505,706,79),tx(36,544,label,19,C.sub,600,'start',155),tx(207,544,num(w?S.wtravel:S.travel,1),34,C.text,700,'start',128),ln(345,521,345,568,C.line,2));
+ if(!w)add(hit('open:12','Рабочая подача',354,506,361,77,tx(369,544,rate(),31,C.text,700,'start',149)+tx(527,544,'мм/об',19,C.sub,600)+ic('info',683,544,30,C.a)));
+ else add(S.mode===2?btn(534,513,171,63,'Сброс','clear','reset','plain',20):tx(365,544,S.showSpeed?'Горелка   —  мм/мин':'Скорость скрыта',21,C.text,600))
+ if(!w){let order=[1,2,0,3];order.forEach((idx,i)=>add(btn(738,88+i*126,270,118,...arr[idx],i===3?33:26)))}
+ else {add(btn(738,88,270,184,...arr[1],26),btn(738,286,270,136,...arr[0],22),btn(738,436,270,148,...arr[2],34))}
+}
+function work(){
+ let w=S.op===3;header(w?'Наплавка':'Расточка',1,w?23:22,w?modes[S.mode]:'');
+ [workClassic,schematic,touch][V]();
+}
+function opts(w){
+ let t=w?'Наплавка':'Расточка';
+ header('Опции · '+t,w?3:2);
+ let ls=[['Звук','sound','sound'],[w?'Скорость горелки':'Контроль длины',w?'showSpeed':'control',w?'burn':'length'],['Ручное вращение','manual','hand'],['Подача штурвалом','hand','spin']];
+ ls.forEach(([l,k,i],j)=>add(sw(16+(j%2)*501,94+Math.floor(j/2)*113,491,100,l,k,i,24)));
+ add(btn(16,321,w?491:992,112,'Подвод инструмента','open:10','tool','soft',26));
+ if(w)add(btn(517,321,491,112,S.skip?'Пропуск включён':'Пропуск наплавки','open:13','step',S.skip?'sel':'soft',25));
+ add(btn(16,475,356,108,'Главное меню','go:1','menu','normal',24),btn(388,475,620,108,'Вернуться в работу','go:'+(w?3:2),'back','fill',25))
+}
+
+
+
+function info(){
+ let m=S.w;
+ if(m===4){
+  header(names[4]);
+  add(card(16,90,992,198),machine(33,96,405,true,.4,true),tx(472,133,'Механик 280 MIR',33),tx(472,181,'Серийный номер    ДЕМО',22,C.sub,500),tx(472,224,'Год выпуска           —',22,C.sub,500));
+  [['Версия панели','—'],['Версия ПЛК в проекте','—'],['Наработка ПЛК и панели','— ч'],['Двигатель подачи','— ч'],['Двигатель вращения','— ч'],['Остановы по ошибке привода','—']].forEach(([l,v],i)=>{
+    let x=16+(i%2)*501,y=303+Math.floor(i/2)*96;
+    add(card(x,y,491,87),tx(x+18,y+25,l,18,C.sub,500),tx(x+18,y+59,v,23))});
+ }else if(m===5){
+  header('Контакты производителя');
+  add(card(16,90,992,154),badge(40,128,'contact',75),tx(145,134,'ООО «НПК Механик»',30),tx(145,192,'+7 (•••) •••-••-••',26,C.a),ln(540,112,540,222,C.line),tx(576,135,'info@example.com',26),tx(576,191,'example.com',25,C.sub,500));
+  add(card(16,260,492,151),tx(38,297,'Заказ расходных материалов',24),tx(38,345,'+7 (•••) •••-••-••',25,C.a),tx(38,384,'Только для сообщений',18,C.sub,500),card(522,260,486,151),tx(546,297,'Техническая поддержка',24),tx(546,345,'Чат в MAX',25,C.a),tx(546,384,'Контакты скрыты в демо',18,C.sub,500));
+  add(card(16,429,992,155),tx(36,464,'Каналы производителя',21,C.sub,600));
+  ['VK Видео','RUTUBE','YouTube'].forEach((l,i)=>{let x=40+321*i;add(ic('play',x+18,532,29,C.a),tx(x+48,532,l,25))})
+ }else if(m===6||m===21){
+  header('Сервисное обслуживание');
+  if(m===21)add(badge(464,152,'tool',96),mid(512,308,'Сервисное обслуживание',34),btn(263,374,498,96,'Сервис','go:6','tool','fill',28));
+  else{
+   ['Разрешение микрошага на драйвере ШД','Коэффициент редукции','Максимальная частота вращения борштанги'].forEach((s,i)=>add(card(16,96+i*92,992,80),tx(40,136+i*92,s,23),tx(973,136+i*92,'—',26,C.sub,600,'end')));
+   add(card(16,380,992,118),ic('info',58,440,36,C.sub),tx(96,421,'Сервисные значения доступны на оборудовании.',22),tx(96,461,'В демо запись параметров и сброс счётчиков отключены.',20,C.sub,500),btn(16,514,992,70,'Главное меню','go:1','menu','normal'))
+  }
+ }
+}
+function settings(){
+ let second=S.w===18;
+ header('Настройки станка',second?8:1);
+ add(tx(995,36,second?'2 / 2':'1 / 2',22,V?'#e1e9ee':C.sub,600,'end'));
+ const row=(k,y,t)=>{add(card(16,y,992,63),tx(36,y+31,t,22,C.text,600,'start',530),tx(677,y+31,defs[k][1],19,C.sub,500,'end'),stepper(716,y+4,273,55,k,30,60))};
+ if(!second){
+  add(tx(18,106,'Возврат инструмента',21,C.sub,700));row('retrpm',128,'Частота вращения');row('retfeed',198,'Подача');
+  add(tx(18,289,'Подвод инструмента',21,C.sub,700));row('jrpm',312,'Частота вращения');row('slow',382,'Замедленная подача');row('fast',452,'Ускоренная подача');
+  add(btn(16,530,303,57,'Главное меню','go:1','menu','normal'),btn(335,530,673,57,'Далее','go:18','arrow','fill'))
+ }else{
+  add(sw(16,97,992,88,'Остановить вращение в конце прохода расточки','endStop','spin',23));row('ignite',202,'Время розжига горелки');row('bright',279,'Яркость дисплея');
+  add(card(16,359,992,112),ic('bulb',61,415,36,C.a),bar(104,409,860,14,S.v.bright/100),btn(16,504,330,78,'Назад','go:8','back'),btn(362,504,646,78,'Главное меню','go:1','menu','fill',24))
+ }
+}
+function alarm(){
+ header('Аварийные сообщения');
+ add(tx(19,107,'Примеры сообщений панели',21,C.sub,500));
+ [['Аварийный останов','Включён аварийный останов.','stop'],['Питание','Проверьте напряжение питания. Диапазон по проекту 198–240 В.','warn'],['Сервопривод','Ошибка сервопривода. Код ошибки —','gear'],['Связь с контроллером','Проверьте кабель между пультом и шкафом управления.','info']].forEach(([t,m,k],i)=>{
+  let y=134+i*114;
+  add(card(16,y,992,103),sq(16,y,7,103,C.red,3),ellipse(78,y+51,29,29,C.red),ic(k,78,y+51,30,'white'),tx(133,y+32,t,25),tx(133,y+73,m,20,C.sub,500,'start',850))
+ })
+}
+function measure(){
+ header('Измерение угла сектора',3);
+ add(card(16,91,431,492),tubeArt(51,146,355,2),tx(39,454,'Угол сектора',22,C.sub),btn(39,478,385,83,val('angle')+'°','edit:angle','angle','soft',34));
+ add(card(463,91,545,492),tx(486,129,'1. Начало сектора',24),tx(486,175,'Отметьте первую точку в макете.',21,C.sub,500),btn(487,205,496,75,S.mark?'Начало отмечено':'Начальная точка','mark',S.mark?'check':'target',S.mark?'green':'fill',23),tx(486,333,'2. Конец сектора',24),tx(486,375,'Задайте угол цифровой клавиатурой.',21,C.sub,500),btn(487,401,496,75,'Конечная точка','edit:angle','target','soft',23),btn(487,491,496,70,'В наплавку','go:3','back','normal',22))
+}
+function frame(title,x=112,y=80,w=800,h=440,act='dismiss'){
+ add(sq(0,0,1024,600,'#040f20a8'),card(x,y,w,h,Math.max(14,rad)),tx(x+26,y+43,title,28,C.text,700,'start',w-130),btn(x+w-76,y+13,60,58,'',act,'close','plain',22),ln(x+1,y+85,x+w-1,y+85,C.line))
+}
+function modal(m){
+ if(m===10){
+  frame(names[10],68,27,888,546);
+  add(tx(97,151,'Вращение, об/мин',22),stepper(96,177,390,80,'jrpm',43,77),direction(504,177,422,80,S.op===3?'wd':'dir',true),tx(97,296,'Подача, мм/мин',22),stepper(96,321,390,80,S.fastJog?'fast':'slow',43,77),direction(504,321,422,80,S.op===3?'ws':'side',true),sw(96,440,510,94,'Ускоренная подача','fastJog','feed',22),btn(624,440,302,94,'Закрыть','dismiss','check','fill',23));return
+ }
+ if(m===13){
+  frame('Пропуск наплавки',107,70,810,460);
+  add(tx(135,203,'Длина пропуска, мм',23),stepper(494,170,391,71,'skip',36,70),sw(134,268,752,88,'Пропуск наплавки','skip','step',23),btn(134,402,245,88,'Справка','open:9','info','plain',22),btn(394,402,492,88,'Готово','dismiss','check','fill',24));return
+ }
+ if(m===17||m===19){
+  let k=m===17?(S.op===3?'ws':'side'):(S.op===3?'wd':'dir');frame(names[m],89,35,846,530);
+  add(machine(211,144,595,S.op===2,.4,m===19),direction(116,411,792,64,k,true),btn(116,487,792,60,'Готово','dismiss','check','fill',21));return
+ }
+ let [title,lines,act,text]=({
+ 9:['Как работает пропуск',['Длину пропуска задают в миллиметрах.','При отшагивании повторяются место и длина пропуска.','Здесь показано только состояние переключателя.']],
+ 12:['Рабочая подача',['Подача на оборот равна подаче в минуту,','делённой на частоту вращения.','','Демонстрационное значение   '+rate()+' мм/об']],
+ 14:['Смена направления',['В проекте смена направления связана с возвратом','инструмента или сбросом текущего прохода.','','Можно обнулить пройденное расстояние в демо.'],'acceptDir','Сбросить в демо'],
+ 15:['Возврат инструмента',['Пройдено   '+num(S.travel,1)+' мм.','На станке возврат выполняется с вращением борштанги.','','В макете изменится только счётчик прохода.'],'return','Показать возврат'],
+ 16:['Проход выполнен',['Заданный проход завершён.','Длина   '+val('len')+' мм.']],
+ 24:['Сброс прохода',['Обнулить текущий проход в демонстрации?'],'clearYes','Обнулить']
+ })[m]||['Информация',['Демонстрационный режим.']];
+ frame(title);
+ lines.forEach((s,i)=>add(tx(139,215+46*i,s,23,i===3?C.a:C.text,i===3?700:500,'start',743)));
+ if(act)add(btn(138,422,265,70,'Отмена','dismiss','close','normal',22),btn(419,422,465,70,text,act,'check','fill',22));
+ else add(btn(138,422,746,70,'Закрыть','dismiss','check','fill',22))
+}
+function keypad(){
+ let e=S.edit,[label,u]=defs[e.k];frame('Ввод значения',135,19,754,562,'cancelEdit');
+ add(tx(164,163,label,23,C.text,700,'start',294),tx(164,203,u,21,C.sub,500),sq(164,241,288,92,C.field,rad,C.a,2),tx(435,287,e.s||'0',45,C.text,700,'end',258),btn(164,350,288,76,'Стереть','key:d','del','plain',22),btn(164,443,288,102,'Применить','applyEdit','check','fill',23));
+ let keys=['7','8','9','4','5','6','1','2','3',defs[e.k][3]<1?',':'С','0',defs[e.k][3]<1?'С':'00'];
+ keys.forEach((k,i)=>add(btn(481+129*(i%3),125+108*Math.floor(i/3),118,96,k,'key:'+k,'',k==='С'?'soft':'plain',31)))
+}
+
+
+
+function render(v=V,n=N){
+ const saveV=V,saveN=N;V=v;N=n;C=pal(V,N);rad=[14,8,7][V];
+ out=styles()+sq(0,0,1024,600,C.bg);
+ if(S.w===1)home();
+ else if([2,3].includes(S.w))work();
+ else if(S.w===7)selectMode();
+ else if([4,5,6,21].includes(S.w))info();
+ else if([8,18].includes(S.w))settings();
+ else if(S.w===11)alarm();
+ else if(S.w===20)measure();
+ else if(S.w===22||S.w===23)opts(S.w===23);
+ if(S.modal||S.edit){
+  out='<g style="pointer-events:none" aria-hidden="true">'+out.replaceAll('tabindex="0"','tabindex="-1"')+'</g>';
+  if(S.modal)modal(S.modal);
+  if(S.edit){
+   if(S.modal)out='<g style="pointer-events:none" aria-hidden="true">'+out.replaceAll('tabindex="0"','tabindex="-1"')+'</g>';
+   keypad()
+  }
+ }
+ let html=`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="600" viewBox="0 0 1024 600" aria-label="${names[S.modal||S.w]}"><title>${names[S.modal||S.w]} · ${variants[V]} · ${N?'Ночь':'День'}</title>${out}</svg>`;
+ V=saveV;N=saveN;C=pal(V,N);rad=[14,8,7][V];return html;
+}
+const jump=$('#jump'),compare=$('#compare'),lcd=$('#lcd');
+jump.innerHTML=names.map((t,i)=>i?`<option value="${i}">${String(i).padStart(2,'0')} · ${t}</option>`:'').join('');
+let noticeTimer;
+function notify(s){clearTimeout(noticeTimer);$('#hint').textContent=s;$('#hint').className='show';noticeTimer=setTimeout(()=>$('#hint').className='',2100)}
+function draw(){
+ let focused=lcd.contains(document.activeElement)?document.activeElement?.dataset.act:null;
+ lcd.innerHTML=render();jump.value=S.modal&&S.modal<=23?S.modal:S.w;
+ if(focused)lcd.querySelector('[data-act="'+focused+'"][tabindex="0"]')?.focus({preventScroll:true});
+ document.body.classList.toggle('night',!!N);
+ for(let [key,which] of [['design',V],['mode',N]])$$('[data-'+key+']').forEach(b=>{let set=+b.dataset[key]===which;b.classList.toggle('on',set);b.setAttribute('aria-pressed',String(set))});
+}
+function pauseAll(){S.spin=S.feed=S.weld=false}
+function go(m){
+ S.edit=null;S.modal=0;S.hist=[];let prior=S.op;
+ if([9,10,12,13,14,15,16,17,19].includes(m)){
+  if([9,13].includes(m))S.op=3;
+  if([12,14,15,16].includes(m))S.op=2;
+  S.w=S.op;S.modal=m;if(m===16)S.travel=S.v.len;
+ }else{
+  S.w=m;if([2,22].includes(m))S.op=2;if([3,7,20,23].includes(m))S.op=3;
+  if(m===20)S.mode=2
+ }
+ if(prior!==S.op||![2,3,22,23].includes(S.w)||m===16){pauseAll();S.stopped=false}
+}
+function setValue(k,v){
+ let max=({limit:100,bright:100,angle:360})[k]||9999;
+ S.v[k]=Math.max(0,Math.min(max,Number((v||0).toFixed(defs[k][3]<1?1:0))));
+ if(k==='len'&&S.travel>S.v.len)S.travel=S.v.len
+}
+function act(a){
+ if(!a)return;$('#hint').className='';
+ let [type,k,t]=a.split(':');let v=S.v[k];
+ switch(type){
+ case 'go':go(+k);break;
+ case 'open':if(+k===22||+k===23){go(+k);break}if(S.modal)S.hist.push(S.modal);S.modal=+k;break;
+ case 'dismiss':if(S.modal===14)S.pending=null;S.modal=S.hist.pop()||0;break;
+ case 'toggle':S[k]=!S[k];break;
+ case 'mode':S.mode=+k;break;
+ case 'mark':S.mark=!S.mark;break;
+ case 'edit':S.edit={k,s:val(k),fresh:true};break;
+ case 'cancelEdit':S.edit=null;break;
+ case 'applyEdit':if(S.edit){setValue(S.edit.k,Number(S.edit.s.replace(',','.')));S.edit=null}break;
+ case 'key':{
+  let e=S.edit;if(!e)break;
+  if(k==='d')e.s=e.s.slice(0,-1);
+  else if(k==='С')e.s='';
+  else{
+   if(e.fresh)e.s='';
+   if(k===','){if(!e.s.includes(',')&&defs[e.k][3]<1)e.s=(e.s||'0')+','}
+   else if(/^\d{1,2}$/.test(k)){
+    let trial=(e.s+k).replace(/^0+(?=\d)/,'');
+    if(/^\d{1,4}(,\d?)?$/.test(trial))e.s=trial
+   }
+  }e.fresh=false;break
+ }
+ case 'inc':case 'dec':setValue(k,v+(type==='inc'?1:-1)*defs[k][3]);break;
+ case 'dir':
+  if(S[k]!==+t){
+   if(S.op===2&&S.travel>0&&S.w===2&&S.modal!==10){
+    S.pending=[k,+t];if(S.modal)S.hist.push(S.modal);S.modal=14
+   }else S[k]=+t
+  }break;
+ case 'acceptDir':S.travel=0;pauseAll();if(S.pending)S[S.pending[0]]=S.pending[1];S.pending=null;S.modal=S.hist.pop()||0;break;
+ case 'run':
+  if(k==='weld'){S.weld=!S.weld;S.wasWeld=true}
+  else {if(k==='feed'&&!S.feed&&S.travel>=S.v.len&&S.control){S.modal=16;break}S[k]=!S[k];S.started=true}
+  S.stopped=false;break;
+ case 'stop':pauseAll();S.stopped=true;break;
+ case 'clear':S.modal=24;break;
+ case 'clearYes':case 'return':pauseAll();if(S.op===2){S.travel=0;S.started=false}else{S.wtravel=0;S.wasWeld=false}S.stopped=false;S.modal=0;break;
+ }
+ draw()
+}
+lcd.addEventListener('click',e=>act(e.target.closest('[data-act]')?.dataset.act));
+lcd.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&e.target.dataset.act){e.preventDefault();e.stopPropagation();act(e.target.dataset.act)}});
+jump.onchange=()=>{go(+jump.value);draw()};
+function imgURI(s){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
+function staticSvg(v=V,n=N){return render(v,n).replace(/ (?:data-act|tabindex|role|aria-hidden|aria-label|style)="[^"]*"/g,'').replace(/<style>[\s\S]*?<\/style>/,'')}
+function compareNow(){
+ $('#boards').innerHTML=[0,1].map(n=>variants.map((t,v)=>`<button data-choice="${v}:${n}" class="${v===V&&n===N?'on':''}"><img alt="${t}, ${n?'ночь':'день'}" src="${imgURI(staticSvg(v,n))}"><strong>${t} · ${n?'Ночь':'День'}</strong></button>`).join('')).join('');
+ compare.showModal();
+}
+$('#compareBtn').onclick=compareNow;$('#dismiss').onclick=()=>compare.close();
+$('#boards').onclick=e=>{let b=e.target.closest('[data-choice]');if(!b)return;[V,N]=b.dataset.choice.split(':').map(Number);compare.close();draw()};
+$$('[data-design]').forEach(x=>x.onclick=()=>{V=+x.dataset.design;draw()});
+$$('[data-mode]').forEach(x=>x.onclick=()=>{N=+x.dataset.mode;draw()});
+$('#restart').onclick=()=>{S=init();draw();notify('Начальные значения демо восстановлены')};
+async function fullscreen(){
+ let currently=document.body.classList.toggle('focus');
+ if(currently){try{await document.documentElement.requestFullscreen()}catch{}}
+ else if(document.fullscreenElement)try{await document.exitFullscreen()}catch{}
+}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('focus')});
+$('#full').onclick=$('#leave').onclick=fullscreen;
+async function saveView(fmt){
+ let src=staticSvg(),blob;
+ if(fmt==='png'){
+  let im=new Image();im.src=imgURI(src);await im.decode();let c=document.createElement('canvas');c.width=1024;c.height=600;c.getContext('2d').drawImage(im,0,0);blob=await new Promise(r=>c.toBlob(r,'image/png'))
+ }else blob=new Blob([src],{type:'image/svg+xml;charset=utf-8'});
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='MIR_'+(V+1)+'_'+(N?'night':'day')+'_'+(S.modal||S.w)+'_'+names[S.modal||S.w]+'.'+fmt;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+$('#png').onclick=()=>saveView('png');$('#svg').onclick=()=>saveView('svg');
+document.addEventListener('keydown',e=>{
+ if(compare.open||before.open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='Escape'){
+  if(S.edit)act('cancelEdit');else if(S.modal)act('dismiss');else if(document.body.classList.contains('focus'))fullscreen();else {go(1);draw()}
+ }else if(S.edit){
+  if(e.key==='Enter')act('applyEdit');
+  if(e.key==='Backspace')act('key:d');
+  if(/^[\d.,]$/.test(e.key))act('key:'+(e.key==='.'?',':e.key));
+ }else if(document.activeElement!==jump&&/^[123]$/.test(e.key)){V=+e.key-1;draw()}
+});
+setInterval(()=>{
+ if(compare.open||before.open||S.modal||S.edit||document.hidden||![2,3].includes(S.w))return;
+ if(S.op===2&&S.feed&&S.v.feed){
+  S.travel=Math.min(9999,S.travel+S.v.feed/60);
+  if(S.control&&S.travel>=S.v.len){S.travel=S.v.len;S.feed=false;if(S.endStop)S.spin=false;S.modal=16}
+  draw()
+ }else if(S.op===3&&S.weld){S.wtravel=Math.min(9999,S.wtravel+S.v.step/10);draw()}
+},1000);
+draw();
+
+
+const sourceWindows={"1": ["screens/01.png", 1024], "2": ["screens/02.png", 1024], "3": ["screens/03.png", 1024], "4": ["screens/04.png", 1024], "5": ["screens/05.png", 1024], "6": ["screens/06.png", 1024], "7": ["screens/07.png", 1024], "8": ["screens/08.png", 1024], "9": ["screens/09.png", 970], "10": ["screens/10.png", 800], "11": ["screens/11.png", 1024], "12": ["screens/12.png", 970], "13": ["screens/13.png", 1000], "14": ["screens/14.png", 1000], "15": ["screens/15.png", 960], "16": ["screens/16.png", 960], "17": ["screens/17.png", 510], "18": ["screens/18.png", 1024], "19": ["screens/19.png", 505], "20": ["screens/20.png", 1024], "21": ["screens/21.png", 1024], "22": ["screens/22.png", 1024], "23": ["screens/23.png", 1024]};
+const before=$('#before');
+function compareOriginal(){
+ let n=S.modal&&S.modal<=23?S.modal:S.w;
+ let left=sourceWindows[n];
+ $('#original').innerHTML='<img alt="Окно из проекта" src="'+left[0]+'" style="max-width:'+Math.min(100,left[1]*100/1024)+'%">';
+ $('#newimg').src=imgURI(staticSvg());$('#newlabel').textContent=variants[V]+' · '+(N?'Ночь':'День');
+ $('#beforeTitle').textContent=names[n];if(!before.open)before.showModal();
+ $('#beforeTabs').innerHTML=[0,1].map(n=>variants.map((t,v)=>'<button data-pick="'+v+':'+n+'" class="'+(V===v&&N===n?'on':'')+'">'+t+' · '+(n?'Ночь':'День')+'</button>').join('')).join('');
+}
+$('#beforeTabs').onclick=e=>{let b=e.target.closest('[data-pick]');if(!b)return;[V,N]=b.dataset.pick.split(':').map(Number);draw();compareOriginal()};
+$('#showBefore').onclick=compareOriginal;$('#beforeClose').onclick=()=>before.close();
+$('#fromCompare').onclick=()=>{compare.close();compareOriginal()};
+
+
+</script>
+</body></html>
