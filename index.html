@@ -581,7 +581,7 @@ function extraLine({name,price,link,note}){
  return '<li><span>'+label+'</span><b'+(price.includes('₽')?'':' class="unpriced"')+'>'+escapeHtml(price)+'</b></li>'
 }
 function showList(section,x,extras){
- const rows=extras?x.offers.items:x.kitList;
+ const rows=extras?[...x.offers.items].sort((a,b)=>alphabet.compare(a.name,b.name)):x.kitList;
  const title=extras?('Что можно предложить'+(Number(x.id)>=24&&Number(x.id)<=34?'':' к станку')):'Комплектация';
  const placeholder=extras?'Найти в допах':'Найти в комплекте';
  const field=extras?'extra-query':'kit-query';
