@@ -263,6 +263,80 @@ body:has(dialog[open]){overflow:hidden}
 #no-parts{padding:18px 0;color:var(--muted)}
 @media(max-width:740px){.kit-list li{gap:10px;padding:10px 0;font-size:14px}.kit-list li b{font-size:13px}}
 @media print{.kit-list li[hidden]{display:flex!important}.kit-list li{font-size:11pt;padding:5px 0}#no-parts{display:none}}
+
+/* Всплывающая карточка не занимает места в списке и не сдвигает ссылки. */
+@media screen{
+ #extras li.is-previewing{background:#e6f5f2;box-shadow:inset 3px 0 var(--teal)}
+ #extras li.is-previewing a[aria-describedby]{text-decoration-color:currentColor}
+ #extra-preview{
+  position:fixed;z-index:10;container-type:inline-size;
+  border:1px solid #a5cfc8;border-radius:16px;
+  background:white;color:var(--ink);box-shadow:0 10px 34px #102b4029,0 3px 8px #0a3b4015;
+ }
+ #extra-preview::before{
+  content:'';position:absolute;top:var(--anchor);right:-8px;
+  width:14px;height:14px;background:white;
+  border:solid #a5cfc8;border-width:1px 1px 0 0;
+  transform:translateY(-50%) rotate(45deg)
+ }
+ /* Можно спокойно провести указатель с названия на окно и обратно. */
+ #extra-preview::after{content:'';position:absolute;left:100%;top:calc(var(--anchor) - 16px);width:var(--gap);height:32px}
+ .peek-body{padding:19px 21px 18px;max-height:calc(100dvh - 26px);overflow:auto;overscroll-behavior:contain;border-radius:inherit}
+ .peek-hero figcaption{font-size:12px;text-align:center;color:var(--muted);line-height:1.3}
+ .peek-hero .unit{font-size:12px;margin-bottom:5px}
+ .peek-body{overflow-wrap:anywhere}
+ .peek-name{text-wrap:balance;font-size:21px;letter-spacing:-.42px;line-height:1.18;font-weight:720}
+ .peek-purpose{text-wrap:pretty;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.38}
+ .peek-hero{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) max(47%,186px);gap:10px;margin:10px 0 9px}
+ .peek-hero .photo-frame{height:136px}
+ .peek-hero .cost{container-type:inline-size;padding:14px 12px;border-radius:10px;min-width:0}
+ .peek-hero .price-line{gap:2px 7px;line-height:1.22}
+ .peek-hero .price-line+.price-line{margin-top:9px;padding-top:9px}
+ .peek-hero .net .amount{font-size:23px;letter-spacing:-.55px;font-weight:730}
+ .peek-hero .gross .amount{font-size:17px;letter-spacing:-.22px;font-weight:530}
+ .peek-hero .price-line small{font-size:12px}
+ .peek-hero .gross small{font-size:11.5px}
+ .peek-body dl{margin:0;border-top:1px solid var(--line)}
+ .peek-body dl div{padding:8px 0;font-size:14px;gap:8px;line-height:1.35}
+ .peek-body dl div:last-child{border-bottom:0}
+ .peek-body dd{font-weight:610}
+ .peek-note{text-wrap:pretty;margin-top:9px;border-radius:8px;padding:10px 11px;color:#075d54;background:var(--tint);font-size:13.5px;line-height:1.35;display:flex;gap:7px}
+ .peek-note svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;flex:none;margin-top:1px}
+ @container (max-width:396px){
+  .peek-body{padding:16px}
+  .peek-name{font-size:19px}
+  .peek-hero{grid-template-columns:minmax(0,1fr) max(48%,136px)}
+  .peek-hero .cost{padding:10px}
+  .peek-hero .photo-frame{height:122px}
+  .peek-body dl div{font-size:13.5px}
+ }
+ @container (max-width:158px){
+  .peek-hero .price-line{flex-direction:column;align-items:flex-start}
+  .peek-hero .price-line+.price-line{margin-top:6px;padding-top:6px}
+ }
+ @container (max-width:126px){
+  .peek-hero .net .amount{font-size:20px}
+  .peek-hero .gross .amount{font-size:16px}
+ }
+ @container (max-width:338px){
+  .peek-name{font-size:18px}
+  .peek-body{padding:14px}
+  .peek-hero{gap:6px}
+  .peek-body dd{max-width:54%}
+ }
+}
+@media screen and (max-height:470px){
+ .peek-body{padding:12px 15px}
+ .peek-name{font-size:17px}
+ .peek-hero{margin-block:4px}
+ .peek-hero .photo-frame{height:96px}
+ .peek-hero .price-line .amount{font-size:18px}
+ .peek-hero .gross .amount{font-size:15px}
+ .peek-hero .cost{padding:7px 10px}
+ .peek-body dl div{padding:5px 0;font-size:13px}
+ .peek-note{margin-top:4px;padding:7px 9px;font-size:13px}
+}
+@media print, (max-width:740px){#extra-preview{display:none!important}}
 </style>
 </head>
 <body>
@@ -514,7 +588,7 @@ function update(){
  renderList(true);renderCard();
  window.scrollTo(0,0)
 }
-function openResult(id,source=null){
+function openResult(id,source=null,initialTab='call'){
  const x=byId.get(id);
  if(!x)return;
  parentCard=source;
@@ -523,7 +597,7 @@ function openResult(id,source=null){
  group.value=x.subgroup||x.series;
  ui.q.value='';
  visible=sorted(poolItems());
- active=id;tab='call';
+ active=id;tab=initialTab;
  renderList(true);renderCard(term);closeList();reveal()
 }
 function select(id,open=true,resetTab=true){
@@ -563,16 +637,19 @@ function priceBox(x){
  '<div class="price-line gross"><span class="amount">'+money(x.gross)+'</span><small>с НДС '+x.rate+'%</small></div>'+(info?'<p>'+info+'</p>':'')
 }
 const specs=x=>'<dl>'+x.stats.map(([title,value])=>'<div><dt>'+escapeHtml(title)+'</dt><dd>'+escapeHtml(value)+'</dd></div>').join('')+'</dl>';
-function setView(x,idx){
- const pic=ui.panel.querySelector('.photo img');
- const scale=x.views?.[idx].scale||1;
+function setPhoto(pic,x,idx){
+ const scale=x.views?.[idx]?.scale||1;
  pic.style.setProperty('--size',100*scale+'%');
  pic.style.setProperty('--offset',50*(1-scale)+'%');
- pic.src=x.views?.[idx].src||x.photo;
- pic.alt=[x.name,x.variant,x.views?.[idx].label].filter(Boolean).join(' · ');
+ pic.src=x.views?.[idx]?.src||x.photo;
+ pic.alt=[x.name,x.variant,x.views?.[idx]?.label].filter(Boolean).join(' · ');
+}
+function setView(x,idx){
+ setPhoto(ui.panel.querySelector('.photo img'),x,idx);
  ui.panel.querySelectorAll('[data-variant]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.variant===idx)))
 }
 function renderCard(term=ui.q.value){
+ releaseExtraPreview();
  const x=byId.get(active),i=visible.indexOf(x);
  setHash();$('print').disabled=!x;
  $('position').textContent=x?pad(i+1)+' / '+visible.length:'';
@@ -597,6 +674,134 @@ function renderCard(term=ui.q.value){
  setView(x,x.views?.length>1&&(/прав/i.test(term)&&x.views[1].label==='Правая'||/400/.test(term)&&x.views[1].label==='До 400 мм')?1:0);
  if(!x.simple)showTab(tab);else tab='call'
 }
+// Одна подсказка на текущую вкладку. Данные читаем в момент наведения
+// по той же ссылке, по которой открывается полная карточка.
+let extraPreview=null;
+function fillExtraPreview(preview,product,offer,source){
+ const index=offer.side?product.views.findIndex(v=>v.label===offer.side):0;
+ const view=product.views?.[index];
+ const variant=[product.variant,offer.side].filter(Boolean).join(' · ');
+ const purpose=product.purpose||offer.purpose||product.tip;
+ const notes=[];
+ let unit=product.unit;
+ if(offer.quantity>1){
+  unit='За 1 шт.';
+  notes.push('За '+offer.quantity+' шт. — '+offer.price+' без НДС.');
+ }else if(typeof offer.link==='string' && /^Цена в составе /i.test(offer.note||'')){
+  // У одного товара цена в составе станка может отличаться от отдельной.
+  unit='Отдельно';
+  notes.push('В составе '+source.name+' — '+offer.price+' без НДС.');
+ }else if(offer.note)notes.push(offer.note);
+ else if(product.tip?.includes('. '))notes.push(product.tip.split('. ').at(-1));
+ if(product.photoNote)notes.push(product.photoNote);
+ const caption=product.views?.length>1 && !offer.side && view?.label?'На фото — '+view.label.toLowerCase():'';
+ preview.innerHTML='<div class="peek-body">'+
+  '<div class="peek-name">'+escapeHtml(product.name)+'</div>'+specLine({variant})+
+  (purpose?'<p class="peek-purpose">'+escapeHtml(purpose)+'</p>':'')+
+  '<div class="peek-hero"><figure><span class="photo-frame"><img alt=""></span>'+
+  (caption?'<figcaption>'+escapeHtml(caption)+'</figcaption>':'')+'</figure>'+
+  '<div class="cost">'+(unit?'<div class="unit">'+escapeHtml(unit)+'</div>':'')+priceBox(product)+'</div></div>'+
+  (product.stats.length?specs(product):'')+
+  (notes.length?'<p class="peek-note">'+
+   '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg>'+
+   escapeHtml(notes.join(' '))+'</p>':'')+'</div>';
+ setPhoto(preview.querySelector('img'),product,index);
+}
+function setupExtraPreviews(section,source,lines,rows){
+ if(!section.querySelector('a[data-extra]'))return;
+ const preview=document.createElement('div');
+ preview.id='extra-preview';
+ preview.setAttribute('role','tooltip');
+ preview.hidden=true;
+ section.append(preview);
+ let current=null,pending=null,showTimer,leaveTimer,afterSearch=false;
+ function resetTimers(){clearTimeout(showTimer);clearTimeout(leaveTimer);pending=null}
+ function close(){
+  resetTimers();
+  preview.hidden=true;
+  if(current){
+   current.removeAttribute('aria-describedby');
+   current.closest('li').classList.remove('is-previewing');
+   current=null;
+  }
+ }
+ function position(){
+  if(!current?.isConnected||mobile.matches||ui.viewer.open)return close();
+  const rect=current.getBoundingClientRect();
+  const top=Math.max(rect.top,$('extras-title').getBoundingClientRect().bottom,0);
+  const bottom=Math.min(rect.bottom,innerHeight);
+  if(bottom<=top)return close();
+  const middle=(top+bottom)/2,margin=12;
+  // Одна левая граница для обычных ссылок и ссылок с отступом внутри группы.
+  const right=current.closest('li').getBoundingClientRect().left-16;
+  const w=Math.min(452,Math.floor(right)-margin);
+  if(w<298)return close();
+  preview.style.width=w+'px';
+  preview.style.left=(right-w)+'px';
+  preview.hidden=false;
+  const h=preview.offsetHeight;
+  const y=Math.round(Math.max(margin,Math.min(middle-h/2,innerHeight-h-margin)));
+  preview.style.top=y+'px';
+  preview.style.setProperty('--anchor',Math.max(20,Math.min(h-20,middle-y))+'px');
+  preview.style.setProperty('--gap',Math.ceil(rect.left-right)+'px');
+ }
+ function reposition(){
+  if(preview.hidden)return;
+  if(current.matches(':hover,:focus-visible')||preview.matches(':hover'))position();
+  else close();
+ }
+ function open(link,offer){
+  const product=byId.get(link.dataset.extra);
+  if(!product||!link.isConnected||mobile.matches||ui.viewer.open)return close();
+  if(link!==current){
+   close();
+   fillExtraPreview(preview,product,offer,source);
+   current=link;
+   link.setAttribute('aria-describedby',preview.id);
+   link.closest('li').classList.add('is-previewing');
+  }
+  position();
+ }
+ function leave(e){
+  // При переходе по Tab браузер может отложить pointerleave предыдущего окна.
+  if(e.currentTarget===preview?preview.hidden:e.currentTarget!==(current||pending))return;
+  if((current||pending)?.matches(':focus-visible'))return;
+  resetTimers();
+  leaveTimer=setTimeout(close,115);
+ }
+ lines.forEach((line,i)=>line.querySelectorAll('a[data-extra]').forEach(link=>{
+  function enter(e){
+   afterSearch=false;
+   if(e.pointerType==='touch'||mobile.matches)return;
+   resetTimers();
+   if(link===current)return;
+   if(current)open(link,rows[i]);
+   else{
+    pending=link;
+    showTimer=setTimeout(()=>open(link,rows[i]),e.type==='focus'?50:85);
+   }
+  }
+  link.addEventListener('pointerenter',enter);
+  link.addEventListener('pointerleave',leave);
+  link.addEventListener('pointermove',e=>{if(afterSearch && preview.hidden)enter(e)});
+  link.addEventListener('focus',e=>{if(link.matches(':focus-visible'))enter(e)});
+  link.addEventListener('blur',()=>{if(link===(current||pending))close()});
+  link.addEventListener('click',close);
+ }));
+ preview.addEventListener('pointerenter',resetTimers);
+ preview.addEventListener('pointerleave',leave);
+ $('extra-query').addEventListener('input',()=>{close();afterSearch=true});
+ extraPreview={close,reposition};
+}
+function releaseExtraPreview(){
+ extraPreview?.close();
+ extraPreview=null;
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')extraPreview?.close()});
+window.addEventListener('blur',()=>extraPreview?.close());
+window.addEventListener('resize',()=>extraPreview?.reposition());
+window.addEventListener('scroll',()=>extraPreview?.reposition(),{passive:true});
+
 function extraLink(id,original,side){
  const item=byId.get(id);
  // Вне двух разделов сохраняем исходную подпись ссылки станка.
@@ -604,7 +809,7 @@ function extraLink(id,original,side){
  const title=[label,item.variant,side,'открыть в новом окне'].filter(Boolean).join(' · ');
  const option=side?'&amp;view='+item.views.findIndex(v=>v.label===side):'';
  return '<a class="extra-link" href="#'+id+'?from='+active+option+'" data-extra="'+id+
-  '" target="_blank" rel="noopener noreferrer" title="'+escapeHtml(title)+'" aria-label="'+
+  '" target="_blank" rel="noopener noreferrer" aria-label="'+
   escapeHtml(title)+'">'+escapeHtml(label)+'</a>'
 }
 function extraLine({name,price,link,purpose,note,variant,side}){
@@ -634,6 +839,7 @@ function showList(section,x,extras){
   (extras?x.offers.notes.map(note=>'<p class="offer-note">'+escapeHtml(note)+'</p>').join('')+'</div>':''));
  const input=$(field);
  const lines=[...section.querySelectorAll('.kit-list li')];
+ if(extras)setupExtraPreviews(section,x,lines,rows);
  const terms=lines.map((line,i)=>flat(line.textContent+' '+(rows[i].alias||'')));
  input.oninput=()=>{
   const query=normalize(input.value).split(' ').filter(Boolean);
@@ -647,6 +853,7 @@ function showList(section,x,extras){
  }
 }
 function showTab(key){
+ releaseExtraPreview();
  const x=byId.get(active),section=$('section');tab=key;
  document.querySelectorAll('[data-tab]').forEach(b=>{
   const on=b.dataset.tab===tab;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1
@@ -700,6 +907,8 @@ function route(){
  if(ui.viewer.open)ui.viewer.close();
  const target=location.hash.slice(1);
  if(target==='review'){location.replace('review.html#review');return}
+ const extrasTarget=/^(\d{2,3})\?tab=extras$/.exec(target)?.[1];
+ if(byId.get(extrasTarget)?.offers){openResult(extrasTarget,null,'extras');return}
  const incoming=/^(\d{2,3})\?from=(\d{2,3})(?:&view=(\d+))?$/.exec(target);
  if(incoming&&byId.has(incoming[1])&&byId.has(incoming[2])){
   openResult(incoming[1],incoming[2]);
