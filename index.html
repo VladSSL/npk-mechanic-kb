@@ -469,7 +469,6 @@ function normalize(t){
   .replace(/[сs][\s-]*(?:пауэр|пауер|повер|power)/g,'spower').replace(/[^a-zа-я0-9]+/g,' ').trim()
 }
 const specLine=x=>x.variant?'<span class="product-variant">'+escapeHtml(x.variant)+'</span>':'';
-const showPriceNotice=x=>x.expiredOffer&&!x.hidePriceNotice;
 const flat=t=>normalize(t).replaceAll(' ','');
 const letters=t=>t.toLowerCase().replaceAll('ё','е').replace(/[×х]/g,'x').replace(/[^a-zа-я0-9]/g,'');
 const keyboardFrom="qwertyuiop[]asdfghjkl;'zxcvbnm,.",keyboardTo="йцукенгшщзхъфывапролджэячсмитьбю";
@@ -569,7 +568,7 @@ function renderList(scroll=false){
  $('clear').hidden=ui.q.value.length===0;
  document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.sort)===order));
  ui.list.innerHTML=visible.map((x,i)=>'<button type="button" class="row" data-id="'+x.id+'" aria-current="'+(active===x.id)+'">'+
- '<span class="num">'+pad(i+1)+'</span><span><strong>'+escapeHtml(x.name)+'</strong>'+specLine(x)+'<em>'+(x.net==null?escapeHtml(x.price):money(x.net))+(x.archive?'<span class="archive">Архив</span>':showPriceNotice(x)?' · цену уточнить':'')+'</em>'+
+ '<span class="num">'+pad(i+1)+'</span><span><strong>'+escapeHtml(x.name)+'</strong>'+specLine(x)+'<em>'+(x.net==null?escapeHtml(x.price):money(x.net))+(x.archive?'<span class="archive">Архив</span>':'')+'</em>'+
  (global?'<span class="destination">'+escapeHtml(destination(x))+'</span>':'')+'</span></button>').join('')||
  '<div class="empty">Совпадений нет. Попробуйте название или номер модели.<br><button class="reset">Сбросить поиск</button></div>';
  if(scroll)ui.list.scrollTop=0
@@ -632,7 +631,7 @@ $('catalog').onclick=()=>{document.body.classList.add('browsing');window.scrollT
 $('print').onclick=()=>window.print();
 function priceBox(x){
  if(x.net==null)return '<div class="hold">'+escapeHtml(x.price)+'</div><p>'+(x.price==='По запросу'?'Запросите стоимость для выбранного исполнения.':'Уточните сумму в отделе продаж.')+'</p>';
- const info=showPriceNotice(x)?'Срок КП истёк'+(x.validUntil?' '+escapeHtml(x.validUntil):'')+'. Цену нужно подтвердить.':x.archive?'Архивная цена · для справки':x.rate===22?'Цена без НДС расчётная':'';
+ const info=x.archive?'Архивная цена · для справки':x.rate===22?'Цена без НДС расчётная':'';
  return '<div class="price-line net"><span class="amount">'+money(x.net)+'</span><small>без НДС</small></div>'+
  '<div class="price-line gross"><span class="amount">'+money(x.gross)+'</span><small>с НДС '+x.rate+'%</small></div>'+(info?'<p>'+info+'</p>':'')
 }
