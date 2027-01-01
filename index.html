@@ -554,6 +554,11 @@ body:has(dialog[open]){overflow:hidden}
 .quote-totals div:last-child{align-items:center}
 #quote-warning,#picker-warning{font-size:13px;color:#854608;line-height:1.35}
 #quote-warning{margin:0 0 10px}
+#quote-saved:not([hidden]){
+ display:flex;align-items:center;justify-content:center;gap:4px;
+ margin:4px 0 2px;color:var(--teal);font-size:12px;font-weight:500;
+}
+#quote-saved svg{width:15px;height:15px;stroke:currentColor;stroke-width:2;fill:none}
 .quote-box{top:76px}
 .quote-box.q-large .quote-totals strong{font-size:18px}
 .quote-box.q-huge .quote-totals strong{font-size:15px}
@@ -609,6 +614,7 @@ body:has(dialog[open]){overflow:hidden}
 #picker-warning{grid-column:1/-1}
 @media screen and (max-width:1179px){
  .quote-box{top:auto}
+ #quote-saved:not([hidden]){grid-column:1/-1;margin:0;font-size:11px}
  .quote-box #quote-warning{grid-column:1/-1;grid-row:2;font-size:12px;margin:0}
  .quote-totals strong{margin:0}
  .quote-box.q-large .quote-totals strong{font-size:16px}
@@ -897,7 +903,8 @@ function sorted(found){
 let parentCard=null;
 function setHash(){
  const state=parentCard?{from:parentCard}:null;
- try{history.replaceState(state,'',location.href.split('#')[0]+(active?'#'+active:''))}catch{}
+ const suffix=active&&!parentCard&&tab==='extras'&&isMachine(byId.get(active))?'?tab=extras':'';
+ try{history.replaceState(state,'',location.href.split('#')[0]+(active?'#'+active+suffix:''))}catch{}
 }
 function openExtra(e,link){
  // На телефоне и при блокировке отдельного окна сработает обычная ссылка.
@@ -1009,6 +1016,7 @@ function setView(x,idx){
  ui.panel.querySelectorAll('[data-variant]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.variant===idx)))
 }
 function renderCard(term=ui.q.value){
+ currentQuote=null;
  $('q-picker')?.close();
  releaseExtraPreview();
  const x=byId.get(active),i=visible.indexOf(x);
@@ -1218,8 +1226,10 @@ function showList(section,x,extras){
 }
 function showTab(key){
  releaseExtraPreview();
+ currentQuote=null;
  $('q-picker')?.close();
  const x=byId.get(active),section=$('section');tab=key;
+ if(isMachine(x))setHash();
  document.querySelectorAll('[data-tab]').forEach(b=>{
   const on=b.dataset.tab===tab;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1
  });
@@ -1305,8 +1315,10 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();if(mobile.matches)$('catalog').click();else {ui.q.focus();ui.q.select()}
  }
 });
-// Расчёты живут в открытой вкладке. У каждого исполнения станка свой набор.
-const quoteOrders=new Map();
+// Отдельный ключ для каждого исполнения станка. Данные остаются в браузере.
+const quotePrefix='npk-mechanic-kb:quote:v1:';
+const unsavedQuotes=new Map();
+let currentQuote=null;
 function isMachine(x){
  return !x.simple && x.series!=='Оснастка и контроль';
 }
@@ -1331,13 +1343,94 @@ function offerRows(machine){
  return choices.sort((a,b)=>alphabet.compare(a.name,b.name));
 }
 
+function openQuote(id,prices,limit){
+ const key=quotePrefix+id;
+ // Номер строки и порядок фотографий могут измениться при обновлении каталога.
+ const identity=r=>r.item.local?'opt:'+JSON.stringify([r.item.name,r.variant,r.unit]):
+  r.side?r.item.id+':'+r.side:r.item.id;
+ const keys=new Map([...prices.values()].map(r=>[identity(r),r.key]));
+ const items=new Map([[id,1]]);
+ let raw=null,failed=false,incomplete=false;
+ const unavailable=[];
+ if(unsavedQuotes.has(key)){
+  raw=unsavedQuotes.get(key);
+  failed=true;
+ }else{
+  try{raw=localStorage.getItem(key)}catch{failed=true}
+ }
+ if(raw!==null){
+  try{
+   const entries=JSON.parse(raw);
+   if(!Array.isArray(entries))throw new Error();
+   const seen=new Set();
+   for(const entry of entries){
+    if(!Array.isArray(entry)||entry.length!==2){incomplete=true;continue}
+    const [ref,n]=entry;
+    if(typeof ref!=='string'||seen.has(ref)||!Number.isSafeInteger(n)||n<1||n>limit){
+     incomplete=true;continue;
+    }
+    seen.add(ref);
+    if(keys.has(ref))items.set(keys.get(ref),n);
+    else unavailable.push(entry);
+   }
+   if(!seen.has(id))incomplete=true;
+  }catch{incomplete=true}
+ }
+ function save(reset=false){
+  if(reset){
+   items.clear();items.set(id,1);
+   unavailable.length=0;
+  }
+  incomplete=false;
+  const empty=items.size===1&&items.get(id)===1&&!unavailable.length;
+  const entries=[...items].map(([k,n])=>[identity(prices.get(k)),n]);
+  raw=empty?null:JSON.stringify(entries.concat(unavailable));
+  try{
+   if(empty)localStorage.removeItem(key);
+   else localStorage.setItem(key,raw);
+   unsavedQuotes.delete(key);
+   failed=false;
+  }catch{
+   // Запрет записи или переполнение хранилища не должны отключать калькулятор.
+   unsavedQuotes.set(key,raw);
+   failed=true;
+  }
+ }
+ return {key,items,save,
+  get raw(){return raw},
+  get canReset(){return raw!==null||unsavedQuotes.has(key)},
+  get saved(){return raw!==null&&!failed&&!incomplete&&!unavailable.length},
+  get warning(){
+   if(failed)return raw===null&&unsavedQuotes.has(key)?
+    'Не удалось удалить запись из браузера. После обновления расчёт может вернуться.':
+    'Браузер не сохраняет расчёт. Скопируйте его до обновления страницы.';
+   if(incomplete||unavailable.length)return 'Часть расчёта не восстановлена. Проверьте состав перед отправкой.';
+   return '';
+  }
+ };
+}
+
+// Другая вкладка могла изменить или сбросить этот же расчёт.
+function syncQuote(){
+ if(!currentQuote||!$('quote-add')||unsavedQuotes.has(currentQuote.key))return;
+ try{if(localStorage.getItem(currentQuote.key)===currentQuote.raw)return}catch{return}
+ const query=$('extra-query').value;
+ showTab('extras');
+ if(query){
+  $('extra-query').value=query;
+  $('extra-query').dispatchEvent(new Event('input'));
+ }
+}
+window.addEventListener('storage',event=>{
+ if(event.key===null||event.key===currentQuote?.key)syncQuote();
+});
+window.addEventListener('pageshow',event=>{if(event.persisted)syncQuote()});
+
 const defaultQuoteRate=5;
 function initQuote(machine,rows,lines){
  // В расчёте храним только ключ исполнения и число продажных единиц.
 // Цены в копейках, фотографии и названия остаются в исходном каталоге.
 const startId=machine.id;
-if(!quoteOrders.has(startId))quoteOrders.set(startId,new Map([[startId,1]]));
-const orderItems=quoteOrders.get(startId);
 const priceRows=new Map();
 const qtyLimit=99999;
 const recommendations=new Map(rows.map(o=>[o.key,o]));
@@ -1384,11 +1477,15 @@ for(const o of rows){
  const title=[item.name,variant].filter(Boolean).join(' · ');
  priceRows.set(o.key,{key:o.key,item,named,title,side:'',variant,...units});
 }
+const draft=openQuote(startId,priceRows,qtyLimit);
+currentQuote=draft;
+const orderItems=draft.items;
 const qtyOf=k=>orderItems.get(k)||0;
 function changeQty(k,n){
  if(!priceRows.has(k)||!Number.isSafeInteger(n)||n<0||n>qtyLimit)return;
  if(k===startId)n=Math.max(n,1);
  if(n)orderItems.set(k,n);else orderItems.delete(k);
+ draft.save();
 }
 function summarize(){
  const lines=[],taxes=new Map();
@@ -1564,12 +1661,13 @@ function mountQuote(machine,rows,lines){
     '<div><span id="quote-net-title">Итого без НДС</span><strong id="quote-net"></strong></div>'+
     '<div><span id="quote-rate"></span><strong id="quote-gross"></strong></div>'+
    '</div>'+
-   '<p hidden id="quote-warning"></p>'+
+   '<p hidden id="quote-warning" role="status"></p>'+
    '<div class="quote-actions">'+
     '<button type="button" id="quote-copy" class="quote-primary" aria-live="polite">'+copyLabel+'</button>'+
     '<button type="button" id="quote-see" aria-haspopup="dialog">'+quoteIcon('eye')+
      '<span class="quote-long">Посмотреть текст</span><span class="quote-short">Состав <span class="quote-count"></span></span></button>'+
    '</div>'+
+   '<p hidden id="quote-saved">'+quoteIcon('done')+'Сохранено в этом браузере</p>'+
   '</section>'+
   '<dialog id="quote-message" aria-labelledby="message-title">'+
    '<div class="quote-top"><h3 id="message-title">Предложение для клиента</h3>'+
@@ -1675,12 +1773,13 @@ function mountQuote(machine,rows,lines){
   $('quote-net').textContent=q.netText;
   $('quote-rate').textContent=q.rateLabel;
   $('quote-gross').textContent=q.grossText;
-  $('quote-warning').hidden=!q.missing;
-  $('quote-warning').textContent=q.warning;
+  $('quote-warning').textContent=[q.warning,draft.warning].filter(Boolean).join(' ');
+  $('quote-warning').hidden=!$('quote-warning').textContent;
+  $('quote-saved').hidden=!draft.saved;
   box.classList.toggle('q-large',q.gross>=1000000000);
   box.classList.toggle('q-huge',q.gross>=100000000000);
   see.setAttribute('aria-label','Посмотреть предложение. Дополнительных позиций — '+(q.lines.length-1));
-  reset.disabled=q.lines.length===1&&qtyOf(startId)===1;
+  reset.disabled=!draft.canReset;
   field.value=q.text;
  }
  function previewText(select=false){
@@ -1719,8 +1818,7 @@ function mountQuote(machine,rows,lines){
  }
 
  reset.onclick=()=>{
-  orderItems.clear();
-  orderItems.set(startId,1);
+  draft.save(true);
   updateQuote();
  };
  $('quote-add').onclick=()=>openPicker();
@@ -1874,8 +1972,8 @@ function openPicker(){
   $('picker-net').textContent=q.netText;
   $('picker-rate').textContent=q.rateLabel;
   $('picker-gross').textContent=q.grossText;
-  $('picker-warning').hidden=!q.missing;
-  $('picker-warning').textContent=q.warning;
+  $('picker-warning').textContent=[q.warning,draft.warning].filter(Boolean).join(' ');
+  $('picker-warning').hidden=!$('picker-warning').textContent;
   picker.classList.toggle('q-large',q.gross>=1000000000);
  }
  function edit(key,n){
@@ -1912,7 +2010,7 @@ function openPicker(){
  $('picker-done').onclick=$('picker-x').onclick=()=>picker.close();
  picker.onclose=()=>{
   picker.remove();
-  if(active!==startId||tab!=='extras'||before===JSON.stringify([...orderItems]))return;
+  if(currentQuote!==draft||active!==startId||tab!=='extras'||before===JSON.stringify([...orderItems]))return;
   showTab('extras');
   if(savedTerm){
    $('extra-query').value=savedTerm;
