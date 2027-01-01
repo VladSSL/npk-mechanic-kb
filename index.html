@@ -406,16 +406,21 @@ body:has(dialog[open]){overflow:hidden}
 .quote-totals>div+div{color:var(--muted);font-size:13px}
 .quote-totals strong{font-size:23px;font-weight:740;white-space:nowrap;letter-spacing:-.65px}
 #quote-gross{font-weight:560;font-size:17px;letter-spacing:-.3px}
-.quote-actions{display:grid;gap:5px}
+.quote-actions{display:grid;gap:9px}
 .quote-actions button,.quote-primary{
  border-radius:8px;font-weight:600;font-size:14px;line-height:1.25;min-height:42px;
 }
 .quote-primary{color:white;background:var(--teal);width:100%;padding:9px 8px}
 .quote-primary:hover:not(:disabled){background:#00564d;color:white}
-.quote-primary.is-copied{background:#16745a}
-#quote-see{color:var(--teal);min-height:34px;font-size:13px}
-#quote-see svg{width:17px;height:17px}
-#quote-see .quote-short{display:none}
+#quote-see{
+ min-height:48px;padding:9px 10px;gap:9px;border-radius:9px;
+ background:var(--teal);color:white;font-size:16px;font-weight:650;letter-spacing:-.21px;
+}
+#quote-see:hover{background:#00564d}
+#quote-see svg{width:21px;height:21px;stroke-width:1.95}
+#quote-copy{width:100%;padding:9px 8px;background:white;border:1px solid #aaccc6;color:#155d55}
+#quote-copy:hover{background:#e4f5f1}
+.quote-primary.is-copied,#quote-copy.is-copied{background:#16745a;color:white;border-color:transparent}
 #quote-message{width:min(530px,94vw);padding:18px 22px 22px;overflow:auto}
 #quote-message h3{font-size:19px}
 #quote-close{width:36px;height:36px;border-radius:8px;flex:none;border:1px solid var(--line)}
@@ -442,12 +447,11 @@ body:has(dialog[open]){overflow:hidden}
  .quote-totals>div>span{font-size:12px;font-weight:500}
  .quote-totals strong,#quote-gross{font-size:20px;line-height:1.3}
  #quote-gross{font-weight:560}
- .quote-actions{display:flex;gap:8px;justify-content:flex-end}
+ .quote-actions{display:flex;justify-content:flex-end}
  .quote-actions button{min-height:38px;font-size:13px;padding-inline:9px;gap:5px}
- #quote-see{min-height:38px;order:-1;border:1px solid #bad7d3;background:white;white-space:nowrap}
- #quote-see .quote-short{display:inline}
- #quote-see svg{width:16px;height:16px}
- #quote-copy{width:auto;min-width:134px;flex:auto;max-width:205px}
+ #quote-see{min-height:42px;border:1px solid #bad7d3;white-space:nowrap;font-size:14px;gap:5px}
+ #quote-see svg{width:18px;height:18px}
+ #quote-copy{width:auto;min-width:134px;flex:auto;max-width:205px;padding-inline:9px}
  #quote-reset{margin:0;padding:8px 0;min-height:38px}
 }
 @media screen and (max-width:740px){
@@ -459,18 +463,26 @@ body:has(dialog[open]){overflow:hidden}
  #quote-message h3{font-size:17px}
  #quote-text{font-size:16px;padding:10px}
 }
-@media screen and (max-width:410px), screen and (min-width:741px) and (max-width:790px){
- #quote-reset svg,#quote-see svg{display:none}
- .quote-actions button{padding-inline:7px}
+@media screen and (max-width:510px),screen and (min-width:741px) and (max-width:941px){
+ .quote-box .quote-top{grid-column:1/-1;grid-row:1}
+ .quote-box .quote-top h3{display:flex;font-size:15px}
+ #quote-reset{min-height:24px;padding:0}
+ .quote-box .quote-totals{grid-row:2}
+ .quote-actions{grid-column:1/-1;gap:6px}
+ #quote-see{flex:1.35;gap:4px;white-space:normal;min-height:44px;padding:6px 5px;font-size:13px}
+ #quote-copy{flex:1;min-width:0;padding:6px;gap:4px}
+}
+@media screen and (max-width:410px),screen and (min-width:741px) and (max-width:790px){
+ #quote-reset svg{display:none}
+}
+@media screen and (max-width:380px),screen and (min-width:741px) and (max-width:800px){
+ #quote-see,#quote-copy{font-size:12px}
+ #quote-see svg{width:15px;height:15px}
 }
 @media screen and (max-width:380px){
  .quote-box{gap:6px;padding:9px}
- .quote-actions{gap:6px}
- .quote-actions button{padding-inline:6px;font-size:12px}
- #quote-copy{min-width:110px}
  #quote-reset{font-size:12px}
  #quote-copy svg{display:none}
- #quote-see{padding-inline:6px;font-size:12px}
  .quote-totals strong,#quote-gross{font-size:18px}
 }
 @media screen and (max-height:460px){
@@ -556,7 +568,7 @@ body:has(dialog[open]){overflow:hidden}
 #quote-warning{margin:0 0 10px}
 #quote-saved:not([hidden]){
  display:flex;align-items:center;justify-content:center;gap:4px;
- margin:4px 0 2px;color:var(--teal);font-size:12px;font-weight:500;
+ margin:9px 0 2px;color:var(--teal);font-size:12px;font-weight:500;
 }
 #quote-saved svg{width:15px;height:15px;stroke:currentColor;stroke-width:2;fill:none}
 .quote-box{top:76px}
@@ -619,6 +631,9 @@ body:has(dialog[open]){overflow:hidden}
  .quote-totals strong{margin:0}
  .quote-box.q-large .quote-totals strong{font-size:16px}
  .quote-box.q-huge .quote-totals strong{font-size:13px}
+}
+@media screen and (max-width:510px),screen and (min-width:741px) and (max-width:941px){
+ .quote-box #quote-warning{grid-row:3}
 }
 @media screen and (max-width:990px){
  .q-sub .finder{width:100%}
@@ -1663,9 +1678,8 @@ function mountQuote(machine,rows,lines){
    '</div>'+
    '<p hidden id="quote-warning" role="status"></p>'+
    '<div class="quote-actions">'+
-    '<button type="button" id="quote-copy" class="quote-primary" aria-live="polite">'+copyLabel+'</button>'+
-    '<button type="button" id="quote-see" aria-haspopup="dialog">'+quoteIcon('eye')+
-     '<span class="quote-long">Посмотреть текст</span><span class="quote-short">Состав <span class="quote-count"></span></span></button>'+
+    '<button type="button" id="quote-see" aria-haspopup="dialog" aria-controls="quote-message">'+quoteIcon('eye')+'<span>Посмотреть текст</span></button>'+
+    '<button type="button" id="quote-copy" aria-live="polite">'+copyLabel+'</button>'+
    '</div>'+
    '<p hidden id="quote-saved">'+quoteIcon('done')+'Сохранено в этом браузере</p>'+
   '</section>'+
@@ -1766,7 +1780,7 @@ function mountQuote(machine,rows,lines){
    line.querySelector('b').textContent=n?rowAmount(priceRows.get(k)):price;
   }
   zone.querySelectorAll('[data-step]').forEach(step=>syncStep(step,qtyOf(step.dataset.step)));
-  zone.querySelectorAll('.quote-count').forEach(node=>node.textContent=q.lines.length-(node.closest('#quote-see')?0:1));
+  box.querySelector('.quote-parts .quote-count').textContent=q.lines.length-1;
   $('quote-base').textContent=q.base==null?'По запросу':money(q.base);
   $('quote-parts-net').textContent=q.lines.length===1?'—':q.extraNet?money(q.extraNet):'По запросу';
   $('quote-net-title').textContent=q.netLabel;
@@ -1778,7 +1792,7 @@ function mountQuote(machine,rows,lines){
   $('quote-saved').hidden=!draft.saved;
   box.classList.toggle('q-large',q.gross>=1000000000);
   box.classList.toggle('q-huge',q.gross>=100000000000);
-  see.setAttribute('aria-label','Посмотреть предложение. Дополнительных позиций — '+(q.lines.length-1));
+  see.setAttribute('aria-label','Посмотреть текст предложения. Дополнительных позиций — '+(q.lines.length-1));
   reset.disabled=!draft.canReset;
   field.value=q.text;
  }
