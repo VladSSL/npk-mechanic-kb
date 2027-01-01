@@ -337,6 +337,366 @@ body:has(dialog[open]){overflow:hidden}
  .peek-note{margin-top:4px;padding:7px 9px;font-size:13px}
 }
 @media print, (max-width:740px){#extra-preview{display:none!important}}
+
+/* Расчёт в карточке станка. */
+.quote-zone{
+ display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,20vw,302px);
+ align-items:start;gap:20px;
+}
+.quote-zone #extras .kit-list li{
+ cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) auto;
+ align-items:baseline;gap:5px;padding:11px 8px 11px 0;
+ scroll-margin-block:95px 36px;
+}
+.quote-zone #extras li b{padding-left:6px}
+.quote-zone #extras li:has(input:checked){
+ background:#eef9f6;box-shadow:inset 3px 0 #008675;
+}
+.quote-zone #extras li:has(input:checked):hover{background:#e5f5f2}
+.quote-check{
+ align-self:start;display:grid;place-items:center;
+ width:38px;height:40px;margin:-10px 0 -10px 0;cursor:pointer;
+}
+.quote-check input{
+ appearance:none;-webkit-appearance:none;margin:0;display:grid;place-content:center;
+ width:19px;height:19px;cursor:pointer;border:1.5px solid #93aeb3;
+ background:white;border-radius:5px;transition:background-color .1s;
+}
+.quote-check:hover input{border-color:var(--teal)}
+.quote-check input:checked{background:#00796b;border-color:#00796b}
+.quote-check input:checked:after{
+ content:"";width:9px;height:5px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)
+}
+.quote-check input:focus-visible{outline-offset:2px}
+.quote-check input{scroll-margin-block:104px 150px}
+@media(forced-colors:active){
+ .quote-check input{appearance:auto}.quote-check input:after{display:none}
+}
+#section:has(.quote-zone) #extra-preview:after{width:16px}
+.quote-box{
+ min-width:0;position:sticky;top:70px;padding:14px 16px 10px;
+ background:#f2f9f7;border:1px solid #cde4df;border-radius:12px;font-size:14px;
+ font-variant-numeric:tabular-nums;
+}
+.quote-top,.quote-parts>div,.quote-totals>div{
+ display:flex;justify-content:space-between;align-items:center;gap:8px
+}
+.quote-top h3,.quote-top button,.quote-actions button,.quote-primary{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+}
+.quote-top h3{font-size:17px}
+.quote-top h3 svg{
+ width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+#quote-reset{font-size:13px;gap:4px;padding:7px 2px;color:var(--muted);border-radius:6px}
+#quote-reset:disabled{opacity:.57}
+#quote-reset svg{width:15px;height:15px}
+.quote-parts,.quote-totals{display:grid;gap:7px}
+.quote-parts{
+ margin:12px 0 13px;border-bottom:1px solid #cde1de;padding:0 0 13px;color:#44606b
+}
+.quote-parts b{color:var(--ink);font-weight:550}
+.quote-count{
+ display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;
+ border-radius:6px;background:#d6eee8;color:#006056;font-weight:650;font-size:12px;vertical-align:1px;
+}
+.quote-totals{margin-bottom:16px;gap:3px}
+.quote-totals>div{align-items:baseline}
+.quote-totals>div:first-child{font-weight:570}
+.quote-totals>div+div{color:var(--muted);font-size:13px}
+.quote-totals strong{font-size:23px;font-weight:740;white-space:nowrap;letter-spacing:-.65px}
+#quote-gross{font-weight:560;font-size:17px;letter-spacing:-.3px}
+.quote-actions{display:grid;gap:5px}
+.quote-actions button,.quote-primary{
+ border-radius:8px;font-weight:600;font-size:14px;line-height:1.25;min-height:42px;
+}
+.quote-primary{color:white;background:var(--teal);width:100%;padding:9px 8px}
+.quote-primary:hover:not(:disabled){background:#00564d;color:white}
+.quote-primary.is-copied{background:#16745a}
+#quote-see{color:var(--teal);min-height:34px;font-size:13px}
+#quote-see svg{width:17px;height:17px}
+#quote-see .quote-short{display:none}
+#quote-message{width:min(530px,94vw);padding:18px 22px 22px;overflow:auto}
+#quote-message h3{font-size:19px}
+#quote-close{width:36px;height:36px;border-radius:8px;flex:none;border:1px solid var(--line)}
+#quote-text{
+ resize:none;font:inherit;font-size:15px;line-height:1.56;color:var(--ink);border-radius:9px;
+ background:#f6f9fa;border:1px solid var(--line);margin:14px 0;max-height:56vh;
+ max-height:56dvh;display:block;width:100%;padding:14px;overflow:auto
+}
+#quote-text:focus-visible{outline:2px solid var(--teal)}
+#quote-manual{color:#774307;margin:0 0 15px;font-size:14px}
+@media screen and (max-width:1179px){
+ .quote-zone{display:block}
+ .quote-box{
+  display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 10px;
+  top:auto;bottom:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:3;
+  background:#f4faf9;box-shadow:0 -3px 16px #142d3e12,0 4px 8px #142d3e0c;
+  padding:10px 12px;margin:10px -3px 0;border-color:#bfdcd6
+ }
+ .quote-zone #extras .kit-list li{scroll-margin-block:122px 155px}
+ .quote-parts,.quote-box .quote-top h3,.quote-box .quote-long{display:none}
+ .quote-totals{grid-column:1/-1;grid-row:1;display:flex;align-items:start;justify-content:space-between;gap:6px;margin:0}
+ .quote-totals>div{display:grid;gap:0}
+ .quote-totals>div+div{text-align:right}
+ .quote-totals>div>span{font-size:12px;font-weight:500}
+ .quote-totals strong,#quote-gross{font-size:20px;line-height:1.3}
+ #quote-gross{font-weight:560}
+ .quote-actions{display:flex;gap:8px;justify-content:flex-end}
+ .quote-actions button{min-height:38px;font-size:13px;padding-inline:9px;gap:5px}
+ #quote-see{min-height:38px;order:-1;border:1px solid #bad7d3;background:white;white-space:nowrap}
+ #quote-see .quote-short{display:inline}
+ #quote-see svg{width:16px;height:16px}
+ #quote-copy{width:auto;min-width:134px;flex:auto;max-width:205px}
+ #quote-reset{margin:0;padding:8px 0;min-height:38px}
+}
+@media screen and (max-width:740px){
+ .quote-box{margin-inline:-6px}
+ .quote-zone #extras .kit-list li{grid-template-columns:32px minmax(0,1fr) auto;gap:5px;padding:12px 2px 12px 0}
+ .quote-zone #extras li b{padding-left:1px}
+ .quote-check{width:36px}
+ #quote-message{padding:14px}
+ #quote-message h3{font-size:17px}
+ #quote-text{font-size:16px;padding:10px}
+}
+@media screen and (max-width:410px), screen and (min-width:741px) and (max-width:790px){
+ #quote-reset svg,#quote-see svg{display:none}
+ .quote-actions button{padding-inline:7px}
+}
+@media screen and (max-width:380px){
+ .quote-box{gap:6px;padding:9px}
+ .quote-actions{gap:6px}
+ .quote-actions button{padding-inline:6px;font-size:12px}
+ #quote-copy{min-width:110px}
+ #quote-reset{font-size:12px}
+ #quote-copy svg{display:none}
+ #quote-see{padding-inline:6px;font-size:12px}
+ .quote-totals strong,#quote-gross{font-size:18px}
+}
+@media screen and (max-height:460px){
+ .quote-box{position:relative;inset:auto}
+ #section:has(.quote-zone) .section-head{position:static}
+}
+@media print{
+ .quote-zone{display:block}
+ .quote-box{display:none}
+ .quote-zone .quote-check{display:none}
+ .quote-zone #extras .kit-list li{display:flex;box-shadow:none!important;background:white!important;padding:5px 0}
+}
+
+.q-heading,.q-sub,.q-purchase,.q-options,.picker-notes,.qp-footer,.qp-summary{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.q-heading{position:sticky;top:0;z-index:3;background:white;padding:12px 0;margin:4px 0}
+#quote-add,.pick-add,#picker-x,.q-remove,.q-step button,#picker-clear{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;border-radius:8px;
+}
+#quote-add,.pick-add{
+ border:1px solid #a0cdc6;color:var(--teal);background:#eaf7f4;font-weight:610;
+ font-size:14px;min-height:38px;padding:7px 13px;
+}
+#quote-add:hover,.pick-add:hover{background:#d5f1ea;border-color:#65aa9d}
+.q-heading h3{font-size:20px}
+.q-sub{padding-bottom:10px;flex-wrap:wrap}
+.q-sub h3,#q-added h3{font-size:16px}
+.q-sub .finder .query{max-width:190px}
+.q-sub input[type=search]{height:35px}
+#q-added{margin-bottom:19px}
+#q-added h3{padding:8px 0 12px}
+#q-added ul{padding:0;list-style:none;margin:0;border-top:1px solid var(--line)}
+.q-manual,.pick-item{
+ display:grid;align-items:center;gap:12px;
+ border-bottom:1px solid var(--line);
+ grid-template-columns:66px minmax(0,1fr) auto;
+ padding:13px 3px;
+}
+.q-manual{align-items:start;row-gap:6px;scroll-margin:90px 0 150px;position:relative}
+.q-pic{display:grid;place-items:center;height:58px;border-radius:7px;background:white;overflow:hidden}
+.q-pic img{width:100%;height:58px;display:block;object-fit:contain}
+.q-pic svg{width:25px;height:25px;fill:none;stroke:var(--teal);stroke-width:1.5}
+.q-sub[hidden]{display:none}
+.q-description,.pick-info{min-width:0;overflow-wrap:anywhere}
+.q-variant,.q-included{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.q-included{color:var(--teal);font-size:12.5px;font-weight:500;margin-top:6px}
+.q-included:empty{display:none}
+.q-remove{width:30px;height:30px;color:#52707a;margin-top:-4px}
+.q-remove:hover{background:#feefea!important;color:#a43b26!important}
+.q-purchase,.q-options{
+ flex-wrap:wrap;gap:6px 9px;justify-content:flex-start;margin-top:8px;color:var(--muted);
+ font-size:13px;font-variant-numeric:tabular-nums
+}
+.q-purchase b{color:var(--ink)!important;padding:0!important;font-size:15px;margin-left:auto;white-space:nowrap}
+.q-options{grid-column:2/-1;margin-top:3px;cursor:default}
+.q-step{
+ display:inline-grid;grid-template-columns:30px minmax(34px,auto) 30px;
+ justify-content:start;align-items:stretch;
+ border-radius:8px;border:1px solid #bfd1d4;background:white;
+ overflow:hidden;min-height:32px;flex:none;
+}
+.q-step input{
+ width:35px;display:block;text-align:center;padding:0;font-weight:600;font-size:14px;
+ font-variant-numeric:tabular-nums;color:var(--ink);border-inline:1px solid #e1eaec;
+ border-radius:0;min-height:30px;appearance:none;
+}
+.q-step input:focus-visible{outline-offset:-2px;outline-width:2px}
+.q-step button{border-radius:0;color:var(--teal)}
+.q-step button svg{width:16px;height:16px;stroke-width:2}
+.q-step.stretched input{width:55px}
+.q-base .q-step{grid-template-columns:23px auto 23px;min-height:28px}
+.q-base .q-step input{min-height:26px;width:26px;font-size:13px}
+.q-base .q-step.stretched input{width:51px}
+.q-base .q-step button svg{width:14px}
+.quote-parts .q-base,.quote-totals>div{flex-wrap:wrap}
+.q-base b{margin-left:auto;white-space:nowrap}
+.quote-parts .q-base{gap:4px}
+.quote-totals>div{gap:0 4px}
+.quote-totals strong{margin-left:auto}
+.quote-totals div:last-child{align-items:center}
+#quote-warning,#picker-warning{font-size:13px;color:#854608;line-height:1.35}
+#quote-warning{margin:0 0 10px}
+.quote-box{top:76px}
+.quote-box.q-large .quote-totals strong{font-size:18px}
+.quote-box.q-huge .quote-totals strong{font-size:15px}
+#q-picker{
+ width:min(840px,94vw);height:min(790px,91vh);height:min(790px,91dvh);
+ max-height:96dvh;overflow:hidden;box-shadow:0 25px 80px #091d3044;
+ border-radius:17px;font-size:15px;
+}
+#q-picker::backdrop{background:#0e233495}
+.qp-body{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.qp-head{padding:20px 24px 11px;border-bottom:1px solid var(--line)}
+.qp-head h3{font-size:23px;letter-spacing:-.55px}
+.qp-head p{font-size:14px;color:var(--muted);margin-top:3px}
+.qp-head .query{margin:16px 0 12px}
+#picker-x{width:36px;height:36px;border:1px solid var(--line);align-self:start}
+#picker-clear{position:absolute;right:4px;height:34px;width:34px;color:var(--muted)}
+.picker-groups{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.picker-groups button{
+ padding:8px 12px;font-weight:560;line-height:1.3;color:#415c6b;background:#f1f5f6;
+ border-radius:8px;font-size:13px;min-height:35px;
+}
+.picker-groups button:last-child{margin-left:auto;color:var(--teal);padding-block:6px}
+.picker-groups [aria-pressed=true],.picker-groups [aria-pressed=true]:hover{background:var(--teal);color:white!important}
+#picker-count{margin-left:4px}
+.picker-notes{margin-top:11px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+#picker-found{font-weight:550}
+#picker-list{min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#picker-list:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.pick-item{
+ grid-template-columns:76px minmax(0,1fr) auto 118px;
+ padding:12px 24px;gap:17px;scroll-margin-block:10px;
+}
+.pick-item:hover{background:#f7fafb}
+.pick-item.picked{background:#eef9f6;box-shadow:inset 3px 0 #008675}
+.pick-item .q-pic,.pick-item .q-pic img{height:65px}
+.pick-name{display:block;font-weight:600;font-size:15px;line-height:1.35}
+.pick-info{line-height:1.34}
+.pick-cost{text-align:right;min-width:94px;font-variant-numeric:tabular-nums}
+.pick-cost b{font-size:15px;color:var(--ink)}
+.pick-cost small{display:block;color:var(--muted);font-size:12px}
+.pick-control{display:flex;justify-content:flex-end}
+.pick-add{padding:7px 12px;min-height:35px;background:#fff;border-color:#bedbd7;font-size:13px}
+.pick-control .q-step{min-height:35px;grid-template-columns:31px auto 31px}
+.pick-control .q-step input{width:42px}
+.pick-control .q-step.stretched input{width:54px}
+.qp-footer{padding:15px 24px;border-top:1px solid #ccdfdd;background:#f2f9f7;gap:20px}
+.qp-footer .quote-primary{width:auto;min-width:150px;gap:13px}
+.qp-summary{display:grid;grid-template-columns:auto auto;gap:4px 28px;align-items:start;font-variant-numeric:tabular-nums}
+.qp-summary div{display:grid}
+.qp-summary div span{font-size:12px;color:var(--muted)}
+.qp-summary b{font-size:19px;letter-spacing:-.35px}
+.qp-summary div:nth-child(2) b{color:#3b5667;font-weight:550}
+#picker-warning{grid-column:1/-1}
+@media screen and (max-width:1179px){
+ .quote-box{top:auto}
+ .quote-box #quote-warning{grid-column:1/-1;grid-row:2;font-size:12px;margin:0}
+ .quote-totals strong{margin:0}
+ .quote-box.q-large .quote-totals strong{font-size:16px}
+ .quote-box.q-huge .quote-totals strong{font-size:13px}
+}
+@media screen and (max-width:990px){
+ .q-sub .finder{width:100%}
+ .q-sub .finder .query{max-width:100%}
+ .q-manual{grid-template-columns:54px minmax(0,1fr) auto;gap:8px;padding:12px 0}
+ .q-manual .q-pic,.q-manual .q-pic img{height:46px}
+ .q-manual .q-description{display:contents}
+ .q-title{grid-column:2;grid-row:1;min-width:0;overflow-wrap:anywhere}
+ .q-remove{grid-column:3;grid-row:1}
+ .q-purchase{grid-column:1/-1;gap:5px 8px;margin-top:2px}
+ .q-manual .q-included{grid-column:1/-1;margin-top:0}
+ .q-purchase b{font-size:14px}
+}
+@media screen and (max-width:740px){
+ .q-heading{gap:6px;padding:8px 0 9px;margin-bottom:2px}
+ .q-heading h3{font-size:16px}
+ #quote-add{font-size:13px;min-height:38px;gap:4px;padding:7px 10px}
+ .q-sub{gap:8px}
+ .q-sub h3,#q-added h3{font-size:15px}
+ .q-sub input[type=search]{height:38px}
+ .q-manual{font-size:14px;grid-template-columns:51px minmax(0,1fr) 28px}
+ .q-step{grid-template-columns:33px auto 33px;min-height:36px}
+ .q-step input{font-size:16px}
+ .q-step button svg{width:17px;height:17px}
+ #q-picker{
+  width:min(100vw,640px);max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;
+  border-radius:0
+ }
+ .qp-head{padding:13px 14px 9px}
+ .qp-head h3{font-size:20px}
+ .qp-head p{font-size:12px}
+ .qp-head .query{margin:11px 0 10px}
+ #picker-search{font-size:16px;height:41px}
+ .picker-groups{gap:5px}
+ .picker-groups button,.picker-groups button:last-child{min-height:32px;font-size:12px;padding:5px 9px;margin:0}
+ .picker-notes{font-size:12px;margin-top:7px}
+ .picker-notes span:last-child{display:none}
+ .pick-item{
+  grid-template-columns:57px minmax(0,1fr) auto;padding:12px 14px;
+  gap:8px 10px;align-items:center;
+ }
+ .pick-item .q-pic,.pick-item .q-pic img{height:52px}
+ .pick-item .pick-info{grid-column:2/4;min-height:49px}
+ .pick-name{font-size:14px}
+ .pick-cost{grid-column:1/3;text-align:left;min-width:0;line-height:1.25}
+ .pick-cost b{font-size:14px}
+ .pick-cost small{display:inline;margin-left:4px;font-size:11px}
+ .pick-control .q-step{min-height:36px;grid-template-columns:33px auto 33px}
+ .pick-control .q-step input{width:38px}
+ .qp-footer{padding:11px 14px max(11px,env(safe-area-inset-bottom));gap:10px;flex-wrap:wrap}
+ .qp-footer .quote-primary{min-width:0;gap:5px;width:auto;min-height:40px;padding-inline:11px}
+ .qp-summary{flex:auto;gap:4px 10px}
+ .qp-summary b{font-size:16px}
+ .qp-summary div span{font-size:11px}
+ .qp-summary #picker-warning{font-size:11px}
+ .q-large .qp-summary b{font-size:14px}
+}
+@media screen and (max-width:380px){
+ .q-heading h3{font-size:14px;letter-spacing:-.4px}
+ #quote-add{font-size:12px;padding:6px;gap:2px}
+ .q-purchase{font-size:12px;gap:4px}
+ .qp-head{padding-inline:10px}
+ .qp-head h3{font-size:18px}
+ .qp-footer .quote-primary svg{display:none}
+ .qp-summary b{font-size:15px}
+ .qp-footer{gap:7px;padding-inline:9px}
+ .qp-footer .quote-primary{padding-inline:8px;font-size:13px}
+ .pick-item{padding-inline:10px}
+ .picker-groups button,.picker-groups button:last-child{padding-inline:7px}
+}
+@media screen and (max-height:540px){
+ .qp-head{padding-block:5px}
+ .qp-head p,.picker-notes{display:none}
+ .qp-head .query{margin-block:5px}
+ .qp-head h3{font-size:16px}
+ .qp-footer{padding-block:5px}
+ .picker-groups{flex-wrap:nowrap;overflow:auto}
+ .picker-groups button{white-space:nowrap}
+ .q-heading,.quote-box{position:static}
+}
+@media print{
+ #quote-add,#q-added,.q-options,#q-picker,.q-heading{display:none!important}
+ .q-sub{margin-top:14px}
+}
 </style>
 </head>
 <body>
@@ -649,6 +1009,7 @@ function setView(x,idx){
  ui.panel.querySelectorAll('[data-variant]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.variant===idx)))
 }
 function renderCard(term=ui.q.value){
+ $('q-picker')?.close();
  releaseExtraPreview();
  const x=byId.get(active),i=visible.indexOf(x);
  setHash();$('print').disabled=!x;
@@ -760,11 +1121,16 @@ function setupExtraPreviews(section,lines,rows){
  }
  function leave(e){
   // При переходе по Tab браузер может отложить pointerleave предыдущего окна.
-  if(e.currentTarget===preview?preview.hidden:e.currentTarget!==(current||pending))return;
+  const target=current||pending;
+  if(e.currentTarget===preview?preview.hidden:e.currentTarget!==target&&e.currentTarget!==target?.closest('li'))return;
+  // Путь от ссылки к окну идёт через флажок. Оставляем его доступным для нажатия.
+  if(current&&e.currentTarget===current&&current.closest('li').contains(e.relatedTarget)
+    &&e.clientX<=current.getBoundingClientRect().left)return;
   if((current||pending)?.matches(':focus-visible'))return;
   resetTimers();
   leaveTimer=setTimeout(close,115);
  }
+ lines.forEach(line=>line.addEventListener('pointerleave',leave));
  lines.forEach((line,i)=>line.querySelectorAll('a[data-extra]').forEach(link=>{
   function enter(e){
    afterSearch=false;
@@ -818,13 +1184,14 @@ function extraLine({name,price,link,purpose,note,variant,side}){
  return '<li><span>'+label+'</span><b'+(price.includes('₽')?'':' class="unpriced"')+'>'+escapeHtml(price)+'</b></li>'
 }
 function showList(section,x,extras){
- const rows=extras?[...x.offers.items].sort((a,b)=>alphabet.compare(a.name,b.name)):x.kitList;
+ const calculator=extras&&isMachine(x);
+ const rows=calculator?offerRows(x):extras?[...x.offers.items].sort((a,b)=>alphabet.compare(a.name,b.name)):x.kitList;
  const title=extras?('Что можно предложить'+(Number(x.id)>=24&&Number(x.id)<=34?'':' к станку')):'Комплектация';
  const placeholder=extras?'Найти в допах':'Найти в комплекте';
  const field=extras?'extra-query':'kit-query';
  const finder='<div class="finder"><div class="query">'+icon('search')+'<input id="'+field+'" type="search" placeholder="'+placeholder+'" aria-label="'+placeholder+'" autocomplete="off"></div><span id="matches" aria-live="polite"></span></div>';
- section.innerHTML='<div class="section-head"'+(extras?' id="extras-title"':'')+'><h3>'+title+'</h3>'+(rows.length?finder:'')+'</div>';
- if(!rows.length){
+ section.innerHTML='<div class="section-head"'+(extras?' id="extras-title"':'')+'><h3>'+title+'</h3>'+(rows.length||calculator?finder:'')+'</div>';
+ if(!rows.length&&!calculator){
   section.innerHTML+='<div class="missing" id="extras">'+x.offers.notes.map(note=>'<p>'+escapeHtml(note)+'</p>').join('')+'</div>';
   return
  }
@@ -835,8 +1202,9 @@ function showList(section,x,extras){
   (extras?x.offers.notes.map(note=>'<p class="offer-note">'+escapeHtml(note)+'</p>').join('')+'</div>':''));
  const input=$(field);
  const lines=[...section.querySelectorAll('.kit-list li')];
- if(extras)setupExtraPreviews(section,lines,rows);
+ if(extras&&!calculator)setupExtraPreviews(section,lines,rows);
  const terms=lines.map((line,i)=>flat([line.textContent,rows[i].alias,extras&&typeof rows[i].link==='string'?aliases[rows[i].link]:''].join(' ')));
+ if(calculator)initQuote(x,rows,lines);
  input.oninput=()=>{
   const query=normalize(input.value).split(' ').filter(Boolean);
   let count=0;
@@ -850,6 +1218,7 @@ function showList(section,x,extras){
 }
 function showTab(key){
  releaseExtraPreview();
+ $('q-picker')?.close();
  const x=byId.get(active),section=$('section');tab=key;
  document.querySelectorAll('[data-tab]').forEach(b=>{
   const on=b.dataset.tab===tab;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1
@@ -936,6 +1305,627 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();if(mobile.matches)$('catalog').click();else {ui.q.focus();ui.q.select()}
  }
 });
+// Расчёты живут в открытой вкладке. У каждого исполнения станка свой набор.
+const quoteOrders=new Map();
+function isMachine(x){
+ return !x.simple && x.series!=='Оснастка и контроль';
+}
+function offerRows(machine){
+ // Группа «от» — несколько самостоятельных каталожных позиций.
+ const choices=machine.offers.items.flatMap((o,i)=>{
+  if(!o.link)return [{...o,key:'opt-'+machine.id+'-'+i}];
+  if(typeof o.link==='object')return Object.entries(o.link).map(([size,id])=>{
+   const product=byId.get(id);
+   return {...o,key:id,link:id,name:product.name,variant:size+' мм',
+    price:product.net==null?'По запросу':money(product.net),alias:[o.alias,o.name].join(' ')};
+  });
+  const product=byId.get(o.link);
+  if(product.views?.length>1){
+   return product.views.flatMap((view,j)=>o.side&&view.label!==o.side?[]:[{
+    ...o,key:product.id+'-'+j,side:view.label,
+    variant:(o.variant||product.variant||'').replace(/,\s*левосторонняя\s*\/\s*правосторонняя/i,'')
+   }]);
+  }
+  return [{...o,key:product.id}];
+ });
+ return choices.sort((a,b)=>alphabet.compare(a.name,b.name));
+}
+
+const defaultQuoteRate=5;
+function initQuote(machine,rows,lines){
+ // В расчёте храним только ключ исполнения и число продажных единиц.
+// Цены в копейках, фотографии и названия остаются в исходном каталоге.
+const startId=machine.id;
+if(!quoteOrders.has(startId))quoteOrders.set(startId,new Map([[startId,1]]));
+const orderItems=quoteOrders.get(startId);
+const priceRows=new Map();
+const qtyLimit=99999;
+const recommendations=new Map(rows.map(o=>[o.key,o]));
+function saleUnit(x){
+ const unit=x.unit||'';
+ const pack=Number(unit.match(/^(\d+)\s*шт\./)?.[1]);
+ if(pack>1)return {unit:'уп.',per:'уп. по '+pack+' шт.',pack};
+ if(unit.startsWith('комплект'))return {unit:'компл.',per:unit};
+ if(unit.startsWith('набор'))return {unit:'наб.',per:unit};
+ if(unit.startsWith('бухта'))return {unit:'бухт.',per:unit};
+ return {unit:'шт.',per:'шт.'};
+}
+for(const item of models){
+ const many=item.views?.length>1;
+ (many?item.views:[null]).forEach((view,i)=>{
+  const key=many?item.id+'-'+i:item.id;
+  const side=view?.label||'';
+  const offer=recommendations.get(key);
+  const variant=[(item.variant||offer?.variant)?.replace(/,\s*левосторонняя\s*\/\s*правосторонняя/i,''),side].filter(Boolean).join(' · ');
+  const title=[offer?.name||item.name,variant].filter(Boolean).join(' · ');
+  const named=Number.isInteger(item.net)&&Number.isInteger(item.gross);
+  priceRows.set(key,{item,key,side,title,variant,view:i,named,...saleUnit(item)});
+ });
+}
+// Строка из предложения без карточки доступна только у своего станка.
+// Учитываем лишь точную сумму за указанную в предложении единицу.
+for(const o of rows){
+ if(o.link)continue;
+ const named=/^\d[\d\s]*₽$/.test(o.price);
+ const net=named?Number(o.price.replace(/\D/g,''))*100:null;
+ const rate=defaultQuoteRate;
+ const item={id:o.key,name:o.name,net,gross:named?Math.round(net*(100+rate)/100):null,
+  rate,price:o.price,local:true,stats:[]};
+ let variant=o.variant||'';
+ let units=saleUnit(item);
+ if(/10\s*шт/i.test(o.name))units=saleUnit({unit:'10 шт.'});
+ else if(o.name.startsWith('Комплект '))units=saleUnit({unit:'комплект'});
+ else if(startId==='05'&&o.note?.startsWith('35/20 мм, 2 шт.')){
+  units={unit:'пар.',per:'пару',pack:2};
+  variant='35/20 мм, пара';
+ }else if(o.note?.includes('сколько единиц входит в цену')){
+  units={unit:'поз.',per:'позицию'};
+ }else if(startId==='10'&&o.name==='Тележка для хранения станка')variant='для '+machine.name;
+ const title=[item.name,variant].filter(Boolean).join(' · ');
+ priceRows.set(o.key,{key:o.key,item,named,title,side:'',variant,...units});
+}
+const qtyOf=k=>orderItems.get(k)||0;
+function changeQty(k,n){
+ if(!priceRows.has(k)||!Number.isSafeInteger(n)||n<0||n>qtyLimit)return;
+ if(k===startId)n=Math.max(n,1);
+ if(n)orderItems.set(k,n);else orderItems.delete(k);
+}
+function summarize(){
+ const lines=[],taxes=new Map();
+ let net=0,gross=0,missing=0;
+ for(const [key,n] of orderItems){
+  const r=priceRows.get(key),x=r.item;
+  const sum=r.named?n*x.net:null;
+  if(r.named){
+   net+=sum;
+   gross+=x.gross*n;
+   taxes.set(x.rate,(taxes.get(x.rate)||0)+(x.gross-x.net)*n);
+  }else missing++;
+  lines.push({...r,n,sum});
+ }
+ const rates=[...taxes.keys()].sort((a,b)=>a-b);
+ const partial=missing>0,hasAmounts=rates.length>0,base=lines[0].sum;
+ const netLabel=base==null?'Допы без НДС':partial?'Без НДС':'Итого без НДС';
+ const warning=!partial?'':base==null
+  ?(hasAmounts?'Станок в сумму не включён.':'Цена станка по запросу.')+(missing>1?' Допы без цены — '+(missing-1)+'.':'')
+  :'В сумму не вошли позиции без цены ('+missing+').';
+ const qtyText=r=>{
+  const detail=unitDetail(r,r.n);
+  return r.n+' '+r.unit+(detail?' ('+detail+')':'');
+ };
+ const linesText=lines.map(r=>{
+  const unitPrice=r.named?money(r.item.net):'';
+  const label=qtyText(r)+(!r.named?' · Цена по запросу':r.n===1?' — '+unitPrice:' × '+unitPrice+' = '+money(r.sum));
+  const vat=r.named&&rates.length>1?' (НДС '+r.item.rate+'%)':'';
+  return '• '+r.title+'\n'+label+vat;
+ });
+ const text=[
+  'Состав предложения без НДС','',
+  linesText.join('\n\n'),'',
+  ...(partial?[warning]:[]),
+  ...(hasAmounts?[
+   (partial?'По известным ценам без НДС':'Итого без НДС')+' — '+money(net),
+   ...rates.map(rate=>'НДС '+rate+'% — '+money(taxes.get(rate))),
+   (partial?'По известным ценам с НДС':'Итого с НДС')+' — '+money(gross)
+  ]:['Итоговая стоимость по запросу.'])
+ ].join('\n');
+ return {net,gross,missing,lines,text,base,extraNet:net-(base??0),warning,
+  netLabel:hasAmounts?netLabel:'Стоимость',netText:hasAmounts?money(net):'По запросу',
+  grossText:hasAmounts?money(gross):'—',
+  rateLabel:hasAmounts?'С НДС '+rates.map(rate=>rate+'%').join(' и '):'С НДС'};
+}
+
+// Справка о поставке не участвует в цене. Пачки считаются сверх штатных штук.
+function kitClue(r,n){
+ const base=qtyOf(startId);
+ const stock=(count,noun)=>'В комплекте '+(count*base)+' '+noun;
+ if(startId!=='01'){
+  if(r.item.local)return 'Из допов к станку';
+  const entry=machine.kitList.find(([name])=>name===r.title);
+  if(entry)return 'Есть в комплекте'+(entry[1]?' · '+entry[1]+' на станок':'')+'. Количество сверх комплекта';
+  return '';
+ }
+ switch(r.key){
+  case '104':return stock(2,'шт. Т308')+(n?' · Дополнительно '+(r.pack*n)+' шт.':'');
+  case '101-1':return stock(1,'шт.')+(n?' · Дополнительно '+n+' шт.':'');
+  case '50':return stock(1,'шт. Ø50×1500 мм')+(n?' · Дополнительно '+n+' шт.':'');
+  case '61':return 'Люнеты Ø95 мм в комплекте — '+(2*base)+' шт. Сверьте исполнение';
+  case '108':return 'В комплекте уже есть длинное газовое сопло';
+  case '110':return 'В комплекте уже есть длинный токосъёмный наконечник';
+  case '88':return 'В комплекте есть наплавочный вал Ø30×1000 мм. Сверьте исполнение';
+  default:return '';
+ }
+}
+function unitDetail(r,n){
+ if(r.pack)return (n*r.pack)+' шт.';
+ if(r.item.unit==='бухта 5 кг')return n*5+' кг';
+ if(r.item.unit==='комплект из 3 шт.')return n*3+' шт.';
+ return '';
+}
+function productThumb(el,r){
+ const view=r.item.views?.[r.view];
+ el.src=view?.src||r.item.photo;
+ el.style.transform='scale('+(view?.scale||1)+')';
+}
+const qEl=escapeHtml;
+const plusSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const minusSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>';
+function quantityControl(r){
+ const k=r.key;
+ return `<div class="q-step" data-step="${k}" role="group" aria-label="Количество · ${qEl(r.title)}">
+   <button type="button" data-delta="-1" aria-label="Уменьшить количество">${minusSvg}</button>
+   <input inputmode="numeric" type="text" pattern="[0-9]*" maxlength="5" autocomplete="off"
+      aria-label="Количество · ${qEl(r.title)}, ${r.unit}" value="${qtyOf(k)||1}">
+   <button type="button" data-delta="1" aria-label="Увеличить количество">${plusSvg}</button>
+ </div>`;
+}
+function syncStep(step,n){
+ const input=step.querySelector('input');
+ step.classList.toggle('stretched',n>=100);
+ if(document.activeElement!==input || !input.value || Number(input.value)!==n)input.value=n||1;
+ const first=step.firstElementChild;
+ first.disabled=step.dataset.step===startId&&n<=1;
+ first.setAttribute('aria-label',n===1&&!first.disabled?'Убрать из расчёта':'Уменьшить количество');
+ first.title=first.getAttribute('aria-label');
+ step.lastElementChild.disabled=n>=qtyLimit;
+}
+function wireQuantities(root,onChange){
+ const isStepInput=el=>el.matches('.q-step input');
+ root.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-delta]');
+  if(!btn)return;
+  const k=btn.parentNode.dataset.step;
+  onChange(k,qtyOf(k)+Number(btn.dataset.delta));
+ });
+ root.addEventListener('input',e=>{
+  const el=e.target;
+  if(!isStepInput(el))return;
+  const k=el.parentNode.dataset.step;
+  if(el.value==='')return;
+  if(!/^\d+$/.test(el.value)||Number(el.value)>qtyLimit){el.value=qtyOf(k);return}
+  if(Number(el.value)>0)onChange(k,Number(el.value));
+ });
+ root.addEventListener('focusout',e=>{
+  const el=e.target;
+  if(isStepInput(el)){
+   el.value=qtyOf(el.parentNode.dataset.step)||1;
+   el.parentNode.classList.toggle('stretched',Number(el.value)>=100);
+  }
+ });
+ root.addEventListener('focusin',e=>{if(isStepInput(e.target))e.target.select()});
+ root.addEventListener('keydown',e=>{
+  const el=e.target;
+  if(!isStepInput(el))return;
+  if(e.key==='Enter'){e.preventDefault();el.blur()}
+  if(['ArrowUp','ArrowDown'].includes(e.key)){
+   e.preventDefault();
+   const k=el.parentNode.dataset.step;
+   onChange(k,qtyOf(k)+(e.key==='ArrowUp'?1:-1));
+  }
+ });
+}
+
+const quoteIcon=key=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+({
+ calc:'<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.3m3.7 0h.3m3.7 0h.3M8 16.5h.3m3.7 0h.3m3.7 0h.3"/>',
+ reset:'<path d="M3.5 4v6h6M4 10a8 8 0 1 1 1.8 7"/>',
+ copy:'<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H5A2.5 2.5 0 0 0 2.5 5v8.5A1.5 1.5 0 0 0 4 15h1"/>',
+ eye:'<path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+ done:'<path d="m4 12 5 5L20 6"/>'
+})[key]+'</svg>';
+
+function mountQuote(machine,rows,lines){
+ const zone=document.createElement('div');
+ zone.className='quote-zone';
+ const list=$('extras');
+ list.before(zone);
+ zone.append(list);
+ const head=$('extras-title'),finder=head.querySelector('.finder');
+ head.classList.add('q-heading');
+ head.querySelector('h3').textContent='Допы к станку';
+ head.insertAdjacentHTML('beforeend','<button id="quote-add" type="button" aria-haspopup="dialog">'+plusSvg+'Добавить из каталога</button>');
+ finder.querySelector('input').placeholder='Найти в допах';
+ list.insertAdjacentHTML('afterbegin','<section id="q-added" hidden><h3>Добавлено из каталога</h3><ul></ul></section>'+
+  '<div class="q-sub"><h3>Рекомендованные допы</h3></div>');
+ list.querySelector('.q-sub').append(finder);
+ if(!rows.length){
+  list.querySelector('.q-sub').hidden=true;
+  list.querySelector('.kit-list').hidden=true;
+ }
+ const copyLabel=quoteIcon('copy')+'<span>Скопировать<span class="quote-long"> предложение</span></span>';
+ zone.insertAdjacentHTML('beforeend',
+  '<section class="quote-box" aria-label="Расчёт стоимости">'+
+   '<div class="quote-top"><h3>'+quoteIcon('calc')+'Расчёт</h3>'+
+    '<button type="button" id="quote-reset">'+quoteIcon('reset')+'Сбросить</button></div>'+
+   '<div class="quote-parts">'+
+    '<div class="q-base"><span>Станок</span>'+quantityControl(priceRows.get(machine.id))+'<b id="quote-base"></b></div>'+
+    '<div><span>Допы <span class="quote-count"></span></span><b id="quote-parts-net"></b></div>'+
+   '</div>'+
+   '<div class="quote-totals" aria-live="polite" aria-atomic="true">'+
+    '<div><span id="quote-net-title">Итого без НДС</span><strong id="quote-net"></strong></div>'+
+    '<div><span id="quote-rate"></span><strong id="quote-gross"></strong></div>'+
+   '</div>'+
+   '<p hidden id="quote-warning"></p>'+
+   '<div class="quote-actions">'+
+    '<button type="button" id="quote-copy" class="quote-primary" aria-live="polite">'+copyLabel+'</button>'+
+    '<button type="button" id="quote-see" aria-haspopup="dialog">'+quoteIcon('eye')+
+     '<span class="quote-long">Посмотреть текст</span><span class="quote-short">Состав <span class="quote-count"></span></span></button>'+
+   '</div>'+
+  '</section>'+
+  '<dialog id="quote-message" aria-labelledby="message-title">'+
+   '<div class="quote-top"><h3 id="message-title">Предложение для клиента</h3>'+
+    '<button type="button" aria-label="Закрыть" id="quote-close" autofocus>'+icon('close')+'</button></div>'+
+   '<textarea aria-labelledby="message-title" id="quote-text" readonly spellcheck="false"></textarea>'+
+   '<p id="quote-manual" role="status" hidden>Автоматическое копирование недоступно. Скопируйте выделенный текст вручную.</p>'+
+   '<button type="button" class="quote-primary" id="quote-copy-text" aria-live="polite">'+copyLabel+'</button>'+
+  '</dialog>');
+
+ const reset=$('quote-reset'), see=$('quote-see'), copy=$('quote-copy');
+ const message=$('quote-message'), field=$('quote-text'), manual=$('quote-manual'), copyText=$('quote-copy-text');
+
+ const manualRows=new Map(),recommendedRows=new Map();
+ const added=$('q-added');
+ const hoverLines=lines.slice(),hoverOffers=rows.slice();
+ const box=zone.querySelector('.quote-box');
+ const rowAmount=r=>r.named?money(r.item.net*qtyOf(r.key)):'По запросу';
+ const perUnit=r=>r.named?r.unit+' × '+money(r.item.net):r.unit;
+ const badge=(r,n)=>kitClue(r,n)||unitDetail(r,n);
+
+ function appendLine(r){
+  const li=document.createElement('li');
+  li.className='q-manual';
+  li.dataset.line=r.key;
+  const linked=extraLink(r.item.id,r.item.name,r.side);
+  li.innerHTML=`<div class="q-pic"><img alt=""></div>
+   <div class="q-description">
+    <div class="q-title">${linked}
+    ${r.variant?'<span class="q-variant">'+qEl(r.variant)+'</span>':''}</div>
+    <div class="q-purchase">${quantityControl(r)}<span>${perUnit(r)}</span>
+     <b class="q-amount"></b></div>
+    <span class="q-included"></span>
+   </div>
+   <button type="button" class="q-remove" title="Убрать из расчёта" aria-label="Убрать ${qEl(r.title)}">${icon('close')}</button>`;
+  productThumb(li.querySelector('img'),r);
+  li.querySelector('.q-remove').onclick=()=>apply(r.key,0);
+  added.querySelector('ul').append(li);
+  manualRows.set(r.key,li);
+  hoverLines.push(li);
+  hoverOffers.push({side:r.side,purpose:r.item.purpose});
+ }
+ for(const [key] of orderItems){
+  if(key!==startId&&!recommendations.has(key))appendLine(priceRows.get(key));
+ }
+ setupExtraPreviews($('section'),hoverLines,hoverOffers);
+ lines.forEach((line,i)=>{
+  const {key,price,quantity=1}=rows[i],r=priceRows.get(key);
+  const checkbox=document.createElement('input');
+  checkbox.type='checkbox';
+  checkbox.setAttribute('aria-label',r.title+' — '+price+(r.named?' без НДС':''));
+  checkbox.dataset.quote=key;
+  const hit=document.createElement('label');
+  hit.className='quote-check';
+  hit.append(checkbox);
+  line.prepend(hit);
+  const step=document.createElement('div');
+  step.className='q-options';
+  step.innerHTML=quantityControl(r)+'<span>'+perUnit(r)+'</span>';
+  line.append(step);
+  line.addEventListener('click',e=>{
+   if(e.target.closest('a,label,input,button,.q-options')||window.getSelection()?.toString())return;
+   checkbox.click();
+  });
+  checkbox.addEventListener('change',()=>apply(key,checkbox.checked?quantity:0));
+  recommendedRows.set(key,{line,checkbox,step,price});
+ });
+ function apply(key,n){
+  changeQty(key,n);
+  updateQuote();
+ }
+ wireQuantities(zone,apply);
+ let feedbackTimer;
+ function clearFeedback(){
+  clearTimeout(feedbackTimer);
+  for(const button of [copy,copyText]){
+   if(button.classList.contains('is-copied')){
+    button.innerHTML=copyLabel;
+    button.classList.remove('is-copied');
+   }
+  }
+ }
+
+ function updateQuote(){
+  clearFeedback();
+  const q=summarize();
+  for(const [key,li] of manualRows){
+   const n=qtyOf(key),r=priceRows.get(key);
+   if(!n){li.remove();manualRows.delete(key);continue}
+   li.querySelector('.q-amount').textContent=rowAmount(r);
+   li.querySelector('.q-included').textContent=badge(r,n);
+  }
+  added.hidden=!manualRows.size;
+  for(const [k,{line,checkbox,step,price}] of recommendedRows){
+   const n=qtyOf(k);
+   checkbox.checked=n>0;step.hidden=!n;
+   line.querySelector('b').textContent=n?rowAmount(priceRows.get(k)):price;
+  }
+  zone.querySelectorAll('[data-step]').forEach(step=>syncStep(step,qtyOf(step.dataset.step)));
+  zone.querySelectorAll('.quote-count').forEach(node=>node.textContent=q.lines.length-(node.closest('#quote-see')?0:1));
+  $('quote-base').textContent=q.base==null?'По запросу':money(q.base);
+  $('quote-parts-net').textContent=q.lines.length===1?'—':q.extraNet?money(q.extraNet):'По запросу';
+  $('quote-net-title').textContent=q.netLabel;
+  $('quote-net').textContent=q.netText;
+  $('quote-rate').textContent=q.rateLabel;
+  $('quote-gross').textContent=q.grossText;
+  $('quote-warning').hidden=!q.missing;
+  $('quote-warning').textContent=q.warning;
+  box.classList.toggle('q-large',q.gross>=1000000000);
+  box.classList.toggle('q-huge',q.gross>=100000000000);
+  see.setAttribute('aria-label','Посмотреть предложение. Дополнительных позиций — '+(q.lines.length-1));
+  reset.disabled=q.lines.length===1&&qtyOf(startId)===1;
+  field.value=q.text;
+ }
+ function previewText(select=false){
+  extraPreview?.close();
+  manual.hidden=!select;
+  if(!message.open)message.showModal();
+  field.style.height='auto';
+  field.style.height=(field.scrollHeight+3)+'px';
+  if(select){field.focus();field.select();field.setSelectionRange(0,field.value.length)}
+ }
+ async function copyQuote(button){
+  clearFeedback();
+  const text=field.value;
+  const confirm=()=>{
+   if(!button.isConnected || field.value!==text)return;
+   manual.hidden=true;
+   button.innerHTML=quoteIcon('done')+'Скопировано';
+   button.classList.add('is-copied');
+   feedbackTimer=setTimeout(clearFeedback,2100);
+  };
+  try{
+   await navigator.clipboard.writeText(text);
+   confirm();
+  }catch{
+   if(!button.isConnected || field.value!==text)return;
+   // При открытии с диска некоторые браузеры запрещают Clipboard API.
+   const opened=message.open;
+   previewText(true);
+   let copied=false;
+   try{copied=document.execCommand('copy')}catch{}
+   if(copied){
+    if(!opened)message.close();
+    confirm();
+   }
+  }
+ }
+
+ reset.onclick=()=>{
+  orderItems.clear();
+  orderItems.set(startId,1);
+  updateQuote();
+ };
+ $('quote-add').onclick=()=>openPicker();
+ see.onclick=()=>previewText();
+ copy.onclick=()=>copyQuote(copy);
+ copyText.onclick=()=>copyQuote(copyText);
+ $('quote-close').onclick=()=>message.close();
+ message.onclick=e=>{if(e.target===message){
+  const rect=message.getBoundingClientRect();
+  if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)message.close();
+ }};
+ message.onclose=()=>{manual.hidden=true};
+ message.onkeydown=e=>e.stopPropagation();
+ updateQuote();
+}
+
+// Поиск работает по всем карточкам и различает исполнения одного товара.
+function pickerWords(raw){
+ const clean=String(raw).toLowerCase().replace(/(\d)\s*[хx×*]\s*(?=\d)/g,'$1 ')
+  .replace(/([тt])\s*(?=[23]0[48])/g,'t')
+  .replace(/держав(?:ок|к[а-яё]*)/g,'державк')
+  .replace(/пластин[а-яё]*/g,'пластин')
+  .replace(/(?:пач(?:ек|к[а-яё]*)|упаков(?:ок|к[а-яё]*))/g,'упаковка')
+  .replace(/(^|[^а-я])(прав|лев)(?:осторонн)?(?:ая|ых|ую|ой|ые|ое|ый|ого)(?=[^а-я]|$)/g,'$1$2')
+  .replace(/торцовк[а-яё]*/g,'торцов')
+  .replace(/стабилизатор[а-яё]*/g,'стабилизатор');
+ return normalize(clean).replace(/т(?=[23]0[48])/g,'t');
+}
+const pickGroups={all:'Все',supplies:'Расходники',equipment:'Доп. оборудование',other:'Остальное',cart:'В расчёте'};
+const pickIndex=[...priceRows.values()].map(r=>{
+ const x=r.item;
+ const group=x.dept===sections[2]?'supplies':x.dept===sections[1]?'equipment':'other';
+ const name=pickerWords(x.name);
+ const text=pickerWords([r.title,aliases[x.id],x.keywords,x.subgroup,x.series,r.pack?'упаковка уп':'',...x.stats.flatMap(([f,v])=>f==='Исполнение'&&r.side?[]:[f,v])].filter(Boolean).join(' '));
+ const priority=startId==='01'?['104','101-1','101-0','105','100-1','100-0','108','110'].indexOf(r.key):-1;
+ return {r,name,text,group,rank:priority>=0?priority:10+({supplies:0,equipment:1,other:2})[group]};
+}).sort((a,b)=>a.rank-b.rank||alphabet.compare(a.r.title,b.r.title));
+
+function pickerResults(query,category){
+ const q=query.trim();
+ const exact=/^(?:№|#)\s*(\d{1,3})$/.exec(q);
+ const tokens=pickerWords(q).split(' ').filter(Boolean);
+ const match=(hay,term)=>/^\d+$/.test(term)?
+   new RegExp('(^|[^0-9])'+term+'(?![0-9])').test(hay):hay.includes(term);
+ const results=[];
+ for(const p of pickIndex){
+  const {r}=p;
+  if(r.item.local&&category!=='cart')continue;
+  if(category==='cart'?!qtyOf(r.key):category!=='all'&&category!==p.group)continue;
+  if(exact){if(r.item.id!==pad(exact[1]))continue}
+  else if(!tokens.every(t=>match(p.text,t)))continue;
+  if(r.item.id==='93'&&tokens.includes('400')!==tokens.includes('200')&&!r.side.includes(tokens.includes('400')?'400':'200'))continue;
+  const primary=tokens.some(t=>t.length>2&&p.name.startsWith(t))?10:0;
+  const size=r.pack&&tokens.some(t=>r.variant.includes('державку '+t+' мм'))?2:0;
+  results.push({r,score:primary+size+tokens.filter(t=>match(p.name,t)).length});
+ }
+ if(category==='cart'){
+  const keys=[...orderItems.keys()];
+  results.sort((a,b)=>keys.indexOf(a.r.key)-keys.indexOf(b.r.key));
+ }else results.sort((a,b)=>b.score-a.score);
+ return results.map(x=>x.r);
+}
+
+function openPicker(){
+ extraPreview?.close();
+ const picker=document.createElement('dialog');
+ picker.id='q-picker';
+ picker.setAttribute('aria-labelledby','picker-title');
+ picker.innerHTML=`<div class="qp-body">
+  <div class="qp-head">
+   <div class="quote-top"><div><h3 id="picker-title">Добавить из каталога</h3>
+    <p>${qEl(byId.get(startId).name)} · Цены без НДС</p></div>
+    <button type="button" id="picker-x" aria-label="К расчёту" ${mobile.matches?'autofocus':''}>${icon('close')}</button>
+   </div>
+   <div class="query">${icon('search')}<input type="search" id="picker-search" placeholder="Название, размер или №" aria-label="Поиск по всему каталогу" autocomplete="off" spellcheck="false" ${mobile.matches?'':'autofocus'}>
+    <button type="button" id="picker-clear" hidden aria-label="Очистить поиск">${icon('close')}</button>
+   </div>
+   <div class="picker-groups" role="group" aria-label="Раздел каталога">
+    ${Object.entries(pickGroups).map(([key,name])=>'<button type="button" data-pick-group="'+key+'">'+name+(key==='cart'?' <span class="quote-count" id="picker-count"></span>':'')+'</button>').join('')}
+   </div>
+   <div class="picker-notes"><span id="picker-found" role="status"></span><span>Проверьте совместимость с выбранным станком.</span></div>
+  </div>
+  <div id="picker-list" tabindex="0" role="region" aria-label="Позиции каталога"></div>
+  <div class="qp-footer">
+   <div class="qp-summary" aria-live="polite" aria-atomic="true">
+    <div><span id="picker-net-title">Без НДС</span><b id="picker-net"></b></div>
+    <div><span id="picker-rate"></span><b id="picker-gross"></b></div>
+    <p id="picker-warning" hidden></p>
+   </div>
+   <button type="button" id="picker-done" class="quote-primary">Готово ${quoteIcon('done')}</button>
+  </div>
+ </div>`;
+ document.body.append(picker);
+ const input=$('picker-search'),list=$('picker-list'),clear=$('picker-clear');
+ const cached=new Map();
+ const savedTerm=$('extra-query').value;
+ const before=JSON.stringify([...orderItems]);
+ let category='all';
+ function makeRow(r){
+  const x=r.item;
+  const row=document.createElement('div');
+  row.className='pick-item';row.dataset.key=r.key;
+  const price=r.named?money(x.net):x.price;
+  const unit=r.named?('за '+r.per+(x.rate!==5?' · НДС '+x.rate+'%':'')):'Цена не учтена';
+  row.innerHTML=`<div class="q-pic"><img loading="lazy" alt=""></div>
+   <div class="pick-info">
+    <span class="pick-name">${qEl(x.name)}</span>
+    ${r.variant?'<span class="q-variant">'+qEl(r.variant)+'</span>':''}
+    <span class="q-included"></span>
+   </div>
+   <div class="pick-cost"><b>${qEl(price)}</b><small>${qEl(unit)}</small></div>
+   <div class="pick-control">
+    <button type="button" class="pick-add" aria-label="Добавить ${qEl(r.title)}">${plusSvg}Добавить</button>
+    ${quantityControl(r)}
+   </div>`;
+  if(x.local)row.querySelector('.q-pic').innerHTML=quoteIcon('calc');
+  else productThumb(row.querySelector('img'),r);
+  cached.set(r.key,row);
+  return row;
+ }
+ function refreshRow(r,row){
+  const n=qtyOf(r.key);
+  row.classList.toggle('picked',n>0);
+  const step=row.querySelector('.q-step');
+  step.hidden=!n;
+  row.querySelector('.pick-add').hidden=!!n;
+  syncStep(step,n);
+  const clue=kitClue(r,n)||(n?unitDetail(r,n):'');
+  row.querySelector('.q-included').textContent=clue||
+   (r.key===startId?'Основной станок':recommendations.has(r.key)?'Есть в рекомендациях':'');
+ }
+ function repaint(){
+  clear.hidden=!input.value;
+  picker.querySelectorAll('[data-pick-group]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.pickGroup===category));
+  const found=pickerResults(input.value,category);
+  const count=new Set(found.map(r=>r.item.id)).size;
+  $('picker-found').textContent=category==='cart'?'Позиций — '+found.length:'Карточек — '+count+' из '+models.length;
+  const frag=document.createDocumentFragment();
+  for(const r of found){
+   const row=cached.get(r.key)||makeRow(r);
+   refreshRow(r,row);frag.append(row);
+  }
+  list.replaceChildren(frag);
+  if(!found.length)list.innerHTML='<div class="empty">Совпадений нет. Попробуйте другое название или размер.<br><button class="reset" type="button">Показать весь каталог</button></div>';
+  list.scrollTop=0;
+ }
+ function footer(){
+  const q=summarize();
+  $('picker-count').textContent=q.lines.length;
+  $('picker-net-title').textContent=q.base==null?q.netLabel:'Без НДС';
+  $('picker-net').textContent=q.netText;
+  $('picker-rate').textContent=q.rateLabel;
+  $('picker-gross').textContent=q.grossText;
+  $('picker-warning').hidden=!q.missing;
+  $('picker-warning').textContent=q.warning;
+  picker.classList.toggle('q-large',q.gross>=1000000000);
+ }
+ function edit(key,n){
+  changeQty(key,n);
+  const row=cached.get(key);
+  if(category==='cart'&&!qtyOf(key)){
+   const scroll=list.scrollTop;
+   repaint();list.scrollTop=scroll;
+  }else{
+   refreshRow(priceRows.get(key),row);
+   if(key===startId)list.querySelectorAll('[data-key]').forEach(other=>refreshRow(priceRows.get(other.dataset.key),other));
+  }
+  footer();
+ }
+ wireQuantities(picker,edit);
+ input.oninput=repaint;
+ clear.onclick=()=>{input.value='';repaint();input.focus()};
+ picker.querySelector('.picker-groups').onclick=e=>{
+  const button=e.target.closest('[data-pick-group]');if(!button)return;
+  category=button.dataset.pickGroup;
+  if(category==='cart')input.value='';
+  repaint();
+ };
+ list.onclick=e=>{
+  if(e.target.closest('.reset')){category='all';input.value='';repaint();input.focus();return}
+  const button=e.target.closest('.pick-add');
+  if(!button)return;
+  const row=button.closest('[data-key]');
+  edit(row.dataset.key,1);
+  if(e.detail===0)row.querySelector('input').focus({preventScroll:true});
+ };
+ picker.onkeydown=e=>{e.stopPropagation();if(e.target===input&&e.key==='Enter'){e.preventDefault();input.blur()}};
+ picker.onclick=e=>{if(e.target===picker)picker.close()};
+ $('picker-done').onclick=$('picker-x').onclick=()=>picker.close();
+ picker.onclose=()=>{
+  picker.remove();
+  if(active!==startId||tab!=='extras'||before===JSON.stringify([...orderItems]))return;
+  showTab('extras');
+  if(savedTerm){
+   $('extra-query').value=savedTerm;
+   $('extra-query').dispatchEvent(new Event('input'));
+  }
+  $('quote-add').focus({preventScroll:true});
+  if($('extras-title').getBoundingClientRect().top<=1)$('extras-title').scrollIntoView({block:'start'});
+ };
+ repaint();footer();picker.showModal();
+}
+
+ mountQuote(machine,rows,lines);
+}
 renderList();route();
 
 </script>
